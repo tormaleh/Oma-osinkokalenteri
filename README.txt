@@ -1,0 +1,3 @@
+OSINKOKALENTERI 1.0
+Avaa index.html Windowsissa kokeillaksesi. iPhone-asennukseen julkaise kaikki tiedostot samassa GitHub Pages -hakemistossa HTTPS-osoitteessa. Avaa osoite Safarissa ja valitse Jaa > Lisää Koti-valikkoon. Avaa sovellus kerran verkkoyhteydellä ennen offline-testiä.
+Esimerkit ovat kuvitteellisia. Maksut ovat bruttomääriä euroina; valuuttamuunnoksia ei tehdä. Omistusmäärä vaikuttaa kaikkiin maksuihin, myös menneisiin. CSV on vientiä varten; automaattista palautusta ei vielä ole. Tiedot ovat paikallisia, eivät synkronoidu laitteiden välillä ja voivat hävitä selaindatan tyhjennyksessä. Älä lisää oikeita salkkutietoja julkiseen lähdekoodiin.
