@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1.5.1: bounded weekly checks of public issuer decisions; no paid services."""
+"""1.5.2: bounded weekly checks of public issuer decisions; no paid services."""
 import argparse
 import datetime as dt
 import json
@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 AGM = 'https://www.fortum.com/investors/annual-general-meeting'
 TERMS = 'https://www.fortum.com/legal/legal-notice'
-AGENT = 'Osinkokalenteri/1.5.1 (weekly public dividend decision check)'
+AGENT = 'Osinkokalenteri/1.5.2 (weekly public dividend decision check)'
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 class Text(HTMLParser):
@@ -193,7 +193,7 @@ def self_test():
     assert apply_installments(data,'kesko',parse_installments(k,'kesko'),KESKO,'2027-03-25')[0]
     assert data['catalog'][0]['items'][0] == ['01-21',.22,True]
     assert not apply_installments(data,'kesko',[['04-08',.50,True]],KESKO,'2027-03-26')[0]
-    print('1.5.1: parser and preservation self-tests passed.')
+    print('1.5.2: parser and preservation self-tests passed.')
 
 def parse_fortum(html, year=2027):
     text = html_text(html)
@@ -395,7 +395,7 @@ def new_self_test():
     assert apply_slots(data,'nordea',{0:['04-03',1.,True]},NORDEA,'2027-03-25')[0]
     assert data['catalog'][0]['items'][1]==['08-13',.34]
     assert not apply_slots(data,'nordea',{0:['04-04',1.,True]},NORDEA,'2027-03-26')[0]
-    print('1.5.1: additional parser and preservation self-tests passed.')
+    print('1.5.2: additional parser and preservation self-tests passed.')
 
 
 
@@ -599,11 +599,11 @@ def extra_self_test():
     assert apply_extra(data,'harvia',{0:['04-25',.4,True]},EXTRA['harvia'][0],'2027-04-15')[0]
     assert data['catalog'][0]['items'][1]==['10-26',.4]
     assert not apply_extra(data,'harvia',{0:['04-26',.4,True]},EXTRA['harvia'][0],'2027-04-16')[0]
-    print('1.5.1: extra issuer checks passed.')
+    print('1.5.2: extra issuer checks passed.')
 
 
 
-# 1.5.1: all remaining catalogue entries have an official source monitor.
+# 1.5.2: all remaining catalogue entries have an official source monitor.
 # Never infer payment dates from invitations, authorisations, or generic dates.
 LAST_SOURCES = {
     'wärtsilä': ('https://www.wartsila.com/investors/governance/general-meeting', 2),
@@ -849,7 +849,7 @@ def last_self_test():
     assert last_apply(d,'metso',{0:['05-05',.3,True]},base,'2027-04-25')[0]=='updated'
     assert last_apply(d,'metso',{0:['05-06',.3,True]},base,'2027-04-26')[0]=='review'
     assert d['catalog'][0]['items'][1]==['10-30',.2]
-    print('1.5.1: remaining issuer parser, source and preservation tests passed.')
+    print('1.5.2: remaining issuer parser, source and preservation tests passed.')
 
 def main():
     ap = argparse.ArgumentParser()
@@ -879,7 +879,17 @@ def main():
             assert type(item[1]) in (int,float) and 0 < item[1] < 100
             dates.add(item[0])
     configured = set(('fortum','kesko','orion')) | set(NEW_KEYS.values()) | set(EXTRA) | set(LAST_SOURCES)
-    assert configured == {row['names'][0] for row in data['catalog']}, 'Source coverage mismatch'
+    assert configured <= {row['names'][0] for row in data['catalog']}, 'Source coverage mismatch'
+    directory = data.get('directory', [])
+    directory_aliases = set()
+    for entry in directory:
+        assert isinstance(entry['name'], str) and entry['name']
+        assert isinstance(entry['aliases'], list) and entry['aliases']
+        for alias in entry['aliases']:
+            key = ' '.join(alias.lower().split())
+            assert key not in directory_aliases, 'Duplicate directory alias: '+key
+            directory_aliases.add(key)
+        assert entry.get('catalogId') is None or entry['catalogId'] in {row['names'][0] for row in data['catalog']}
     print('Catalogue validation passed: '+str(len(data['catalog']))+' groups.')
     if args.self_test: return 0
     today = dt.datetime.now(ZoneInfo('Europe/Helsinki')).date().isoformat()
@@ -890,7 +900,7 @@ def main():
     results.extend(check_new(data,name,today) for name in NEW_SOURCES)
     results.extend(check_extra(data,today))
     results.extend(check_last(data,today))
-    assert len(results)==len(data['catalog'])
+    assert len(results)==len(configured)
     changed = any(r['result']=='updated' for r in results)
     errors = any(r['result']=='error' for r in results)
     review = any(r['result']=='review' for r in results)
@@ -898,8 +908,8 @@ def main():
         'checked':today, 'result':'updated' if changed else ('error' if errors else ('review' if review else 'unchanged')),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
         'source':AGM,
-        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. Kaikille lähdeseuranta; 30 ryhmällä maksujen tulkintamoduuli (osa eristä), 2 ryhmällä päätösten seuranta ja käsitarkistus. Nasdaq ei käytössä.',
-        'sources':results, 'version':'1.5.1'
+        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. 30 ryhmällä maksujen tulkintamoduuli (osa eristä), 2 ryhmällä lähdeseuranta ja käsitarkistus. Muut perusennusteet eivät päivity viikoittain. Nasdaq ei käytössä.',
+        'sources':results, 'version':'1.5.2'
     }
     print(json.dumps(report, ensure_ascii=False))
     if not args.dry_run:
