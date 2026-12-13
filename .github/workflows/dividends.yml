@@ -29,6 +29,8 @@ jobs:
       pages: read
     steps:
       - uses: actions/checkout@v4
+      - name: Testaa osinkotietojen tulkinta
+        run: python3 update_dividends.py --self-test
       - name: Tarkista osinkotiedot (torstai tai manuaalinen ajo)
         if: github.event_name != 'push'
         run: |
