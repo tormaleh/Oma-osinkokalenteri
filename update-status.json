@@ -1,9 +1,9 @@
 {
   "checked": "2026-12-13",
-  "result": "unchanged",
-  "message": "Fortum: Ei tunnistettua vahvistettua maksuerää. | Kesko: Ei tunnistettua uutta täydellistä osinkopäätöstä. | Orion: Ei yksiselitteistä linkkiä vuoden 2027 päätöstiedotteeseen. | Nordea: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Sampo: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Elisa: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Xact: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Kone: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Aktia: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Mandatum: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Marimekko: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Noho: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Harvia: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Kemira: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Huhtamäki: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Neste: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Konecranes: Vuoden 2027 päätöstiedotteen linkkiä ei tunnistettu. | Upm: Vuoden 2027 päätöstiedotteen linkkiä ei tunnistettu.",
+  "result": "error",
+  "message": "Fortum: Ei tunnistettua vahvistettua maksuerää. | Kesko: Ei tunnistettua uutta täydellistä osinkopäätöstä. | Orion: Ei yksiselitteistä linkkiä vuoden 2027 päätöstiedotteeseen. | Nordea: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Sampo: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Elisa: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Xact: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Kone: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Aktia: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Mandatum: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Marimekko: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Noho: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Harvia: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Kemira: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Huhtamäki: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Neste: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Konecranes: Vuoden 2027 päätöstiedotteen linkkiä ei tunnistettu. | Upm: Vuoden 2027 päätöstiedotteen linkkiä ei tunnistettu. | Wärtsilä: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Metso: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Valmet: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Stora Enso: HTTPError: lähdehaku epäonnistui; aiempi tieto säilytetty. | Nokia: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Fiskars: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Vaisala: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Alma Media: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Raisio: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Sanoma: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Posti: Päätöstiedote löytyi, mutta maksueriä ei voitu vahvistaa koneellisesti. | Tokmanni: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Olvi: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Apetit: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
   "source": "https://www.fortum.com/investors/annual-general-meeting",
-  "coverage": "Viikkohaku: 18/32 tietokannan arvopaperiryhmää. Osa uusista hakumoduuleista tunnistaa vain ensimmäisen erän tai maksetun osingon. Muut ovat perusennusteita. Nasdaq ei käytössä.",
+  "coverage": "Viikkohaku: 32/32 tietokannan arvopaperiryhmää. Kaikille lähdeseuranta; 30 ryhmällä maksujen tulkintamoduuli (osa eristä), 2 ryhmällä päätösten seuranta ja käsitarkistus. Nasdaq ei käytössä.",
   "sources": [
     {
       "issuer": "fortum",
@@ -112,7 +112,105 @@
       "result": "unchanged",
       "message": "Vuoden 2027 päätöstiedotteen linkkiä ei tunnistettu.",
       "source": "https://www.upm.com/investors/governance/general-meeting/"
+    },
+    {
+      "issuer": "wärtsilä",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://www.wartsila.com/investors/governance/general-meeting",
+      "mode": "parser"
+    },
+    {
+      "issuer": "metso",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://www.metso.com/corporate/investors/governance/agm/2027/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "valmet",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://www.valmet.com/investors/governance/annual-general-meeting/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "stora enso",
+      "result": "error",
+      "message": "HTTPError: lähdehaku epäonnistui; aiempi tieto säilytetty.",
+      "source": "https://www.storaenso.com/en/investors/shares-and-shareholders",
+      "mode": "parser"
+    },
+    {
+      "issuer": "nokia",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://www.nokia.com/about-us/investors/stock-information/dividend/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "fiskars",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://fiskarsgroup.com/investors/corporate-governance/annual-general-meeting-of-shareholders/annual-general-meeting-2027/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "vaisala",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://www.vaisala.com/en/investors/corporate-governance/general-meetings",
+      "mode": "parser"
+    },
+    {
+      "issuer": "alma media",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://www.almamedia.fi/en/investors/governance/general-meeting/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "raisio",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://www.raisio.com/en/investors/corporate-governance/annual-general-meeting/",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "sanoma",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://www.sanoma.com/en/investors/corporate-governance/annual-general-meetings/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "posti",
+      "result": "review",
+      "message": "Päätöstiedote löytyi, mutta maksueriä ei voitu vahvistaa koneellisesti.",
+      "source": "https://www.posti.com/en/press-release-3740552",
+      "mode": "parser"
+    },
+    {
+      "issuer": "tokmanni",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://tokmannigroup.com/en/investors/corporate-governance/general-meetings/agm2027/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "olvi",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://www.olvigroup.fi/en/investors/corporate-governance/annual-general-meeting-shareholders/the-annual-general-meeting-of-shareholders-2027/",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "apetit",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+      "source": "https://apetit.fi/en/for-investors/governance/annual-general-meeting/",
+      "mode": "parser"
     }
   ],
-  "version": "1.4.6"
+  "version": "1.5.1"
 }
