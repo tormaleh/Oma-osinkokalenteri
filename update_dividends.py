@@ -681,8 +681,8 @@ def last_parse(html,issuer,year=2027):
         if not first or not second:return {}
         v,e,t,d,m=first;v2,d2,m2=second
         if bool(e)!=bool(extra):return {}
-        if e is not None and (amount(v)+amount(e)!=amount(t) or amount(e)!=amount(extra)):return {}
-        v1=t if t is not None else v
+        if e and (amount(v)+amount(e)!=amount(t) or amount(e)!=amount(extra)):return {}
+        v1=t if t else v
         if amount(v1)+amount(v2)!=expected:return {}
         one,two=payment(d,m,v1,year),payment(d2,m2,v2,year)
         return {0:one,1:two} if one[0]<two[0] else {}
@@ -835,6 +835,8 @@ def last_self_test():
         assert not last_parse(fixture.replace('2027','2025'),name),name
     wa='The Meeting approved the Board of Directors’ proposal that a base dividend of EUR 0.60 per share plus an extraordinary dividend of EUR 0.40 per share, totalling EUR 1.00 per share, shall be paid for the financial year 2026. The dividend shall be paid in two instalments. The first instalment of the base dividend of EUR 0.30 per share plus an extraordinary dividend of EUR 0.40 per share, totalling EUR 0.70 per share, shall be paid to the shareholders on the record date. The payment day for this instalment is 23 March 2027. The second instalment of EUR 0.30 per share shall be paid in September 2027. The dividend record date is 16 September 2027. The second instalment is paid on 23 September 2027.'
     assert last_parse(wa,'wärtsilä')=={0:['03-23',.7,True],1:['09-23',.3,True]}
+    regular=wa.replace('a base dividend of EUR 0.60 per share plus an extraordinary dividend of EUR 0.40 per share, totalling EUR 1.00 per share,','a dividend of EUR 0.60 per share').replace('of the base dividend of EUR 0.30 per share plus an extraordinary dividend of EUR 0.40 per share, totalling EUR 0.70 per share,','of EUR 0.30 per share')
+    assert last_parse(regular,'wärtsilä')=={0:['03-23',.3,True],1:['09-23',.3,True]}
     assert not last_parse(wa.replace('approved','considered'),'wärtsilä')
     assert not last_parse(wa.replace('EUR 1.00','EUR 1.10'),'wärtsilä')
     assert not last_parse(samples['nokia'][0].replace('resolved','proposed'),'nokia')
