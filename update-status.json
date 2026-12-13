@@ -1,7 +1,28 @@
 {
   "checked": "2026-12-13",
   "result": "unchanged",
-  "message": "Ei yksiselitteistä vahvistettua vuoden 2027 maksuerää tunnistetussa muodossa. Aiempi tieto säilytetty.",
+  "message": "Fortum: Ei tunnistettua vahvistettua maksuerää. | Kesko: Ei tunnistettua uutta täydellistä osinkopäätöstä. | Orion: Ei yksiselitteistä linkkiä vuoden 2027 päätöstiedotteeseen.",
   "source": "https://www.fortum.com/investors/annual-general-meeting",
-  "coverage": "Fortum (pilotti); Nasdaq ei käytössä; muut omistukset eivät päivity automaattisesti."
+  "coverage": "Fortum, Kesko, Orion (3/7); Nasdaq, Nordea, Sampo, Elisa ja XACT eivät vielä automaattisessa haussa.",
+  "sources": [
+    {
+      "issuer": "fortum",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksuerää.",
+      "source": "https://www.fortum.com/investors/annual-general-meeting"
+    },
+    {
+      "issuer": "kesko",
+      "result": "unchanged",
+      "message": "Ei tunnistettua uutta täydellistä osinkopäätöstä.",
+      "source": "https://www.kesko.fi/en/investor/share-information/dividend-policy-and-dividend/"
+    },
+    {
+      "issuer": "orion",
+      "result": "unchanged",
+      "message": "Ei yksiselitteistä linkkiä vuoden 2027 päätöstiedotteeseen.",
+      "source": "https://www.orionpharma.com/investors/corporate-governance/agm/agm-2027/"
+    }
+  ],
+  "version": "1.4.2"
 }
