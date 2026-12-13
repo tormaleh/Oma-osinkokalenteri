@@ -662,6 +662,30 @@ def last_parse(html,issuer,year=2027):
         if not hit:return {}
         v,a,b=hit
         return {slot:payment(b if us else a,a if us else b,v,year)}
+    if issuer=='wärtsilä':
+        # The approved total includes any explicitly decided extraordinary dividend.
+        head=(r'The Meeting approved the Board of Directors.s proposal that a (?:base )?dividend of EUR\s+'+N+r' per share'
+              +r'(?: plus an extraordinary dividend of EUR\s+'+N+r' per share, totalling EUR\s+'+N+r' per share)?'
+              +r',? shall be paid for the financial year '+fy+r'\.\s*The dividend shall be paid in two instalments\.')
+        h=list(re.finditer(head,text,re.I))
+        if len(h)!=1:return {}
+        base,extra,total=h[0].groups()
+        if extra is not None and amount(base)+amount(extra)!=amount(total):return {}
+        expected=amount(total if total is not None else base)
+        tail=text[h[0].end():h[0].end()+2200]
+        first=unique(re.findall(r'The first instalment(?: of the base dividend)? of EUR\s+'+N+
+                    r' per share(?: plus an extraordinary dividend of EUR\s+'+N+r' per share, totalling EUR\s+'+N+r' per share)?'
+                    +r',? shall be paid to the shareholders[^.]{0,600}\.\s*The payment day for this instalment is '+D+y,tail,re.I))
+        second=unique(re.findall(r'The second instalment of EUR\s+'+N+
+                    r' per share shall be paid in [A-Za-z]+\s+'+y+r'\.[^.]{0,650}\.\s*The second instalment is paid on '+D+y,tail,re.I))
+        if not first or not second:return {}
+        v,e,t,d,m=first;v2,d2,m2=second
+        if bool(e)!=bool(extra):return {}
+        if e is not None and (amount(v)+amount(e)!=amount(t) or amount(e)!=amount(extra)):return {}
+        v1=t if t is not None else v
+        if amount(v1)+amount(v2)!=expected:return {}
+        one,two=payment(d,m,v1,year),payment(d2,m2,v2,year)
+        return {0:one,1:two} if one[0]<two[0] else {}
     if issuer=='nokia':
         p=(r'On '+D+r'20\d{2}, the Board resolved to distribute a dividend of EUR\s+'+N+
            r' per share\.\s*The dividend record date (?:was|is|will be) '+D+y+
@@ -749,6 +773,14 @@ def last_fetch(issuer):
             if updates:return updates,source,'unchanged',''
             return {},source,'review','Päätöstiedote löytyi, mutta maksueriä ei voitu vahvistaa koneellisesti.'
         if len(decisions)>1:return {},source,'review','Useita päätöslinkkejä; tarkista lähde.'
+        # Report target-year minutes and release references without downloading
+        # documents or third-party sites, including Nasdaq.
+        if issuer in ('raisio','olvi'):
+            p=LabelledLinks();p.feed(html)
+            for href,label in p.links:
+                words=re.sub(r'[-_/]+',' ',urlparse(href).path+' '+label).lower()
+                if re.search(r'\b2027\b',words) and re.search(r'\b(minutes|resolutions?|decisions?|stock exchange release)\b',words) and not re.search(r'\b(notice|proposals?|invitation)\b',words):
+                    return {},source,'review','Vuoden 2027 päätösasiakirjan viite löytyi; tarkista yhtiön lähdesivu käsin.'
         return {},source,'unchanged','Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.'
     except Exception as e:
         return {},source,'error',type(e).__name__+': lähdehaku epäonnistui; aiempi tieto säilytetty.'
@@ -781,7 +813,7 @@ def check_last(data,today):
                 try:status,message=last_apply(data,name,updates,source,today)
                 except Exception as e:status,message='error',type(e).__name__+': aiempi tieto säilytetty.'
             results.append({'issuer':name,'result':status,'message':message,'source':source,
-                            'mode':'monitor' if name in ('wärtsilä','raisio','olvi') else 'parser'})
+                            'mode':'monitor' if name in ('raisio','olvi') else 'parser'})
         return results
 
 def last_self_test():
@@ -801,6 +833,10 @@ def last_self_test():
     for name,(fixture,expected) in samples.items():
         assert last_parse(fixture,name)==expected,name
         assert not last_parse(fixture.replace('2027','2025'),name),name
+    wa='The Meeting approved the Board of Directors’ proposal that a base dividend of EUR 0.60 per share plus an extraordinary dividend of EUR 0.40 per share, totalling EUR 1.00 per share, shall be paid for the financial year 2026. The dividend shall be paid in two instalments. The first instalment of the base dividend of EUR 0.30 per share plus an extraordinary dividend of EUR 0.40 per share, totalling EUR 0.70 per share, shall be paid to the shareholders on the record date. The payment day for this instalment is 23 March 2027. The second instalment of EUR 0.30 per share shall be paid in September 2027. The dividend record date is 16 September 2027. The second instalment is paid on 23 September 2027.'
+    assert last_parse(wa,'wärtsilä')=={0:['03-23',.7,True],1:['09-23',.3,True]}
+    assert not last_parse(wa.replace('approved','considered'),'wärtsilä')
+    assert not last_parse(wa.replace('EUR 1.00','EUR 1.10'),'wärtsilä')
     assert not last_parse(samples['nokia'][0].replace('resolved','proposed'),'nokia')
     assert not last_parse(samples['posti'][0].replace('0.80','0.90'),'posti')
     assert not last_parse(samples['stora enso'][0].split('Dividend payment:')[0],'stora enso')
@@ -860,7 +896,7 @@ def main():
         'checked':today, 'result':'updated' if changed else ('error' if errors else ('review' if review else 'unchanged')),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
         'source':AGM,
-        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. Kaikille lähdeseuranta; 29 ryhmällä maksujen tulkintamoduuli (osa eristä), 3 ryhmällä päätösten seuranta ja käsitarkistus. Nasdaq ei käytössä.',
+        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. Kaikille lähdeseuranta; 30 ryhmällä maksujen tulkintamoduuli (osa eristä), 2 ryhmällä päätösten seuranta ja käsitarkistus. Nasdaq ei käytössä.',
         'sources':results, 'version':'1.5.1'
     }
     print(json.dumps(report, ensure_ascii=False))
