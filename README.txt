@@ -7,3 +7,5 @@ Omistukset > Tuo omistukset: valitse .xlsx tai UTF-8 CSV, välilehti, otsikkoriv
 Omistukset > Tiedot: Varmuuskopioi (JSON) tallentaa omistukset ja maksut. Palauta varmuuskopio korvaa nykyiset tiedot vahvistuksen jälkeen. Säilytä tiedosto yksityisesti, ei julkisessa GitHubissa.
 
 Päivitetty välimuisti sisältää import.js:n. Offline-käyttö vaatii ensin onnistuneen latauksen HTTPS-osoitteesta. Testaa iPhonella ennen oikeiden tietojen käyttöönottoa.
+
+Versio 1.2: Maksut > Automaattinen ennuste 2027. Seitsemän julkista vertailusarjaa, ei reaaliaikainen tietopalvelu. Vuoden 2026 taso, arvioidut päivät; Kesko tammikuun 2027 erä päätetty. Muut omistukset: omat vahvistetut 2026 maksut tai puuttuva tieto. SEK-kurssi käyttäjältä. Olemassa olevat 2027 maksut ohitetaan omistuskohtaisesti. Varmuuskopioi ennen päivitystä.

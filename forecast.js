@@ -1,0 +1,14 @@
+/* Public reference data only. Calendar-year baseline, not consensus forecasts. */
+const Forecast=(()=>{
+const catalog=[
+{names:['kesko','kesko a','kesko b','keskoa','keskob','kesko oyj a','kesko oyj b','kesko oyj'],items:[['01-21',.22,true],['04-08',.23],['07-23',.22],['10-22',.23]],source:'https://www.kesko.fi/en/investor/share-information/dividend-policy-and-dividend/'},
+{names:['nordea','nordea bank abp','nordea bank oyj','nordea bank'],items:[['04-02',.96],['08-13',.34]],source:'https://www.nordea.com/en/investors/dividend'},
+{names:['sampo','sampo a','sampo oyj','sampo oyj a'],items:[['05-05',.36]],source:'https://www.sampo.com/fi/sijoittajat/vuosiraportointi/vuosi2025/'},
+{names:['fortum','fortum oyj'],items:[['04-14',.74]],source:'https://www.fortum.com/fi/media/2026/03/fortum-oyjn-vuoden-2026-varsinaisen-yhtiokouksen-paatokset'},
+{names:['orion','orion a','orion b','orion oyj a','orion oyj b','orion oyj'],items:[['04-02',.9],['10-27',.9]],source:'https://production.orion.fi/newsroom/all-news/releases/stock-releases/2026/decisions-taken-by-orion-corporations-annual-general-meeting-and-board-of-directors-organising-meeting-on-24-march-2026/'},
+{names:['elisa','elisa oyj'],items:[['01-15',.6],['04-15',.6],['07-15',.6],['11-04',.6]],source:'https://elisa.com/corporate/investors/share/distribution-policy-and-dividend/'},
+{names:['xact högutdelande','xact norden högutdelande','xact nordic high dividend low volatility','xact norden högutdelande etf','xact högutdelande etf'],items:[['03-15',1.9],['05-15',1.9],['09-15',1.9],['11-16',1.9]],currency:'SEK',source:'https://www.xact.se/sv/News?articleId=64kNaZUrTWkzmzMC6lFX7T&year=2026'}];
+const norm=s=>String(s).normalize('NFC').toLowerCase().trim().replace(/\s+/g,' ');
+function plan(state,rate){let rows=[],missing=[],skipped=[];for(const h of state.holdings){if(state.payments.some(p=>p.holding===h.id&&p.date.startsWith('2027-'))){skipped.push(h.name);continue;}let c=catalog.find(c=>c.names.includes(norm(h.name)));let prior=state.payments.filter(p=>p.holding===h.id&&p.date.startsWith('2026-')&&p.status==='Vahvistettu');if(c){if(c.currency==='SEK'&&!(Number.isFinite(rate)&&rate>0)){missing.push(h.name+' (SEK/EUR-kurssi puuttuu)');continue;}for(const [date,amount,confirmed] of c.items)rows.push({holding:h.id,name:h.name,date:'2027-'+date,amount:c.currency==='SEK'?amount/rate:amount,status:confirmed?'Vahvistettu':'Ennuste',qty:h.qty,source:c.source});}else if(prior.length){for(const p of prior)rows.push({holding:h.id,name:h.name,date:'2027-'+p.date.slice(5),amount:p.amount,status:'Ennuste',qty:h.qty,source:'Omat vahvistetut 2026 maksut (vuoden kattavuutta ei tarkisteta)'});}else missing.push(h.name);}return {rows,missing,skipped};}
+return {plan,catalog};})();
+if(typeof module!=='undefined')module.exports=Forecast;
