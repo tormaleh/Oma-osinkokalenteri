@@ -12,7 +12,9 @@
         "keskob",
         "kesko oyj a",
         "kesko oyj b",
-        "kesko oyj"
+        "kesko oyj",
+        "keskoa.he",
+        "keskob.he"
       ],
       "items": [
         [
@@ -42,7 +44,9 @@
         "nordea",
         "nordea bank abp",
         "nordea bank oyj",
-        "nordea bank"
+        "nordea bank",
+        "ndafi",
+        "ndafi.he"
       ],
       "items": [
         [
@@ -63,7 +67,8 @@
         "sampo",
         "sampo a",
         "sampo oyj",
-        "sampo oyj a"
+        "sampo oyj a",
+        "sampo.he"
       ],
       "items": [
         [
@@ -78,7 +83,8 @@
     {
       "names": [
         "fortum",
-        "fortum oyj"
+        "fortum oyj",
+        "fortum.he"
       ],
       "items": [
         [
@@ -97,7 +103,11 @@
         "orion b",
         "orion oyj a",
         "orion oyj b",
-        "orion oyj"
+        "orion oyj",
+        "ornav",
+        "ornbv",
+        "ornav.he",
+        "ornbv.he"
       ],
       "items": [
         [
@@ -116,7 +126,8 @@
     {
       "names": [
         "elisa",
-        "elisa oyj"
+        "elisa oyj",
+        "elisa.he"
       ],
       "items": [
         [
@@ -169,6 +180,549 @@
       "currency": "SEK",
       "source": "https://www.xact.se/sv/News?articleId=64kNaZUrTWkzmzMC6lFX7T&year=2026",
       "note": "Vuoden 2026 osinkotaso/maksurytmi tarkistettu 13.12.2026 osittain; vuoden 2027 erät arvioita, paitsi vahvistettu Keskon tammikuun erä."
+    },
+    {
+      "names": [
+        "kone",
+        "kone oyj",
+        "kone b",
+        "kone oyj b",
+        "knebv",
+        "kone.he",
+        "knebv.he"
+      ],
+      "items": [
+        [
+          "03-16",
+          1.8
+        ]
+      ],
+      "source": "https://www.kone.com/global/en/investors/share-and-shareholders/dividends-and-splits.html",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. B-osake."
+    },
+    {
+      "names": [
+        "wärtsilä",
+        "wartsila",
+        "wärtsilä oyj",
+        "wartsila oyj",
+        "wärtsilä oyj abp",
+        "wrt1v",
+        "wartsila.he",
+        "wrt1v.he"
+      ],
+      "items": [
+        [
+          "03-23",
+          0.27
+        ],
+        [
+          "09-23",
+          0.27
+        ]
+      ],
+      "source": "https://www.wartsila.com/investors/financial-information/dividends",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. Vuoden 2026 ylimääräinen 0,52 euron osinko jätetty pois."
+    },
+    {
+      "names": [
+        "upm",
+        "upm-kymmene",
+        "upm-kymmene oyj",
+        "upm.he"
+      ],
+      "items": [
+        [
+          "04-21",
+          0.75
+        ],
+        [
+          "11-06",
+          0.75
+        ]
+      ],
+      "source": "https://www.upm.com/investors/share-information/dividend/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "huhtamäki",
+        "huhtamaki",
+        "huhtamäki oyj",
+        "huhtamaki oyj",
+        "huh1v",
+        "huhtamaki.he",
+        "huh1v.he"
+      ],
+      "items": [
+        [
+          "05-11",
+          0.57
+        ],
+        [
+          "10-08",
+          0.57
+        ]
+      ],
+      "source": "https://www.huhtamaki.com/en/investors/share-and-shareholders/dividend/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "neste",
+        "neste oyj",
+        "neste.he"
+      ],
+      "items": [
+        [
+          "04-07",
+          0.2
+        ]
+      ],
+      "source": "https://www.neste.com/investors/corporate-governance/annual-general-meeting/agm-2026",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. Historiallinen vertailuarvo; osinkopolitiikka muuttunut."
+    },
+    {
+      "names": [
+        "metso",
+        "metso oyj",
+        "metso.he"
+      ],
+      "items": [
+        [
+          "05-04",
+          0.2
+        ],
+        [
+          "10-30",
+          0.2
+        ]
+      ],
+      "source": "https://www.metso.com/corporate/media/news/2026/4/resolutions-of-metsos-annual-general-meeting/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "konecranes",
+        "konecranes oyj",
+        "kcr",
+        "konecranes.he",
+        "kcr.he"
+      ],
+      "items": [
+        [
+          "04-08",
+          0.75
+        ]
+      ],
+      "source": "https://investors.konecranes.com/dividend-and-dividend-policy",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. Vuoden 2026 osinko 2,25 EUR ennen 1:3 splittiä; 0,75 EUR nykyistä osaketta kohti. Päivä arvio."
+    },
+    {
+      "names": [
+        "valmet",
+        "valmet oyj",
+        "valmt",
+        "valmet.he",
+        "valmt.he"
+      ],
+      "items": [
+        [
+          "04-09",
+          0.68
+        ],
+        [
+          "10-07",
+          0.67
+        ]
+      ],
+      "source": "https://www.valmet.com/news/stock-exchange-releases/2026/decisions-taken-by-valmet-oyjs-annual-general-meeting-and-the-organizing-meeting-of-the-board-of-directors/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "stora enso",
+        "stora enso oyj",
+        "stora enso a",
+        "stora enso r",
+        "stora enso oyj a",
+        "stora enso oyj r",
+        "steav",
+        "sterv",
+        "steav.he",
+        "sterv.he"
+      ],
+      "items": [
+        [
+          "04-08",
+          0.13
+        ],
+        [
+          "10-02",
+          0.12
+        ]
+      ],
+      "source": "https://www.storaenso.com/en/investors/shares-and-shareholders",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "nokia",
+        "nokia oyj",
+        "nokia.he"
+      ],
+      "items": [
+        [
+          "02-09",
+          0.03
+        ],
+        [
+          "05-07",
+          0.04
+        ],
+        [
+          "08-06",
+          0.04
+        ],
+        [
+          "11-05",
+          0.03
+        ]
+      ],
+      "source": "https://www.nokia.com/about-us/investors/stock-information/dividend/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. Neljän erän historiallinen arvio; ei päätös."
+    },
+    {
+      "names": [
+        "noho",
+        "noho partners",
+        "noho partners oyj",
+        "noho.he"
+      ],
+      "items": [
+        [
+          "05-15",
+          0.07
+        ],
+        [
+          "08-19",
+          0.08
+        ],
+        [
+          "11-18",
+          0.08
+        ]
+      ],
+      "source": "https://www.noho.fi/en/investors/share-information/dividend/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "fiskars",
+        "fiskars oyj",
+        "fiskars oyj abp",
+        "fskrs",
+        "fiskars.he",
+        "fskrs.he"
+      ],
+      "items": [
+        [
+          "03-20",
+          0.21
+        ],
+        [
+          "06-11",
+          0.21
+        ],
+        [
+          "09-18",
+          0.21
+        ],
+        [
+          "12-15",
+          0.21
+        ]
+      ],
+      "source": "https://fiskarsgroup.com/news/stock-exchange-release/resolutions-of-fiskars-corporations-annual-general-meeting-2026/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. Neljän erän arvio, päivät suuntaa antavia."
+    },
+    {
+      "names": [
+        "kemira",
+        "kemira oyj",
+        "kemira.he"
+      ],
+      "items": [
+        [
+          "04-08",
+          0.38
+        ],
+        [
+          "10-13",
+          0.38
+        ]
+      ],
+      "source": "https://www.kemira.com/investors/share-information/dividend/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "vaisala",
+        "vaisala oyj",
+        "vaisala a",
+        "vaisala oyj a",
+        "vaias",
+        "vaisala.he",
+        "vaias.he"
+      ],
+      "items": [
+        [
+          "04-02",
+          0.86
+        ]
+      ],
+      "source": "https://www.vaisala.com/en/stock-exchange-releases/2026-03/resolutions-vaisala-corporation-annual-general-meeting-and-board-directors",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "alma media",
+        "alma media oyj",
+        "alma",
+        "alma.he"
+      ],
+      "items": [
+        [
+          "04-20",
+          0.48
+        ]
+      ],
+      "source": "https://www.almamedia.fi/en/blog/2026/04/09/decisions-of-the-annual-general-meeting-and-the-board-of-directors-of-alma-media-corporation-in-2026/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "raisio",
+        "raisio oyj",
+        "raisio v",
+        "raisio k",
+        "raisio oyj v",
+        "raisio oyj k",
+        "raivv",
+        "raivk",
+        "raisio.he",
+        "raivv.he",
+        "raivk.he"
+      ],
+      "items": [
+        [
+          "04-28",
+          0.15
+        ]
+      ],
+      "source": "https://view.news.eu.nasdaq.com/view?id=bdd7ff94b2b4f63827c77a84563995a8c&lang=en",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. Yhtiön julkinen päätöstiedote, ei Nasdaqin automaattista hakua."
+    },
+    {
+      "names": [
+        "harvia",
+        "harvia oyj",
+        "harvia.he"
+      ],
+      "items": [
+        [
+          "04-24",
+          0.39
+        ],
+        [
+          "10-26",
+          0.38
+        ]
+      ],
+      "source": "https://harviagroup.com/harvias-share/dividend/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "sanoma",
+        "sanoma oyj",
+        "sanoma.he"
+      ],
+      "items": [
+        [
+          "05-19",
+          0.14
+        ],
+        [
+          "09-22",
+          0.14
+        ],
+        [
+          "11-10",
+          0.14
+        ]
+      ],
+      "source": "https://www.sanoma.com/en/news/2026/nasdaq/decisions-taken-by-sanoma-corporations-annual-general-meeting-and-board-of-directors/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "posti",
+        "posti group",
+        "posti group oyj",
+        "posti.he"
+      ],
+      "items": [
+        [
+          "04-24",
+          0.42
+        ],
+        [
+          "10-26",
+          0.42
+        ]
+      ],
+      "source": "https://www.posti.com/en/press-release-3740552",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "tokmanni",
+        "tokmanni group",
+        "tokmanni group oyj",
+        "tokmanni oyj",
+        "tokman",
+        "tokmanni.he",
+        "tokman.he"
+      ],
+      "items": [
+        [
+          "05-13",
+          0.17
+        ],
+        [
+          "11-19",
+          0.17
+        ]
+      ],
+      "source": "https://tokmannigroup.com/en/investors/shares-and-shareholders/dividend-policy-and-dividend/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "marimekko",
+        "marimekko oyj",
+        "mekko",
+        "marimekko.he",
+        "mekko.he"
+      ],
+      "items": [
+        [
+          "04-27",
+          0.42
+        ]
+      ],
+      "source": "https://company.marimekko.com/investors/share-information/share-and-share-capital/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "olvi",
+        "olvi oyj",
+        "olvi a",
+        "olvi oyj a",
+        "olvas",
+        "olvi.he",
+        "olvas.he"
+      ],
+      "items": [
+        [
+          "04-30",
+          0.67
+        ],
+        [
+          "09-30",
+          0.68
+        ]
+      ],
+      "source": "https://view.news.eu.nasdaq.com/view?id=bdbe36bbcd7b30b69850a305d5eefe4c4&lang=en&src=micro",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. Yhtiön julkinen päätöstiedote, ei Nasdaqin automaattista hakua."
+    },
+    {
+      "names": [
+        "mandatum",
+        "mandatum oyj",
+        "manta",
+        "mandatum.he",
+        "manta.he"
+      ],
+      "items": [
+        [
+          "05-21",
+          0.85
+        ]
+      ],
+      "source": "https://www.mandatum.fi/en/group/investors/share/dividend/",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. Historiallinen vertailuarvo, ei ennuste tuloksesta."
+    },
+    {
+      "names": [
+        "aktia",
+        "aktia pankki",
+        "aktia pankki oyj",
+        "aktia bank",
+        "aktia bank abp",
+        "aktia bank plc",
+        "aktia.he"
+      ],
+      "items": [
+        [
+          "04-14",
+          0.8
+        ]
+      ],
+      "source": "https://www.aktia.com/en/investors/shareholder-information/dividend-policy-and-dividend",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "apetit",
+        "apetit oyj",
+        "apetit.he"
+      ],
+      "items": [
+        [
+          "04-24",
+          0.7
+        ]
+      ],
+      "source": "https://apetit.fi/en/news-article/?id=71960159&t=s",
+      "currency": "EUR",
+      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
     }
   ]
 }
