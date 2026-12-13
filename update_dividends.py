@@ -664,7 +664,7 @@ def last_parse(html,issuer,year=2027):
         return {slot:payment(b if us else a,a if us else b,v,year)}
     if issuer=='wärtsilä':
         # The approved total includes any explicitly decided extraordinary dividend.
-        head=(r'The Meeting approved the Board of Directors.s proposal that a (?:base )?dividend of EUR\s+'+N+r' per share'
+        head=(r'The Meeting approved the Board of Directors.s? proposal that a (?:base )?dividend of EUR\s+'+N+r' per share'
               +r'(?: plus an extraordinary dividend of EUR\s+'+N+r' per share, totalling EUR\s+'+N+r' per share)?'
               +r',? shall be paid for the financial year '+fy+r'\.\s*The dividend shall be paid in two instalments\.')
         h=list(re.finditer(head,text,re.I))
