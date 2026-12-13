@@ -1,3 +1,9 @@
-OSINKOKALENTERI 1.0
-Avaa index.html Windowsissa kokeillaksesi. iPhone-asennukseen julkaise kaikki tiedostot samassa GitHub Pages -hakemistossa HTTPS-osoitteessa. Avaa osoite Safarissa ja valitse Jaa > Lisää Koti-valikkoon. Avaa sovellus kerran verkkoyhteydellä ennen offline-testiä.
-Esimerkit ovat kuvitteellisia. Maksut ovat bruttomääriä euroina; valuuttamuunnoksia ei tehdä. Omistusmäärä vaikuttaa kaikkiin maksuihin, myös menneisiin. CSV on vientiä varten; automaattista palautusta ei vielä ole. Tiedot ovat paikallisia, eivät synkronoidu laitteiden välillä ja voivat hävitä selaindatan tyhjennyksessä. Älä lisää oikeita salkkutietoja julkiseen lähdekoodiin.
+Osinkokalenteri 1.1
+
+Päivitys: kopioi kaikki sovellustiedostot nykyisen GitHub Pages -repositorion juureen. Älä poista sovellusta iPhonesta. Käytä samaa verkko-osoitetta; paikallisen tallennuksen avain on ennallaan. Sulje ja avaa sovellus verkossa uudelleen, kun julkaisu on valmis. Tarkista versio 1.1 ennen muokkaamista.
+
+Omistukset > Tuo omistukset: valitse .xlsx tai UTF-8 CSV, välilehti, otsikkorivi sekä nimi- ja määräsarakkeet. Tarkista esikatselu. Samannimiset tuontirivit summataan. Päivitys säilyttää nykyiset maksut ja muut omistukset; korvaava tuonti poistaa kaikki vanhat maksut. Excelin kaavoista luetaan vain tiedostoon tallennetut arvot. Vanha .xls ei ole tuettu. Tuonti ei hae osinkoja eikä lähetä tietoja palvelimelle.
+
+Omistukset > Tiedot: Varmuuskopioi (JSON) tallentaa omistukset ja maksut. Palauta varmuuskopio korvaa nykyiset tiedot vahvistuksen jälkeen. Säilytä tiedosto yksityisesti, ei julkisessa GitHubissa.
+
+Päivitetty välimuisti sisältää import.js:n. Offline-käyttö vaatii ensin onnistuneen latauksen HTTPS-osoitteesta. Testaa iPhonella ennen oikeiden tietojen käyttöönottoa.
