@@ -1,2 +1,2 @@
-Osinkokalenteri 1.3.2
-Pura ZIP ja avaa index.html. JavaScript on nyt HTML-tiedoston sisällä. GitHub Pages: lataa kaikki tiedostot samaan repositorion juureen. Säilytä paikalliset tiedot ja tee JSON-varmuuskopio ennen päivitystä.
+Osinkokalenteri 1.4
+Julkaise kaikki tiedostot GitHub Pagesissa. Maksut > Päivitä osinkotiedot verkosta lataa dividends-2027.json. Tiedosto on ylläpidettävä julkaistu vertailuaineisto, ei automaattinen pörssitiedotehaku. Omia sääntöjä ja aiempia kalenterimaksuja ei korvata. Varmuuskopioi ennen päivitystä.

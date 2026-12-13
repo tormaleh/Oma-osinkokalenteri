@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "year": 2027,
+  "published": "2026-12-13",
+  "catalog": [
+    {
+      "names": [
+        "kesko",
+        "kesko a",
+        "kesko b",
+        "keskoa",
+        "keskob",
+        "kesko oyj a",
+        "kesko oyj b",
+        "kesko oyj"
+      ],
+      "items": [
+        [
+          "01-21",
+          0.22,
+          true
+        ],
+        [
+          "04-08",
+          0.23
+        ],
+        [
+          "07-23",
+          0.22
+        ],
+        [
+          "10-22",
+          0.23
+        ]
+      ],
+      "source": "https://www.kesko.fi/en/investor/share-information/dividend-policy-and-dividend/",
+      "currency": "EUR",
+      "note": "Vuoden 2026 osinkotaso/maksurytmi tarkistettu 13.12.2026 osittain; vuoden 2027 erät arvioita, paitsi vahvistettu Keskon tammikuun erä."
+    },
+    {
+      "names": [
+        "nordea",
+        "nordea bank abp",
+        "nordea bank oyj",
+        "nordea bank"
+      ],
+      "items": [
+        [
+          "04-02",
+          0.96
+        ],
+        [
+          "08-13",
+          0.34
+        ]
+      ],
+      "source": "https://www.nordea.com/en/investors/dividend",
+      "currency": "EUR",
+      "note": "Vuoden 2026 osinkotaso/maksurytmi tarkistettu 13.12.2026 osittain; vuoden 2027 erät arvioita, paitsi vahvistettu Keskon tammikuun erä."
+    },
+    {
+      "names": [
+        "sampo",
+        "sampo a",
+        "sampo oyj",
+        "sampo oyj a"
+      ],
+      "items": [
+        [
+          "05-05",
+          0.36
+        ]
+      ],
+      "source": "https://www.sampo.com/fi/sijoittajat/vuosiraportointi/vuosi2025/",
+      "currency": "EUR",
+      "note": "Version 1.3.2 perusarvio; ei uutta lähdetarkistusta."
+    },
+    {
+      "names": [
+        "fortum",
+        "fortum oyj"
+      ],
+      "items": [
+        [
+          "04-14",
+          0.74
+        ]
+      ],
+      "source": "https://www.fortum.com/fi/media/2026/03/fortum-oyjn-vuoden-2026-varsinaisen-yhtiokouksen-paatokset",
+      "currency": "EUR",
+      "note": "Version 1.3.2 perusarvio; ei uutta lähdetarkistusta."
+    },
+    {
+      "names": [
+        "orion",
+        "orion a",
+        "orion b",
+        "orion oyj a",
+        "orion oyj b",
+        "orion oyj"
+      ],
+      "items": [
+        [
+          "04-02",
+          0.9
+        ],
+        [
+          "10-27",
+          0.9
+        ]
+      ],
+      "source": "https://production.orion.fi/newsroom/all-news/releases/stock-releases/2026/decisions-taken-by-orion-corporations-annual-general-meeting-and-board-of-directors-organising-meeting-on-24-march-2026/",
+      "currency": "EUR",
+      "note": "Version 1.3.2 perusarvio; ei uutta lähdetarkistusta."
+    },
+    {
+      "names": [
+        "elisa",
+        "elisa oyj"
+      ],
+      "items": [
+        [
+          "01-15",
+          0.6
+        ],
+        [
+          "04-15",
+          0.6
+        ],
+        [
+          "07-15",
+          0.6
+        ],
+        [
+          "11-04",
+          0.6
+        ]
+      ],
+      "source": "https://elisa.com/corporate/investors/share/distribution-policy-and-dividend/",
+      "currency": "EUR",
+      "note": "Version 1.3.2 perusarvio; ei uutta lähdetarkistusta."
+    },
+    {
+      "names": [
+        "xact högutdelande",
+        "xact norden högutdelande",
+        "xact nordic high dividend low volatility",
+        "xact norden högutdelande etf",
+        "xact högutdelande etf"
+      ],
+      "items": [
+        [
+          "03-15",
+          1.9
+        ],
+        [
+          "05-15",
+          1.9
+        ],
+        [
+          "09-15",
+          1.9
+        ],
+        [
+          "11-16",
+          1.9
+        ]
+      ],
+      "currency": "SEK",
+      "source": "https://www.xact.se/sv/News?articleId=64kNaZUrTWkzmzMC6lFX7T&year=2026",
+      "note": "Vuoden 2026 osinkotaso/maksurytmi tarkistettu 13.12.2026 osittain; vuoden 2027 erät arvioita, paitsi vahvistettu Keskon tammikuun erä."
+    }
+  ]
+}
