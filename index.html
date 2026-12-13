@@ -50,7 +50,7 @@ render();if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.s
 
 function showRules(){
  const el=$('rulesPanel');if(!el)return;
- const rules=state.rules||[], auto=new Set(['fortum','kesko','orion','nordea','sampo','elisa','xact högutdelande','kone','aktia','mandatum','marimekko','noho','harvia','kemira','huhtamäki','neste','konecranes','upm','metso','valmet','stora enso','nokia','fiskars','vaisala','alma media','sanoma','posti','tokmanni','apetit']), partial=new Set(['aktia','mandatum','harvia','kemira','metso','valmet','fiskars','tokmanni']), monitor=new Set(['wärtsilä','raisio','olvi']);
+ const rules=state.rules||[], auto=new Set(['fortum','kesko','orion','nordea','sampo','elisa','xact högutdelande','kone','aktia','mandatum','marimekko','noho','harvia','kemira','huhtamäki','neste','konecranes','upm','metso','valmet','stora enso','nokia','fiskars','vaisala','alma media','sanoma','posti','tokmanni','apetit','wärtsilä']), partial=new Set(['aktia','mandatum','harvia','kemira','metso','valmet','fiskars','tokmanni']), monitor=new Set(['raisio','olvi']);
  let matched=0,own=0,zero=0,missing=0;
  const rows=state.holdings.map(h=>{
   const r=rules.find(x=>Forecast.norm(x.name)===Forecast.norm(h.name));
@@ -83,7 +83,7 @@ function validateCatalog(data){
  });return {schema:1,year:2027,published:data.published,catalog:clean};
 }
 function useCatalog(data){const clean=validateCatalog(data);Forecast.catalog.splice(0,Forecast.catalog.length,...clean.catalog);catalogDate=clean.published;return clean;}
-let weeklyStatus='Viikkohaku: 32 hakukohdetta. 29 ryhmällä maksujen tulkintamoduuli (osa eristä), 3 ryhmällä lähdeseuranta ja käsitarkistus.';
+let weeklyStatus='Viikkohaku: 32 hakukohdetta. 30 ryhmällä maksujen tulkintamoduuli (osa eristä), 2 ryhmällä lähdeseuranta ja käsitarkistus.';
 function catalogStatus(message){const el=$('catalogStatus');if(el)el.textContent=(message||'Vertailutietokanta: '+catalogDate+' · Omia sääntöjä ei korvata. Kalenteripäivitys vaatii hyväksynnän.')+' · '+weeklyStatus;}
 async function readWeeklyStatus(){if(location.protocol==='file:')return;try{const r=await fetch('./update-status.json?refresh='+Date.now(),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();weeklyStatus='Viikkohaku '+(d.checked||'ei vielä ajettu')+': '+String(d.message||'')+' '+String(d.coverage||'');}catch(e){weeklyStatus='Viikkohaun tilaa ei saatu; aiemmat osinkotiedot säilyvät.';}}
 try{const cached=localStorage.getItem(catalogKey);if(cached)useCatalog(JSON.parse(cached));}catch(e){console.warn(e);}
