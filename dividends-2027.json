@@ -936,6 +936,59 @@
       ],
       "source": "https://unitedbankers.fi/fi/united-bankers-oyj/osake/osinkopolitiikka/",
       "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. "
+    },
+    {
+      "names": [
+        "digia",
+        "digia oyj",
+        "digia.he",
+        "fi0009007983"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "04-02",
+          0.19
+        ]
+      ],
+      "source": "https://digia.com/sijoittajat/hallinnointi/yhtiokokoukset/yhtiokokous-2026",
+      "note": "Vuoden 2026 julkistettu osinko, vuoden 2027 perusennuste. Maksupäivä arvio. Ei automaattista viikkohakua."
+    },
+    {
+      "names": [
+        "etteplan",
+        "etteplan oyj",
+        "ette",
+        "ette.he",
+        "fi0009008650"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "04-20",
+          0.22
+        ]
+      ],
+      "source": "https://www.etteplan.com/investors/etteplan-shares/dividend-and-payment-history/",
+      "note": "Vuoden 2026 julkistettu osinko, vuoden 2027 perusennuste. Maksupäivä arvio. Ei automaattista viikkohakua."
+    },
+    {
+      "names": [
+        "anora",
+        "anora group oyj",
+        "anora group",
+        "anora.he",
+        "fi4000292438"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "04-23",
+          0.24
+        ]
+      ],
+      "source": "https://anora.com/en/decisions-taken-by-anoras-annual-general-meeting-2026-and-the-organisational-meeting-of-the-board-of-directors-140420261315",
+      "note": "Vuoden 2026 julkistettu osinko, vuoden 2027 perusennuste. Maksupäivä arvio. Ei automaattista viikkohakua."
     }
   ],
   "directory": [
@@ -948,7 +1001,8 @@
         "aallon group oyj",
         "aallon group",
         "aallon",
-        "aallon.he"
+        "aallon.he",
+        "fi4000369608"
       ],
       "catalogId": null,
       "market": "First North (suuntaa antava)"
@@ -962,7 +1016,8 @@
         "admicom oyj",
         "admicom",
         "admcm",
-        "admcm.he"
+        "admcm.he",
+        "fi4000251830"
       ],
       "catalogId": null,
       "market": "First North (suuntaa antava)"
@@ -990,7 +1045,8 @@
         "afarak group se",
         "afarak group",
         "afagr",
-        "afagr.he"
+        "afagr.he",
+        "fi0009800098"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1021,7 +1077,8 @@
         "aktia.he",
         "aktia bank",
         "aktia bank abp",
-        "aktia bank plc"
+        "aktia bank plc",
+        "fi4000058870"
       ],
       "catalogId": "aktia",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1035,7 +1092,8 @@
         "alexandria group oyj",
         "alexandria group",
         "alex",
-        "alex.he"
+        "alex.he",
+        "fi4000153465"
       ],
       "catalogId": null,
       "market": "First North (suuntaa antava)"
@@ -1077,9 +1135,10 @@
         "anora group oyj",
         "anora group",
         "anora",
-        "anora.he"
+        "anora.he",
+        "fi4000292438"
       ],
-      "catalogId": null,
+      "catalogId": "anora",
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
@@ -1117,7 +1176,8 @@
       "aliases": [
         "aspo oyj",
         "aspo",
-        "aspo.he"
+        "aspo.he",
+        "fi0009008072"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1145,7 +1205,8 @@
         "asuntosalkku oyj",
         "asuntosalkku",
         "asunto",
-        "asunto.he"
+        "asunto.he",
+        "fi4000517602"
       ],
       "catalogId": null,
       "market": "First North (suuntaa antava)"
@@ -1268,7 +1329,8 @@
         "capman oyj",
         "capman",
         "capman.he",
-        "capman plc"
+        "capman plc",
+        "fi0009009377"
       ],
       "catalogId": "capman",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1282,7 +1344,8 @@
         "citycon oyj",
         "citycon",
         "cty1s",
-        "cty1s.he"
+        "cty1s.he",
+        "fi4000369947"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1323,7 +1386,8 @@
       "aliases": [
         "consti oyj",
         "consti",
-        "consti.he"
+        "consti.he",
+        "fi4000178256"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1337,7 +1401,8 @@
         "detection technology oyj",
         "detection technology",
         "detec",
-        "detec.he"
+        "detec.he",
+        "fi4000115464"
       ],
       "catalogId": null,
       "market": "First North (suuntaa antava)"
@@ -1350,9 +1415,10 @@
       "aliases": [
         "digia oyj",
         "digia",
-        "digia.he"
+        "digia.he",
+        "fi0009007983"
       ],
-      "catalogId": null,
+      "catalogId": "digia",
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
@@ -1513,7 +1579,8 @@
         "enento group oyj",
         "enento group",
         "enento",
-        "enento.he"
+        "enento.he",
+        "fi4000123195"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1541,7 +1608,8 @@
         "eq oyj",
         "eq",
         "eqv1v",
-        "eqv1v.he"
+        "eqv1v.he",
+        "fi0009009617"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1555,9 +1623,10 @@
         "etteplan oyj",
         "etteplan",
         "ette",
-        "ette.he"
+        "ette.he",
+        "fi0009008650"
       ],
-      "catalogId": null,
+      "catalogId": "etteplan",
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
@@ -1568,7 +1637,8 @@
       "aliases": [
         "evli oyj",
         "evli",
-        "evli.he"
+        "evli.he",
+        "fi4000513437"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1596,7 +1666,8 @@
         "f-secure oyj",
         "f-secure",
         "fsecure",
-        "fsecure.he"
+        "fsecure.he",
+        "fi4000519236"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1624,7 +1695,8 @@
         "finnair oyj",
         "finnair",
         "fia1s",
-        "fia1s.he"
+        "fia1s.he",
+        "fi4000567029"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1640,7 +1712,8 @@
         "fskrs",
         "fskrs.he",
         "fiskars oyj",
-        "fiskars.he"
+        "fiskars.he",
+        "fi0009000400"
       ],
       "catalogId": "fiskars",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1666,7 +1739,8 @@
       "aliases": [
         "fodelia oyj",
         "fodelia",
-        "fodelia.he"
+        "fodelia.he",
+        "fi4000400262"
       ],
       "catalogId": "fodelia",
       "market": "First North (suuntaa antava)"
@@ -1679,7 +1753,8 @@
       "aliases": [
         "fondia oyj",
         "fondia",
-        "fondia.he"
+        "fondia.he",
+        "fi4000232913"
       ],
       "catalogId": null,
       "market": "First North (suuntaa antava)"
@@ -1733,7 +1808,8 @@
       "aliases": [
         "gofore oyj",
         "gofore",
-        "gofore.he"
+        "gofore.he",
+        "fi4000283130"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1787,7 +1863,8 @@
       "aliases": [
         "hiab oyj",
         "hiab",
-        "hiab.he"
+        "hiab.he",
+        "fi4000571013"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1871,7 +1948,8 @@
       "aliases": [
         "inderes oyj",
         "inderes",
-        "inderes.he"
+        "inderes.he",
+        "fi4000348651"
       ],
       "catalogId": null,
       "market": "First North (suuntaa antava)"
@@ -1938,7 +2016,8 @@
       "aliases": [
         "kemira oyj",
         "kemira",
-        "kemira.he"
+        "kemira.he",
+        "fi0009004824"
       ],
       "catalogId": "kemira",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -1987,7 +2066,9 @@
         "kesko a",
         "kesko b",
         "kesko oyj a",
-        "kesko oyj b"
+        "kesko oyj b",
+        "fi0009007900",
+        "fi0009000202"
       ],
       "catalogId": "kesko",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2048,7 +2129,8 @@
         "konecranes",
         "kcr",
         "kcr.he",
-        "konecranes.he"
+        "konecranes.he",
+        "fi0009005870"
       ],
       "catalogId": "konecranes",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2090,7 +2172,8 @@
         "kreate group oyj",
         "kreate group",
         "kreate",
-        "kreate.he"
+        "kreate.he",
+        "fi4000476866"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2117,7 +2200,8 @@
       "aliases": [
         "lapwall oyj",
         "lapwall",
-        "lapwall.he"
+        "lapwall.he",
+        "fi4000511597"
       ],
       "catalogId": "lapwall",
       "market": "First North (suuntaa antava)"
@@ -2202,7 +2286,8 @@
         "lumo",
         "lumo.he",
         "kojamo",
-        "kojamo oyj"
+        "kojamo oyj",
+        "fi4000312251"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2361,7 +2446,8 @@
       "aliases": [
         "neste oyj",
         "neste",
-        "neste.he"
+        "neste.he",
+        "fi0009013296"
       ],
       "catalogId": "neste",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2430,7 +2516,8 @@
       "aliases": [
         "nokia oyj",
         "nokia",
-        "nokia.he"
+        "nokia.he",
+        "fi0009000681"
       ],
       "catalogId": "nokia",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2444,7 +2531,8 @@
         "nokian panimo oyj",
         "nokian panimo",
         "beer",
-        "beer.he"
+        "beer.he",
+        "fi4000038054"
       ],
       "catalogId": "nokian panimo",
       "market": "First North (suuntaa antava)"
@@ -2459,7 +2547,8 @@
         "nokian renkaat",
         "tyres",
         "tyres.he",
-        "nokian tyres"
+        "nokian tyres",
+        "fi0009005318"
       ],
       "catalogId": "nokian renkaat",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2526,7 +2615,8 @@
         "olvas.he",
         "olvi a",
         "olvi oyj a",
-        "olvi.he"
+        "olvi.he",
+        "fi0009900401"
       ],
       "catalogId": "olvi",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2540,7 +2630,8 @@
         "oma säästöpankki oyj",
         "oma säästöpankki",
         "omasp",
-        "omasp.he"
+        "omasp.he",
+        "fi4000306733"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2566,7 +2657,8 @@
       "aliases": [
         "oriola oyj",
         "oriola",
-        "oriola.he"
+        "oriola.he",
+        "fi0009014351"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2587,7 +2679,9 @@
         "orion a",
         "orion b",
         "orion oyj a",
-        "orion oyj b"
+        "orion oyj b",
+        "fi0009014369",
+        "fi0009014377"
       ],
       "catalogId": "orion",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2600,7 +2694,8 @@
       "aliases": [
         "orthex oyj",
         "orthex",
-        "orthex.he"
+        "orthex.he",
+        "fi4000480504"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2614,7 +2709,8 @@
         "outokumpu oyj",
         "outokumpu",
         "out1v",
-        "out1v.he"
+        "out1v.he",
+        "fi0009002422"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2628,7 +2724,8 @@
         "ovaro kiinteistösijoitus oyj",
         "ovaro kiinteistösijoitus",
         "ovaro",
-        "ovaro.he"
+        "ovaro.he",
+        "fi4000349113"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2726,7 +2823,8 @@
       "aliases": [
         "puuilo oyj",
         "puuilo",
-        "puuilo.he"
+        "puuilo.he",
+        "fi4000507124"
       ],
       "catalogId": "puuilo",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2806,7 +2904,8 @@
       "aliases": [
         "raute oyj",
         "raute",
-        "raute.he"
+        "raute.he",
+        "fi0009004741"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2932,7 +3031,8 @@
         "sampo",
         "sampo.he",
         "sampo a",
-        "sampo oyj a"
+        "sampo oyj a",
+        "fi4000552500"
       ],
       "catalogId": "sampo",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3083,7 +3183,8 @@
         "springvest oyj",
         "springvest",
         "spring",
-        "spring.he"
+        "spring.he",
+        "fi4000369442"
       ],
       "catalogId": null,
       "market": "First North (suuntaa antava)"
@@ -3154,7 +3255,9 @@
         "stora enso a",
         "stora enso r",
         "stora enso oyj a",
-        "stora enso oyj r"
+        "stora enso oyj r",
+        "fi0009005961",
+        "fi0009005953"
       ],
       "catalogId": "stora enso",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3339,7 +3442,8 @@
         "terveystalo oyj",
         "terveystalo",
         "ttalo",
-        "ttalo.he"
+        "ttalo.he",
+        "fi4000252127"
       ],
       "catalogId": "terveystalo",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3354,7 +3458,8 @@
         "tieto",
         "tieto.he",
         "tietoevry",
-        "tietoevry oyj"
+        "tietoevry oyj",
+        "fi0009000277"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3368,7 +3473,8 @@
         "titanium oyj",
         "titanium",
         "titan",
-        "titan.he"
+        "titan.he",
+        "fi4000270350"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3441,7 +3547,8 @@
         "united bankers oyj",
         "united bankers",
         "united",
-        "united.he"
+        "united.he",
+        "fi4000081427"
       ],
       "catalogId": "united bankers",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3473,7 +3580,8 @@
         "vaias.he",
         "vaisala a",
         "vaisala oyj a",
-        "vaisala.he"
+        "vaisala.he",
+        "fi0009900682"
       ],
       "catalogId": "vaisala",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3488,7 +3596,8 @@
         "valmet",
         "valmt",
         "valmt.he",
-        "valmet.he"
+        "valmet.he",
+        "fi4000074984"
       ],
       "catalogId": "valmet",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3516,7 +3625,8 @@
         "verkkokauppa.com oyj",
         "verkkokauppa.com",
         "verk",
-        "verk.he"
+        "verk.he",
+        "fi4000049812"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3598,7 +3708,8 @@
         "wulff-yhtiöt oyj",
         "wulff-yhtiöt",
         "wuf1v",
-        "wuf1v.he"
+        "wuf1v.he",
+        "fi0009008452"
       ],
       "catalogId": null,
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3661,8 +3772,14 @@
       "https://stockanalysis.com/list/nasdaq-helsinki/",
       "https://kukaomistaa.fi/yhtiot",
       "https://view.news.eu.nasdaq.com/view?id=bb08b634076f42946810ace2e34ca1f12&lang=en&src=notices",
-      "https://www.nasdaq.com/products/european-markets/helsinki"
+      "https://www.nasdaq.com/products/european-markets/helsinki",
+      "https://www.nordea.fi/Images/146-573957/Lista-yhti%C3%B6kokouksista-vuonna-2026-ja-osingot-vuodelta-2025.pdf",
+      "https://www.fodelia.fi/fodelia-sijoittajille/johdon-liiketoimet/",
+      "https://unitedbankers.fi/en/united-bankers-plc/share/basic-share-information/",
+      "https://sijoittajat.lapwall.fi/fi/sijoittajat/osaketieto",
+      "https://sijoittajat.nokianpanimo.fi/fi/osake_ja_osakkeenomistajat",
+      "https://view.news.eu.nasdaq.com/view?id=b99ef84c575200914c0e1e3747777ed32&lang=en&src=rss"
     ],
-    "note": "Nimi- ja kaupankäyntitunnistehakemisto, ei kurssi- tai osinkodatan kopio. Lähteiden listauspäivät vaihtelevat; markkinasegmentit ja listallaolo voivat muuttua. Kukaomistaa.fi:n avoin aineisto CC BY 4.0; tunnisteita yhdistelty ja normalisoitu. Puuttuva perusennuste ei merkitse nollaosinkoa."
+    "note": "Nimi- ja kaupankäyntitunnistehakemisto, ei kurssi- tai osinkodatan kopio. Lähteiden listauspäivät vaihtelevat; markkinasegmentit ja listallaolo voivat muuttua. Kukaomistaa.fi:n avoin aineisto CC BY 4.0; tunnisteita yhdistelty ja normalisoitu. Puuttuva perusennuste ei merkitse nollaosinkoa. ISIN-tunnisteita lisätty Nordean julkisesta yhtiökokouslistasta ja liikkeeseenlaskijoilta; kattavuus osittainen."
   }
 }
