@@ -1,7 +1,7 @@
 {
-  "checked": null,
-  "result": "not_run",
-  "message": "Viikkohakua ei ole vielä ajettu.",
+  "checked": "2026-12-13",
+  "result": "unchanged",
+  "message": "Ei yksiselitteistä vahvistettua vuoden 2027 maksuerää tunnistetussa muodossa. Aiempi tieto säilytetty.",
   "source": "https://www.fortum.com/investors/annual-general-meeting",
   "coverage": "Fortum (pilotti); Nasdaq ei käytössä; muut omistukset eivät päivity automaattisesti."
 }
