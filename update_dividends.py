@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1.4.2: bounded weekly checks of public issuer decisions; no paid services."""
+"""1.4.3: bounded weekly checks of public issuer decisions; no paid services."""
 import argparse
 import datetime as dt
 import json
@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 AGM = 'https://www.fortum.com/investors/annual-general-meeting'
 TERMS = 'https://www.fortum.com/legal/legal-notice'
-AGENT = 'Osinkokalenteri/1.4.2 (weekly public dividend decision check)'
+AGENT = 'Osinkokalenteri/1.4.3 (weekly public dividend decision check)'
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 class Text(HTMLParser):
@@ -37,7 +37,8 @@ def html_text(html):
     p = Text(); p.feed(html); return p.text()
 
 ALLOWED = {'www.fortum.com', 'www.kesko.fi', 'www.orionpharma.com',
-           'production.orionpharma.com', 'production.orion.fi', 'www.orion.fi'}
+           'production.orionpharma.com', 'production.orion.fi', 'www.orion.fi',
+           'www.nordea.com', 'www.sampo.com', 'elisa.com', 'www.xact.se', 'xact.se'}
 KESKO = 'https://www.kesko.fi/en/investor/share-information/dividend-policy-and-dividend/'
 ORION = 'https://www.orionpharma.com/investors/corporate-governance/agm/agm-2027/'
 
@@ -190,7 +191,7 @@ def self_test():
     assert apply_installments(data,'kesko',parse_installments(k,'kesko'),KESKO,'2027-03-25')[0]
     assert data['catalog'][0]['items'][0] == ['01-21',.22,True]
     assert not apply_installments(data,'kesko',[['04-08',.50,True]],KESKO,'2027-03-26')[0]
-    print('1.4.2: parser and preservation self-tests passed.')
+    print('1.4.3: parser and preservation self-tests passed.')
 
 def parse_fortum(html, year=2027):
     text = html_text(html)
@@ -220,6 +221,181 @@ def update(data, item, today):
     data['published'] = today
     return True, 'Fortumin vahvistettu 2027 maksuerä päivitetty.'
 
+
+# Public issuer material only; no protected feeds, credentials, or copied articles.
+# One bounded check per source, with one optional Nordea decision release.
+NORDEA = 'https://www.nordea.com/en/news-insights/press-room/stock-exchange-releases'
+NORDEA_DIV = 'https://www.nordea.com/en/investors/dividend'
+SAMPO = 'https://www.sampo.com/governance/annual-general-meeting/'
+ELISA = 'https://elisa.com/corporate/governance/annual-general-meeting/'
+XACT = 'https://www.xact.se/sv/news'
+NEW_SOURCES = {'nordea': NORDEA_DIV, 'sampo': SAMPO, 'elisa': ELISA, 'xact': XACT}
+NEW_KEYS = {'nordea':'nordea','sampo':'sampo','elisa':'elisa','xact':'xact högutdelande'}
+
+def unique(rows):
+    vals = set(rows)
+    return next(iter(vals)) if len(vals) == 1 else None
+
+def payment(d, m, value, year=2027, months=MONTHS):
+    value = amount(value)
+    if not 0 < value <= 100: raise ValueError('Osinkomäärä ei läpäise tarkistusta')
+    date = dt.date(year, [x.lower() for x in months].index(m.lower())+1, int(d))
+    return [date.strftime('%m-%d'), float(value), True]
+
+def parse_sampo(html, year=2027):
+    text = html_text(html)
+    p = (r'(?:The Annual General Meeting|The AGM) decided to distribute a dividend of EUR\s+' + NUMBER
+         + r'\s+per share for\s+' + str(year-1) + r'\b[^.]{0,80}\.'
+         + r'[\s\S]{0,450}?Dividend payment date for shareholders whose shares are registered with Euroclear Finland Oy,\s*'
+         + DATE)
+    rows = [r for r in re.findall(p,text,re.I) if int(r[3]) == year]
+    hit = unique(rows)
+    return {0:payment(hit[1],hit[2],hit[0],year)} if hit else {}
+
+def nordea_release_links(html, year=2027):
+    parser = Links(); parser.feed(html)
+    urls = set()
+    for href in parser.links:
+        url = urljoin(NORDEA,href); p = urlparse(url)
+        path = p.path.lower()
+        if p.scheme=='https' and p.hostname=='www.nordea.com' and re.search(r'/en/press/'+str(year)+r'-\d{2}-\d{2}/',path):
+            if 'annual-general-meeting-'+str(year)+'-and-decisions' in path:
+                urls.add(p._replace(query='',fragment='').geturl())
+    return sorted(urls)
+
+def parse_nordea_ordinary(html, year=2027):
+    text = html_text(html)
+    p = (r'The AGM decided on a dividend payment of EUR\s+'+NUMBER+
+         r'\s+per share based on the annual accounts adopted for the financial year ended on 31 December\s+'+str(year-1)+
+         r'\b[^.]{0,40}\.[\s\S]{0,1000}?The dividend payment date is\s+'+DATE)
+    hit = unique([r for r in re.findall(p,text,re.I) if int(r[3])==year])
+    if not hit: return {}
+    item = payment(hit[1],hit[2],hit[0],year)
+    return {0:item} if int(item[0][:2]) <= 6 else {}
+
+def parse_nordea_midyear(html, year=2027):
+    text = html_text(html)
+    p = (r'Based on the authorisation granted by the Annual General Meeting of\s+\d{1,2}\s+[A-Za-z]+\s+'+str(year)+
+         r',\s*the Board of Directors decided on\s+\d{1,2}\s+[A-Za-z]+\s+'+str(year)+
+         r'\s+on the distribution of a mid-year dividend of EUR\s+'+NUMBER+
+         r'\s+per share\.[\s\S]{0,300}?The payment date for the mid-year dividend is\s+'+DATE)
+    hit = unique([r for r in re.findall(p,text,re.I) if int(r[3])==year])
+    if not hit: return {}
+    item = payment(hit[1],hit[2],hit[0],year)
+    return {1:item} if int(item[0][:2]) >= 7 else {}
+
+def parse_elisa(html, year=2027):
+    # The AGM page distinguishes actual decisions from preliminary schedules.
+    # Do not use the latter, or a mere authorisation to distribute dividends.
+    text = html_text(html)
+    sections = re.findall(r'Dividend record and payment dates:\s*(.*?)(?=Preliminary record and payment dates:|AGM materials|$)',text,re.I)
+    if len(sections)!=1: return {}
+    p = (DATE+r'\s+Dividend record date,\s*(first|second|third|fourth) instalment EUR\s+'+NUMBER+
+         r'\s+'+DATE+r'\s+Dividend payment date,\s*\4 instalment')
+    rows = re.findall(p,sections[0],re.I)
+    out = {}
+    mapping = {'first':1,'second':2,'third':3,'fourth':0}
+    for rd,rm,ry,ordinal,value,pd,pm,py in rows:
+        if int(py)!=year or int(ry)!=year: continue
+        slot = mapping[ordinal.lower()]
+        item = payment(pd,pm,value,year)
+        # A fourth instalment belongs to the preceding AGM and is paid early in the year.
+        # The other instalments must be in the corresponding calendar quarter.
+        month = int(item[0][:2])
+        if (month-1)//3 != slot: continue
+        if slot in out and out[slot]!=item: return {}
+        out[slot]=item
+    return out
+
+SW_MONTHS = 'januari februari mars april maj juni juli augusti september oktober november december'.split()
+SW_ALIASES = {'sep':'september','nov':'november','mar':'mars','apr':'april','jun':'juni','jul':'juli','aug':'augusti','okt':'oktober'}
+def parse_xact(html, year=2027):
+    text = html_text(html)
+    # Require the actual annual distribution notice dated in the target year.
+    head = (r'Fastställd utdelning i XACT Norden Högutdelande\s+Pressmeddelande\s+Stockholm\s+\d{1,2}\s+[A-Za-z]+\s+'
+            +str(year)+r'\s+Utdelningsbeloppet[^.]{0,300}?XACT Nordic High Dividend Low Volatility \(UCITS ETF\), har fastställts till totalt SEK\s+'+NUMBER+r'\s+per fondandel')
+    matches = list(re.finditer(head,text,re.I))
+    if len(matches)!=1: return {}
+    match = matches[0]
+    section = text[match.end():match.end()+3500].split('Ovanstående gäller')[0]
+    p = r'Utdelning\s+([1-4])\s*[–—-]\s*SEK\s+'+NUMBER+r'(?:(?!Utdelning\s+[1-4]).){0,600}?(\d{1,2})\s+([A-Za-z]+)\s+Utbetalningsdag'
+    rows = re.findall(p,section,re.I)
+    if len(rows)!=4 or {r[0] for r in rows}!={'1','2','3','4'}: return {}
+    if sum(amount(r[1]) for r in rows)!=amount(match.group(1)): return {}
+    out = {int(n)-1:payment(d,SW_ALIASES.get(m.lower(),m),v,year,SW_MONTHS) for n,v,d,m in rows}
+    if [int(out[i][0][:2]) for i in range(4)] != [3,5,9,11]: return {}
+    return out
+
+def apply_slots(data, issuer, updates, source, today):
+    row, = [c for c in data['catalog'] if NEW_KEYS[issuer] in c['names']]
+    expected = {'nordea':2,'sampo':1,'elisa':4,'xact':4}[issuer]
+    currency = 'SEK' if issuer=='xact' else 'EUR'
+    old = row['items']
+    if row['currency']!=currency or len(old)!=expected:
+        return False,'Ny maksurytmi tai valuuttaristiriita; käsitarkistus.'
+    old = sorted(old)
+    new = list(old)
+    for i,item in updates.items():
+        if not 0<=i<expected: raise ValueError('Virheellinen maksuerä')
+        if len(old[i])==3 and old[i][2] is True and old[i]!=item:
+            return False,'Ristiriita aiemman vahvistetun erän kanssa; käsitarkistus.'
+        new[i]=item
+    if len({p[0] for p in new})!=expected or new!=sorted(new):
+        return False,'Maksuerien järjestysristiriita; käsitarkistus.'
+    if new==old: return False,'Vahvistettu tieto on jo tietokannassa.'
+    row.update(items=new, source=source, note='Vahvistetut erät lähteestä; muut erät ennusteita. Tarkistettu '+today+'.')
+    data['published']=today
+    return True,'Päivitettiin '+str(sum(a!=b for a,b in zip(old,new)))+' maksuerää.'
+
+def check_new(data, issuer, today):
+    source = NEW_SOURCES[issuer]
+    try:
+        html = download(source)
+        if issuer=='nordea':
+            updates = parse_nordea_midyear(html)
+            row, = [c for c in data['catalog'] if 'nordea' in c['names']]
+            # Until ordinary dividend is confirmed, search the official release index.
+            if not (len(row['items'][0])==3 and row['items'][0][2] is True):
+                links = nordea_release_links(download(NORDEA))
+                if len(links)==1:
+                    ordinary = parse_nordea_ordinary(download(links[0]))
+                    if ordinary:
+                        updates.update(ordinary)
+                        source = links[0] if len(updates)==1 else NORDEA_DIV
+        else:
+            updates = {'sampo':parse_sampo,'elisa':parse_elisa,'xact':parse_xact}[issuer](html)
+        changed, msg = apply_slots(data,issuer,updates,source,today) if updates else (False,'Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty.')
+        return {'issuer':issuer,'result':'updated' if changed else 'unchanged','message':msg,'source':source}
+    except Exception as e:
+        return {'issuer':issuer,'result':'error','message':type(e).__name__+': haku tai tulkinta epäonnistui; aiempi tieto säilytetty.','source':source}
+
+def new_self_test():
+    # Synthetic fixtures (not actual dividend decisions).
+    sa = 'The AGM decided to distribute a dividend of EUR 0.40 per share for 2026. Dividend payment date for shareholders whose shares are registered with Euroclear Finland Oy, 30 April 2027'
+    assert parse_sampo(sa)=={0:['04-30',.4,True]}
+    assert not parse_sampo(sa.replace('decided','proposed'))
+    no = 'The AGM decided on a dividend payment of EUR 0.90 per share based on the annual accounts adopted for the financial year ended on 31 December 2026. The dividend payment date is 2 April 2027.'
+    assert parse_nordea_ordinary(no)=={0:['04-02',.9,True]}
+    assert not parse_nordea_ordinary(no.replace('2026','2025'))
+    nm = 'Based on the authorisation granted by the Annual General Meeting of 24 March 2027, the Board of Directors decided on 16 July 2027 on the distribution of a mid-year dividend of EUR 0.30 per share. The payment date for the mid-year dividend is 13 August 2027.'
+    assert parse_nordea_midyear(nm)=={1:['08-13',.3,True]}
+    el = 'Dividend record and payment dates: 10 February 2027 Dividend record date, fourth instalment EUR 0.60 17 February 2027 Dividend payment date, fourth instalment Preliminary record and payment dates: 7 April 2027 Dividend record date, first instalment EUR 0.60 15 April 2027 Dividend payment date, first instalment AGM materials'
+    assert parse_elisa(el)=={0:['02-17',.6,True]}
+    assert not parse_elisa(el.replace('Dividend record and payment dates:','Preliminary dates:',1))
+    xa = 'Fastställd utdelning i XACT Norden Högutdelande Pressmeddelande Stockholm 23 januari 2027 Utdelningsbeloppet i rubricerad börshandlad fond, legalt namn XACT Nordic High Dividend Low Volatility (UCITS ETF), har fastställts till totalt SEK 8,00 per fondandel. '
+    for i,m in enumerate(('mars','maj','sep','nov'),1):
+        xa += 'Utdelning '+str(i)+' – SEK 2,00 10 '+m+' Avstämningsdag 15 '+m+' Utbetalningsdag '
+    xa += 'Ovanstående gäller om inte annat offentliggörs.'
+    assert parse_xact(xa)=={0:['03-15',2.,True],1:['05-15',2.,True],2:['09-15',2.,True],3:['11-15',2.,True]}
+    assert not parse_xact(xa.replace('8,00','9,00'))
+    assert not parse_xact(xa.replace('januari 2027','januari 2026'))
+    data={'catalog':[{'names':['nordea'],'currency':'EUR','items':[['04-02',.9],['08-13',.34]]}]}
+    assert apply_slots(data,'nordea',{0:['04-03',1.,True]},NORDEA,'2027-03-25')[0]
+    assert data['catalog'][0]['items'][1]==['08-13',.34]
+    assert not apply_slots(data,'nordea',{0:['04-04',1.,True]},NORDEA,'2027-03-26')[0]
+    print('1.4.3: additional parser and preservation self-tests passed.')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--fixture', type=Path)
@@ -227,6 +403,7 @@ def main():
     ap.add_argument('--self-test', action='store_true')
     args = ap.parse_args()
     self_test()
+    new_self_test()
     if args.self_test: return 0
     today = dt.datetime.now(ZoneInfo('Europe/Helsinki')).date().isoformat()
     file = ROOT/'dividends-2027.json'
@@ -236,14 +413,15 @@ def main():
         print(parse_fortum(args.fixture.read_text(encoding='utf-8')))
         return 0
     results = [check_issuer(data, name, today) for name in ('fortum','kesko','orion')]
+    results.extend(check_new(data,name,today) for name in NEW_SOURCES)
     changed = any(r['result']=='updated' for r in results)
     errors = any(r['result']=='error' for r in results)
     report = {
         'checked':today, 'result':'updated' if changed else ('error' if errors else 'unchanged'),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
         'source':AGM,
-        'coverage':'Fortum, Kesko, Orion (3/7); Nasdaq, Nordea, Sampo, Elisa ja XACT eivät vielä automaattisessa haussa.',
-        'sources':results, 'version':'1.4.2'
+        'coverage':'Fortum, Kesko, Orion, Nordea, Sampo, Elisa ja XACT (7/7 hakukohdetta); Nasdaq ei käytössä.',
+        'sources':results, 'version':'1.4.3'
     }
     print(json.dumps(report, ensure_ascii=False))
     if not args.dry_run:
