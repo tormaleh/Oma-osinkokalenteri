@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1.4.3: bounded weekly checks of public issuer decisions; no paid services."""
+"""1.4.4: bounded weekly checks of public issuer decisions; no paid services."""
 import argparse
 import datetime as dt
 import json
@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 AGM = 'https://www.fortum.com/investors/annual-general-meeting'
 TERMS = 'https://www.fortum.com/legal/legal-notice'
-AGENT = 'Osinkokalenteri/1.4.3 (weekly public dividend decision check)'
+AGENT = 'Osinkokalenteri/1.4.4 (weekly public dividend decision check)'
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 class Text(HTMLParser):
@@ -191,7 +191,7 @@ def self_test():
     assert apply_installments(data,'kesko',parse_installments(k,'kesko'),KESKO,'2027-03-25')[0]
     assert data['catalog'][0]['items'][0] == ['01-21',.22,True]
     assert not apply_installments(data,'kesko',[['04-08',.50,True]],KESKO,'2027-03-26')[0]
-    print('1.4.3: parser and preservation self-tests passed.')
+    print('1.4.4: parser and preservation self-tests passed.')
 
 def parse_fortum(html, year=2027):
     text = html_text(html)
@@ -393,7 +393,7 @@ def new_self_test():
     assert apply_slots(data,'nordea',{0:['04-03',1.,True]},NORDEA,'2027-03-25')[0]
     assert data['catalog'][0]['items'][1]==['08-13',.34]
     assert not apply_slots(data,'nordea',{0:['04-04',1.,True]},NORDEA,'2027-03-26')[0]
-    print('1.4.3: additional parser and preservation self-tests passed.')
+    print('1.4.4: additional parser and preservation self-tests passed.')
 
 
 def main():
@@ -404,6 +404,24 @@ def main():
     args = ap.parse_args()
     self_test()
     new_self_test()
+    # Validate the actual published catalogue as well as synthetic parser fixtures.
+    data = json.loads((ROOT/'dividends-2027.json').read_text(encoding='utf-8'))
+    assert data.get('schema') == 1 and data.get('year') == 2027
+    aliases = set()
+    for row in data['catalog']:
+        assert row['currency'] in ('EUR','SEK') and row['source'].startswith('https://')
+        assert row['names'] and row['items']
+        for name in row['names']:
+            key = ' '.join(name.lower().split())
+            assert key not in aliases, 'Duplicate alias: '+key
+            aliases.add(key)
+        dates = set()
+        for item in row['items']:
+            assert len(item) in (2,3) and (len(item)==2 or type(item[2]) is bool)
+            assert dt.date.fromisoformat('2027-'+item[0]) and item[0] not in dates
+            assert type(item[1]) in (int,float) and 0 < item[1] < 100
+            dates.add(item[0])
+    print('Catalogue validation passed: '+str(len(data['catalog']))+' groups.')
     if args.self_test: return 0
     today = dt.datetime.now(ZoneInfo('Europe/Helsinki')).date().isoformat()
     file = ROOT/'dividends-2027.json'
@@ -420,8 +438,8 @@ def main():
         'checked':today, 'result':'updated' if changed else ('error' if errors else 'unchanged'),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
         'source':AGM,
-        'coverage':'Fortum, Kesko, Orion, Nordea, Sampo, Elisa ja XACT (7/7 hakukohdetta); Nasdaq ei käytössä.',
-        'sources':results, 'version':'1.4.3'
+        'coverage':'Viikkohaku: 7/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää (Fortum, Kesko, Orion, Nordea, Sampo, Elisa, XACT). Muut ovat perusennusteita. Nasdaq ei käytössä.',
+        'sources':results, 'version':'1.4.4'
     }
     print(json.dumps(report, ensure_ascii=False))
     if not args.dry_run:
