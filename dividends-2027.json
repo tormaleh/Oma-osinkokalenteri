@@ -730,6 +730,2939 @@
       "source": "https://apetit.fi/en/news-article/?id=71960159&t=s",
       "currency": "EUR",
       "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. "
+    },
+    {
+      "names": [
+        "lapwall",
+        "lapwall.he",
+        "lapwall oyj"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "06-24",
+          0.1
+        ]
+      ],
+      "source": "https://sijoittajat.lapwall.fi/fi/julkaisut?publicationId=623edb6a-84ce-4d9d-98e9-8c0dfcd4f38b",
+      "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. "
+    },
+    {
+      "names": [
+        "fodelia",
+        "fodelia.he",
+        "fodelia oyj"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "04-10",
+          0.07
+        ]
+      ],
+      "source": "https://news.cision.com/fi/fodelia-oyj/r/fodelia-oyj-n-varsinaisen-yhtiokouksen-paatokset-26-3-2026-ja-hallituksen-jarjestaytyminen%2Cc4326247",
+      "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. "
+    },
+    {
+      "names": [
+        "capman",
+        "capman.he",
+        "capman oyj",
+        "capman plc"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "04-08",
+          0.06
+        ],
+        [
+          "09-17",
+          0.06
+        ]
+      ],
+      "source": "https://capman.com/articles/capmans-board-of-directors-has-decided-on-the-additional-dividend-of-eur-0-06-per-share-authorised-by-the-annual-general-meeting/",
+      "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. "
+    },
+    {
+      "names": [
+        "terveystalo",
+        "ttalo",
+        "ttalo.he",
+        "terveystalo oyj"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "04-08",
+          0.32
+        ],
+        [
+          "10-15",
+          0.32
+        ]
+      ],
+      "source": "https://oam.fi/view/469714?lang=fi",
+      "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. "
+    },
+    {
+      "names": [
+        "nokian renkaat",
+        "tyres",
+        "tyres.he",
+        "nokian renkaat oyj",
+        "nokian tyres"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "04-15",
+          0.25
+        ]
+      ],
+      "source": "https://yritys.nokianrenkaat.fi/uutiset-ja-media/uutinen/nokian-renkaat-oyj-n-varsinaisen-yhtiokouksen-paatokset-9/",
+      "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. "
+    },
+    {
+      "names": [
+        "ssab",
+        "ssabah",
+        "ssabah.he",
+        "ssabbh",
+        "ssabbh.he",
+        "ssab a",
+        "ssab b",
+        "ssab ab",
+        "ssab ab (publ)",
+        "se0000171100",
+        "se0000120669"
+      ],
+      "currency": "SEK",
+      "items": [
+        [
+          "05-06",
+          2
+        ]
+      ],
+      "source": "https://www.ssab.com/en/news/2026/04/resolutions-adopted-at-ssabs-2026-agm",
+      "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. "
+    },
+    {
+      "names": [
+        "nokian panimo",
+        "beer",
+        "beer.he",
+        "nokian panimo oyj"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "09-04",
+          0.03
+        ]
+      ],
+      "source": "https://www.inderes.fi/releases/nokian-panimo-oyjn-vuoden-2026-varsinaisen-yhtiokokouksen-ja-hallituksen-jarjestaytymiskokouksen-paatokset",
+      "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. "
+    },
+    {
+      "names": [
+        "puuilo",
+        "puuilo.he",
+        "puuilo oyj"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "05-26",
+          0.33
+        ],
+        [
+          "10-22",
+          0.33
+        ]
+      ],
+      "source": "https://www.oam.fi/view/472061?lang=fi",
+      "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. "
+    },
+    {
+      "names": [
+        "telia",
+        "telia1",
+        "telia1.he",
+        "telia company",
+        "telia company ab",
+        "telia company ab (publ)",
+        "se0000667925"
+      ],
+      "currency": "SEK",
+      "items": [
+        [
+          "02-10",
+          0.52
+        ],
+        [
+          "04-16",
+          0.51
+        ],
+        [
+          "07-28",
+          0.51
+        ],
+        [
+          "11-03",
+          0.51
+        ]
+      ],
+      "source": "https://www.inderes.fi/en/releases/telia-companys-annual-general-meeting-2026",
+      "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. Helmikuun erän määrä päätetty 2026; maksupäivä arvio, joten koko rivi on ennuste."
+    },
+    {
+      "names": [
+        "united bankers",
+        "united",
+        "united.he",
+        "united bankers oyj"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "03-31",
+          0.58
+        ],
+        [
+          "10-02",
+          0.58
+        ]
+      ],
+      "source": "https://unitedbankers.fi/fi/united-bankers-oyj/osake/osinkopolitiikka/",
+      "note": "Vuoden 2026 julkistettuihin osinkoihin perustuva 2027 perusennuste; päivät arvioita. Ei automaattista viikkohakua. "
     }
-  ]
+  ],
+  "directory": [
+    {
+      "name": "Aallon Group Oyj",
+      "tickers": [
+        "AALLON"
+      ],
+      "aliases": [
+        "aallon group oyj",
+        "aallon group",
+        "aallon",
+        "aallon.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Admicom Oyj",
+      "tickers": [
+        "ADMCM"
+      ],
+      "aliases": [
+        "admicom oyj",
+        "admicom",
+        "admcm",
+        "admcm.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Administer Oyj",
+      "tickers": [
+        "ADMIN"
+      ],
+      "aliases": [
+        "administer oyj",
+        "administer",
+        "admin",
+        "admin.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Afarak Group SE",
+      "tickers": [
+        "AFAGR"
+      ],
+      "aliases": [
+        "afarak group se",
+        "afarak group",
+        "afagr",
+        "afagr.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Aiforia Technologies Oyj",
+      "tickers": [
+        "AIFORIA"
+      ],
+      "aliases": [
+        "aiforia technologies oyj",
+        "aiforia technologies",
+        "aiforia",
+        "aiforia.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Aktia Pankki Oyj",
+      "tickers": [
+        "AKTIA"
+      ],
+      "aliases": [
+        "aktia pankki oyj",
+        "aktia pankki",
+        "aktia",
+        "aktia.he",
+        "aktia bank",
+        "aktia bank abp",
+        "aktia bank plc"
+      ],
+      "catalogId": "aktia",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Alexandria Group Oyj",
+      "tickers": [
+        "ALEX"
+      ],
+      "aliases": [
+        "alexandria group oyj",
+        "alexandria group",
+        "alex",
+        "alex.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Alisa Pankki Oyj",
+      "tickers": [
+        "ALISA"
+      ],
+      "aliases": [
+        "alisa pankki oyj",
+        "alisa pankki",
+        "alisa",
+        "alisa.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Alma Media Oyj",
+      "tickers": [
+        "ALMA"
+      ],
+      "aliases": [
+        "alma media oyj",
+        "alma media",
+        "alma",
+        "alma.he"
+      ],
+      "catalogId": "alma media",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Anora Group Oyj",
+      "tickers": [
+        "ANORA"
+      ],
+      "aliases": [
+        "anora group oyj",
+        "anora group",
+        "anora",
+        "anora.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Apetit Oyj",
+      "tickers": [
+        "APETIT"
+      ],
+      "aliases": [
+        "apetit oyj",
+        "apetit",
+        "apetit.he"
+      ],
+      "catalogId": "apetit",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "AS Tallink Grupp FDR",
+      "tickers": [
+        "TALLINK"
+      ],
+      "aliases": [
+        "as tallink grupp fdr",
+        "tallink",
+        "tallink.he",
+        "tallink grupp"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Aspo Oyj",
+      "tickers": [
+        "ASPO"
+      ],
+      "aliases": [
+        "aspo oyj",
+        "aspo",
+        "aspo.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Aspocomp Group Oyj",
+      "tickers": [
+        "ACG1V"
+      ],
+      "aliases": [
+        "aspocomp group oyj",
+        "aspocomp group",
+        "acg1v",
+        "acg1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Asuntosalkku Oyj",
+      "tickers": [
+        "ASUNTO"
+      ],
+      "aliases": [
+        "asuntosalkku oyj",
+        "asuntosalkku",
+        "asunto",
+        "asunto.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Atria Oyj",
+      "tickers": [
+        "ATRAV"
+      ],
+      "aliases": [
+        "atria oyj",
+        "atria",
+        "atrav",
+        "atrav.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Auroora Yhtiöt Oyj",
+      "tickers": [
+        "AUROORA"
+      ],
+      "aliases": [
+        "auroora yhtiöt oyj",
+        "auroora yhtiöt",
+        "auroora",
+        "auroora.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Betolar Oyj",
+      "tickers": [
+        "BETOLAR"
+      ],
+      "aliases": [
+        "betolar oyj",
+        "betolar",
+        "betolar.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Biohit Oyj",
+      "tickers": [
+        "BIOBV"
+      ],
+      "aliases": [
+        "biohit oyj",
+        "biohit",
+        "biobv",
+        "biobv.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Bioretec Oy",
+      "tickers": [
+        "BRETEC"
+      ],
+      "aliases": [
+        "bioretec oy",
+        "bioretec",
+        "bretec",
+        "bretec.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Bittium Oyj",
+      "tickers": [
+        "BITTI"
+      ],
+      "aliases": [
+        "bittium oyj",
+        "bittium",
+        "bitti",
+        "bitti.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Boreo Oyj",
+      "tickers": [
+        "BOREO"
+      ],
+      "aliases": [
+        "boreo oyj",
+        "boreo",
+        "boreo.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Canatu Oyj",
+      "tickers": [
+        "CANATU"
+      ],
+      "aliases": [
+        "canatu oyj",
+        "canatu",
+        "canatu.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "CapMan Oyj",
+      "tickers": [
+        "CAPMAN"
+      ],
+      "aliases": [
+        "capman oyj",
+        "capman",
+        "capman.he",
+        "capman plc"
+      ],
+      "catalogId": "capman",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Citycon Oyj",
+      "tickers": [
+        "CTY1S"
+      ],
+      "aliases": [
+        "citycon oyj",
+        "citycon",
+        "cty1s",
+        "cty1s.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Cityvarasto Oyj",
+      "tickers": [
+        "CITYVA"
+      ],
+      "aliases": [
+        "cityvarasto oyj",
+        "cityvarasto",
+        "cityva",
+        "cityva.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Componenta Oyj",
+      "tickers": [
+        "CTH1V"
+      ],
+      "aliases": [
+        "componenta oyj",
+        "componenta",
+        "cth1v",
+        "cth1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Consti Oyj",
+      "tickers": [
+        "CONSTI"
+      ],
+      "aliases": [
+        "consti oyj",
+        "consti",
+        "consti.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Detection Technology Oyj",
+      "tickers": [
+        "DETEC"
+      ],
+      "aliases": [
+        "detection technology oyj",
+        "detection technology",
+        "detec",
+        "detec.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Digia Oyj",
+      "tickers": [
+        "DIGIA"
+      ],
+      "aliases": [
+        "digia oyj",
+        "digia",
+        "digia.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Digital Workforce Services Oyj",
+      "tickers": [
+        "DWF"
+      ],
+      "aliases": [
+        "digital workforce services oyj",
+        "digital workforce services",
+        "dwf",
+        "dwf.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Digitalist Group Oyj",
+      "tickers": [
+        "DIGIGR"
+      ],
+      "aliases": [
+        "digitalist group oyj",
+        "digitalist group",
+        "digigr",
+        "digigr.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Dovre Group Oyj",
+      "tickers": [
+        "DOV1V"
+      ],
+      "aliases": [
+        "dovre group oyj",
+        "dovre group",
+        "dov1v",
+        "dov1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Duell Oyj",
+      "tickers": [
+        "DUELL"
+      ],
+      "aliases": [
+        "duell oyj",
+        "duell",
+        "duell.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Eagle Filters Group Oyj",
+      "tickers": [
+        "EAGLE"
+      ],
+      "aliases": [
+        "eagle filters group oyj",
+        "eagle filters group",
+        "eagle",
+        "eagle.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Easor Oyj",
+      "tickers": [
+        "EASOR"
+      ],
+      "aliases": [
+        "easor oyj",
+        "easor",
+        "easor.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "EcoUp Oyj",
+      "tickers": [
+        "ECOUP"
+      ],
+      "aliases": [
+        "ecoup oyj",
+        "ecoup",
+        "ecoup.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Eezy Oyj",
+      "tickers": [
+        "EEZY"
+      ],
+      "aliases": [
+        "eezy oyj",
+        "eezy",
+        "eezy.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Elecster Oyj",
+      "tickers": [
+        "ELEAV"
+      ],
+      "aliases": [
+        "elecster oyj",
+        "elecster",
+        "eleav",
+        "eleav.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Elisa Oyj",
+      "tickers": [
+        "ELISA"
+      ],
+      "aliases": [
+        "elisa oyj",
+        "elisa",
+        "elisa.he"
+      ],
+      "catalogId": "elisa",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Endomines Finland Oyj",
+      "tickers": [
+        "PAMPALO"
+      ],
+      "aliases": [
+        "endomines finland oyj",
+        "endomines finland",
+        "pampalo",
+        "pampalo.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Enento Group Oyj",
+      "tickers": [
+        "ENENTO"
+      ],
+      "aliases": [
+        "enento group oyj",
+        "enento group",
+        "enento",
+        "enento.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Enersense International Oyj",
+      "tickers": [
+        "ESENSE"
+      ],
+      "aliases": [
+        "enersense international oyj",
+        "enersense international",
+        "esense",
+        "esense.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "eQ Oyj",
+      "tickers": [
+        "EQV1V"
+      ],
+      "aliases": [
+        "eq oyj",
+        "eq",
+        "eqv1v",
+        "eqv1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Etteplan Oyj",
+      "tickers": [
+        "ETTE"
+      ],
+      "aliases": [
+        "etteplan oyj",
+        "etteplan",
+        "ette",
+        "ette.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Evli Oyj",
+      "tickers": [
+        "EVLI"
+      ],
+      "aliases": [
+        "evli oyj",
+        "evli",
+        "evli.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Exel Composites Oyj",
+      "tickers": [
+        "EXEL"
+      ],
+      "aliases": [
+        "exel composites oyj",
+        "exel composites",
+        "exel",
+        "exel.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "F-Secure Oyj",
+      "tickers": [
+        "FSECURE"
+      ],
+      "aliases": [
+        "f-secure oyj",
+        "f-secure",
+        "fsecure",
+        "fsecure.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Faron Pharmaceuticals Oy",
+      "tickers": [
+        "FARON"
+      ],
+      "aliases": [
+        "faron pharmaceuticals oy",
+        "faron pharmaceuticals",
+        "faron",
+        "faron.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Finnair Oyj",
+      "tickers": [
+        "FIA1S"
+      ],
+      "aliases": [
+        "finnair oyj",
+        "finnair",
+        "fia1s",
+        "fia1s.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Fiskars Oyj Abp",
+      "tickers": [
+        "FSKRS"
+      ],
+      "aliases": [
+        "fiskars oyj abp",
+        "fiskars",
+        "fskrs",
+        "fskrs.he",
+        "fiskars oyj",
+        "fiskars.he"
+      ],
+      "catalogId": "fiskars",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Foamit Oyj",
+      "tickers": [
+        "FOAMIT"
+      ],
+      "aliases": [
+        "foamit oyj",
+        "foamit",
+        "foamit.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Fodelia Oyj",
+      "tickers": [
+        "FODELIA"
+      ],
+      "aliases": [
+        "fodelia oyj",
+        "fodelia",
+        "fodelia.he"
+      ],
+      "catalogId": "fodelia",
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Fondia Oyj",
+      "tickers": [
+        "FONDIA"
+      ],
+      "aliases": [
+        "fondia oyj",
+        "fondia",
+        "fondia.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Fortum Oyj",
+      "tickers": [
+        "FORTUM"
+      ],
+      "aliases": [
+        "fortum oyj",
+        "fortum",
+        "fortum.he"
+      ],
+      "catalogId": "fortum",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Framery Group Oyj",
+      "tickers": [
+        "FRAMERY"
+      ],
+      "aliases": [
+        "framery group oyj",
+        "framery group",
+        "framery",
+        "framery.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Glaston Oyj Abp",
+      "tickers": [
+        "GLA1V"
+      ],
+      "aliases": [
+        "glaston oyj abp",
+        "glaston",
+        "gla1v",
+        "gla1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Gofore Oyj",
+      "tickers": [
+        "GOFORE"
+      ],
+      "aliases": [
+        "gofore oyj",
+        "gofore",
+        "gofore.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "GRK Infra Oyj",
+      "tickers": [
+        "GRK"
+      ],
+      "aliases": [
+        "grk infra oyj",
+        "grk infra",
+        "grk",
+        "grk.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Harvia Oyj",
+      "tickers": [
+        "HARVIA"
+      ],
+      "aliases": [
+        "harvia oyj",
+        "harvia",
+        "harvia.he"
+      ],
+      "catalogId": "harvia",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Herantis Pharma Oyj",
+      "tickers": [
+        "HRTIS"
+      ],
+      "aliases": [
+        "herantis pharma oyj",
+        "herantis pharma",
+        "hrtis",
+        "hrtis.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Hiab Oyj",
+      "tickers": [
+        "HIAB"
+      ],
+      "aliases": [
+        "hiab oyj",
+        "hiab",
+        "hiab.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "HKFoods Oyj",
+      "tickers": [
+        "HKFOODS"
+      ],
+      "aliases": [
+        "hkfoods oyj",
+        "hkfoods",
+        "hkfoods.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Honkarakenne Oyj",
+      "tickers": [
+        "HONBS"
+      ],
+      "aliases": [
+        "honkarakenne oyj",
+        "honkarakenne",
+        "honbs",
+        "honbs.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Huhtamäki Oyj",
+      "tickers": [
+        "HUH1V"
+      ],
+      "aliases": [
+        "huhtamäki oyj",
+        "huhtamäki",
+        "huh1v",
+        "huh1v.he",
+        "huhtamaki",
+        "huhtamaki oyj",
+        "huhtamaki.he"
+      ],
+      "catalogId": "huhtamäki",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Ilkka Oyj",
+      "tickers": [
+        "ILKKA"
+      ],
+      "aliases": [
+        "ilkka oyj",
+        "ilkka",
+        "ilkka.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Incap Oyj",
+      "tickers": [
+        "ICP1V"
+      ],
+      "aliases": [
+        "incap oyj",
+        "incap",
+        "icp1v",
+        "icp1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Inderes Oyj",
+      "tickers": [
+        "INDERES"
+      ],
+      "aliases": [
+        "inderes oyj",
+        "inderes",
+        "inderes.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Investors House Oyj",
+      "tickers": [
+        "INVEST"
+      ],
+      "aliases": [
+        "investors house oyj",
+        "investors house",
+        "invest",
+        "invest.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "IQM Quantum Computers Oyj",
+      "tickers": [
+        "IQMX"
+      ],
+      "aliases": [
+        "iqm quantum computers oyj",
+        "iqm quantum computers",
+        "iqmx",
+        "iqmx.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Kalmar Oyj",
+      "tickers": [
+        "KALMAR"
+      ],
+      "aliases": [
+        "kalmar oyj",
+        "kalmar",
+        "kalmar.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Kamux Oyj",
+      "tickers": [
+        "KAMUX"
+      ],
+      "aliases": [
+        "kamux oyj",
+        "kamux",
+        "kamux.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Kemira Oyj",
+      "tickers": [
+        "KEMIRA"
+      ],
+      "aliases": [
+        "kemira oyj",
+        "kemira",
+        "kemira.he"
+      ],
+      "catalogId": "kemira",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Kempower Oyj",
+      "tickers": [
+        "KEMPOWR"
+      ],
+      "aliases": [
+        "kempower oyj",
+        "kempower",
+        "kempowr",
+        "kempowr.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Keskisuomalainen Oyj",
+      "tickers": [
+        "KSL"
+      ],
+      "aliases": [
+        "keskisuomalainen oyj",
+        "keskisuomalainen",
+        "ksl",
+        "ksl.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Kesko Oyj",
+      "tickers": [
+        "KESKOA",
+        "KESKOB"
+      ],
+      "aliases": [
+        "kesko oyj",
+        "kesko",
+        "keskoa",
+        "keskoa.he",
+        "keskob",
+        "keskob.he",
+        "kesko a",
+        "kesko b",
+        "kesko oyj a",
+        "kesko oyj b"
+      ],
+      "catalogId": "kesko",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Kesla Oyj",
+      "tickers": [
+        "KELAS"
+      ],
+      "aliases": [
+        "kesla oyj",
+        "kesla",
+        "kelas",
+        "kelas.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "KH Group Oyj",
+      "tickers": [
+        "KHG"
+      ],
+      "aliases": [
+        "kh group oyj",
+        "kh group",
+        "khg",
+        "khg.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "KONE Oyj",
+      "tickers": [
+        "KNEBV"
+      ],
+      "aliases": [
+        "kone oyj",
+        "kone",
+        "knebv",
+        "knebv.he",
+        "kone b",
+        "kone oyj b",
+        "kone.he",
+        "fi0009013403"
+      ],
+      "catalogId": "kone",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Konecranes Oyj",
+      "tickers": [
+        "KCR"
+      ],
+      "aliases": [
+        "konecranes oyj",
+        "konecranes",
+        "kcr",
+        "kcr.he",
+        "konecranes.he"
+      ],
+      "catalogId": "konecranes",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Koskisen Oyj",
+      "tickers": [
+        "KOSKI"
+      ],
+      "aliases": [
+        "koskisen oyj",
+        "koskisen",
+        "koski",
+        "koski.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "KPY osk",
+      "tickers": [
+        "KPYOSK"
+      ],
+      "aliases": [
+        "kpy osk",
+        "kpy",
+        "kpyosk",
+        "kpyosk.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Kreate Group Oyj",
+      "tickers": [
+        "KREATE"
+      ],
+      "aliases": [
+        "kreate group oyj",
+        "kreate group",
+        "kreate",
+        "kreate.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Lamor Corporation Oyj",
+      "tickers": [
+        "LAMOR"
+      ],
+      "aliases": [
+        "lamor corporation oyj",
+        "lamor corporation",
+        "lamor",
+        "lamor.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "LapWall Oyj",
+      "tickers": [
+        "LAPWALL"
+      ],
+      "aliases": [
+        "lapwall oyj",
+        "lapwall",
+        "lapwall.he"
+      ],
+      "catalogId": "lapwall",
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Lassila & Tikanoja Oyj",
+      "tickers": [
+        "LASTIK"
+      ],
+      "aliases": [
+        "lassila & tikanoja oyj",
+        "lassila & tikanoja",
+        "lastik",
+        "lastik.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "LeadDesk Oyj",
+      "tickers": [
+        "LEADD"
+      ],
+      "aliases": [
+        "leaddesk oyj",
+        "leaddesk",
+        "leadd",
+        "leadd.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Lemonsoft Oyj",
+      "tickers": [
+        "LEMON"
+      ],
+      "aliases": [
+        "lemonsoft oyj",
+        "lemonsoft",
+        "lemon",
+        "lemon.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Lindex Group Oyj",
+      "tickers": [
+        "LINDEX"
+      ],
+      "aliases": [
+        "lindex group oyj",
+        "lindex group",
+        "lindex",
+        "lindex.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Loihde Oyj",
+      "tickers": [
+        "LOIHDE"
+      ],
+      "aliases": [
+        "loihde oyj",
+        "loihde",
+        "loihde.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Lumo Kodit Oyj",
+      "tickers": [
+        "LUMO"
+      ],
+      "aliases": [
+        "lumo kodit oyj",
+        "lumo kodit",
+        "lumo",
+        "lumo.he",
+        "kojamo",
+        "kojamo oyj"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Luotea Oyj",
+      "tickers": [
+        "LUOTEA"
+      ],
+      "aliases": [
+        "luotea oyj",
+        "luotea",
+        "luotea.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Mandatum Oyj",
+      "tickers": [
+        "MANTA"
+      ],
+      "aliases": [
+        "mandatum oyj",
+        "mandatum",
+        "manta",
+        "manta.he",
+        "mandatum.he",
+        "fi4000552526"
+      ],
+      "catalogId": "mandatum",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Marimekko Oyj",
+      "tickers": [
+        "MEKKO"
+      ],
+      "aliases": [
+        "marimekko oyj",
+        "marimekko",
+        "mekko",
+        "mekko.he",
+        "marimekko.he"
+      ],
+      "catalogId": "marimekko",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Martela Oyj",
+      "tickers": [
+        "MARAS"
+      ],
+      "aliases": [
+        "martela oyj",
+        "martela",
+        "maras",
+        "maras.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Merus Power Oyj",
+      "tickers": [
+        "MERUS"
+      ],
+      "aliases": [
+        "merus power oyj",
+        "merus power",
+        "merus",
+        "merus.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Metso Oyj",
+      "tickers": [
+        "METSO"
+      ],
+      "aliases": [
+        "metso oyj",
+        "metso",
+        "metso.he"
+      ],
+      "catalogId": "metso",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Metsä Board Oyj",
+      "tickers": [
+        "METSA",
+        "METSB"
+      ],
+      "aliases": [
+        "metsä board oyj",
+        "metsä board",
+        "metsa",
+        "metsa.he",
+        "metsb",
+        "metsb.he",
+        "metsä board a",
+        "metsä board b"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Modulight Oyj",
+      "tickers": [
+        "MODU"
+      ],
+      "aliases": [
+        "modulight oyj",
+        "modulight",
+        "modu",
+        "modu.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Musti Group Oyj",
+      "tickers": [
+        "MUSTI"
+      ],
+      "aliases": [
+        "musti group oyj",
+        "musti group",
+        "musti",
+        "musti.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Nanoform Finland Oyj",
+      "tickers": [
+        "NANOFH"
+      ],
+      "aliases": [
+        "nanoform finland oyj",
+        "nanoform finland",
+        "nanofh",
+        "nanofh.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Neste Oyj",
+      "tickers": [
+        "NESTE"
+      ],
+      "aliases": [
+        "neste oyj",
+        "neste",
+        "neste.he"
+      ],
+      "catalogId": "neste",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Netum Group Oyj",
+      "tickers": [
+        "NETUM"
+      ],
+      "aliases": [
+        "netum group oyj",
+        "netum group",
+        "netum",
+        "netum.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Nexstim Oyj",
+      "tickers": [
+        "NXTMH"
+      ],
+      "aliases": [
+        "nexstim oyj",
+        "nexstim",
+        "nxtmh",
+        "nxtmh.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Nightingale Health Oyj",
+      "tickers": [
+        "HEALTH"
+      ],
+      "aliases": [
+        "nightingale health oyj",
+        "nightingale health",
+        "health",
+        "health.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "NoHo Partners Oyj",
+      "tickers": [
+        "NOHO"
+      ],
+      "aliases": [
+        "noho partners oyj",
+        "noho partners",
+        "noho",
+        "noho.he"
+      ],
+      "catalogId": "noho",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Nokia Oyj",
+      "tickers": [
+        "NOKIA"
+      ],
+      "aliases": [
+        "nokia oyj",
+        "nokia",
+        "nokia.he"
+      ],
+      "catalogId": "nokia",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Nokian Panimo Oyj",
+      "tickers": [
+        "BEER"
+      ],
+      "aliases": [
+        "nokian panimo oyj",
+        "nokian panimo",
+        "beer",
+        "beer.he"
+      ],
+      "catalogId": "nokian panimo",
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Nokian Renkaat Oyj",
+      "tickers": [
+        "TYRES"
+      ],
+      "aliases": [
+        "nokian renkaat oyj",
+        "nokian renkaat",
+        "tyres",
+        "tyres.he",
+        "nokian tyres"
+      ],
+      "catalogId": "nokian renkaat",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Nordea Bank Abp",
+      "tickers": [
+        "NDA.FI"
+      ],
+      "aliases": [
+        "nordea bank abp",
+        "nordea bank",
+        "nda.fi",
+        "nda.fi.he",
+        "nda-fi",
+        "ndafi",
+        "nordea",
+        "nordea bank oyj",
+        "ndafi.he",
+        "nda fi",
+        "nda",
+        "fi4000297767"
+      ],
+      "catalogId": "nordea",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Norrhydro Group Oyj",
+      "tickers": [
+        "NORRH"
+      ],
+      "aliases": [
+        "norrhydro group oyj",
+        "norrhydro group",
+        "norrh",
+        "norrh.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Nurminen Logistics Oyj",
+      "tickers": [
+        "NLG1V"
+      ],
+      "aliases": [
+        "nurminen logistics oyj",
+        "nurminen logistics",
+        "nlg1v",
+        "nlg1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Olvi Oyj",
+      "tickers": [
+        "OLVAS"
+      ],
+      "aliases": [
+        "olvi oyj",
+        "olvi",
+        "olvas",
+        "olvas.he",
+        "olvi a",
+        "olvi oyj a",
+        "olvi.he"
+      ],
+      "catalogId": "olvi",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Oma Säästöpankki Oyj",
+      "tickers": [
+        "OMASP"
+      ],
+      "aliases": [
+        "oma säästöpankki oyj",
+        "oma säästöpankki",
+        "omasp",
+        "omasp.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Optomed Oyj",
+      "tickers": [
+        "OPTOMED"
+      ],
+      "aliases": [
+        "optomed oyj",
+        "optomed",
+        "optomed.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Oriola Oyj",
+      "tickers": [
+        "ORIOLA"
+      ],
+      "aliases": [
+        "oriola oyj",
+        "oriola",
+        "oriola.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Orion Oyj",
+      "tickers": [
+        "ORNAV",
+        "ORNBV"
+      ],
+      "aliases": [
+        "orion oyj",
+        "orion",
+        "ornav",
+        "ornav.he",
+        "ornbv",
+        "ornbv.he",
+        "orion a",
+        "orion b",
+        "orion oyj a",
+        "orion oyj b"
+      ],
+      "catalogId": "orion",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Orthex Oyj",
+      "tickers": [
+        "ORTHEX"
+      ],
+      "aliases": [
+        "orthex oyj",
+        "orthex",
+        "orthex.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Outokumpu Oyj",
+      "tickers": [
+        "OUT1V"
+      ],
+      "aliases": [
+        "outokumpu oyj",
+        "outokumpu",
+        "out1v",
+        "out1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Ovaro Kiinteistösijoitus Oyj",
+      "tickers": [
+        "OVARO"
+      ],
+      "aliases": [
+        "ovaro kiinteistösijoitus oyj",
+        "ovaro kiinteistösijoitus",
+        "ovaro",
+        "ovaro.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Pallas Air Oyj",
+      "tickers": [
+        "PALLAS"
+      ],
+      "aliases": [
+        "pallas air oyj",
+        "pallas air",
+        "pallas",
+        "pallas.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Panostaja Oyj",
+      "tickers": [
+        "PNA1V"
+      ],
+      "aliases": [
+        "panostaja oyj",
+        "panostaja",
+        "pna1v",
+        "pna1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Pihlajalinna Oyj",
+      "tickers": [
+        "PIHLIS"
+      ],
+      "aliases": [
+        "pihlajalinna oyj",
+        "pihlajalinna",
+        "pihlis",
+        "pihlis.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Pohjanmaan Arvo Sijoitusosuuskunta",
+      "tickers": [
+        "ARVOSK"
+      ],
+      "aliases": [
+        "pohjanmaan arvo sijoitusosuuskunta",
+        "arvosk",
+        "arvosk.he",
+        "arvo sijoitusosuuskunta",
+        "arvo"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Ponsse Oyj",
+      "tickers": [
+        "PON1V"
+      ],
+      "aliases": [
+        "ponsse oyj",
+        "ponsse",
+        "pon1v",
+        "pon1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Posti Group Oyj",
+      "tickers": [
+        "POSTI"
+      ],
+      "aliases": [
+        "posti group oyj",
+        "posti group",
+        "posti",
+        "posti.he"
+      ],
+      "catalogId": "posti",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Puuilo Oyj",
+      "tickers": [
+        "PUUILO"
+      ],
+      "aliases": [
+        "puuilo oyj",
+        "puuilo",
+        "puuilo.he"
+      ],
+      "catalogId": "puuilo",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "QPR Software Oyj",
+      "tickers": [
+        "QPR1V"
+      ],
+      "aliases": [
+        "qpr software oyj",
+        "qpr software",
+        "qpr1v",
+        "qpr1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Qt Group Oyj",
+      "tickers": [
+        "QTCOM"
+      ],
+      "aliases": [
+        "qt group oyj",
+        "qt group",
+        "qtcom",
+        "qtcom.he",
+        "qt"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Raisio Oyj",
+      "tickers": [
+        "RAIVV",
+        "RAIKV"
+      ],
+      "aliases": [
+        "raisio oyj",
+        "raisio",
+        "raivv",
+        "raivv.he",
+        "raikv",
+        "raikv.he",
+        "raisio k",
+        "raivk",
+        "raisio v",
+        "raisio oyj v",
+        "raisio oyj k",
+        "raisio.he",
+        "raivk.he"
+      ],
+      "catalogId": "raisio",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Rapala VMC Oyj",
+      "tickers": [
+        "RAP1V"
+      ],
+      "aliases": [
+        "rapala vmc oyj",
+        "rapala vmc",
+        "rap1v",
+        "rap1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Raute Oyj",
+      "tickers": [
+        "RAUTE"
+      ],
+      "aliases": [
+        "raute oyj",
+        "raute",
+        "raute.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Reaktor Group Oyj",
+      "tickers": [
+        "REAKTOR"
+      ],
+      "aliases": [
+        "reaktor group oyj",
+        "reaktor group",
+        "reaktor",
+        "reaktor.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Rebl Group Oyj",
+      "tickers": [
+        "REBL"
+      ],
+      "aliases": [
+        "rebl group oyj",
+        "rebl group",
+        "rebl",
+        "rebl.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Reka Industrial Oyj",
+      "tickers": [
+        "REKA"
+      ],
+      "aliases": [
+        "reka industrial oyj",
+        "reka industrial",
+        "reka",
+        "reka.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Relais Group Oyj",
+      "tickers": [
+        "RELAIS"
+      ],
+      "aliases": [
+        "relais group oyj",
+        "relais group",
+        "relais",
+        "relais.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Remedy Entertainment Oyj",
+      "tickers": [
+        "REMEDY"
+      ],
+      "aliases": [
+        "remedy entertainment oyj",
+        "remedy entertainment",
+        "remedy",
+        "remedy.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Revenio Group Oyj",
+      "tickers": [
+        "REG1V"
+      ],
+      "aliases": [
+        "revenio group oyj",
+        "revenio group",
+        "reg1v",
+        "reg1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Robit Oyj",
+      "tickers": [
+        "ROBIT"
+      ],
+      "aliases": [
+        "robit oyj",
+        "robit",
+        "robit.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Saga Furs Oyj",
+      "tickers": [
+        "SAGCV"
+      ],
+      "aliases": [
+        "saga furs oyj",
+        "saga furs",
+        "sagcv",
+        "sagcv.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Sampo Oyj",
+      "tickers": [
+        "SAMPO"
+      ],
+      "aliases": [
+        "sampo oyj",
+        "sampo",
+        "sampo.he",
+        "sampo a",
+        "sampo oyj a"
+      ],
+      "catalogId": "sampo",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Sanoma Oyj",
+      "tickers": [
+        "SANOMA"
+      ],
+      "aliases": [
+        "sanoma oyj",
+        "sanoma",
+        "sanoma.he"
+      ],
+      "catalogId": "sanoma",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Savox Communications Oyj",
+      "tickers": [
+        "SAVOX"
+      ],
+      "aliases": [
+        "savox communications oyj",
+        "savox communications",
+        "savox",
+        "savox.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Scanfil Oyj",
+      "tickers": [
+        "SCANFL"
+      ],
+      "aliases": [
+        "scanfil oyj",
+        "scanfil",
+        "scanfl",
+        "scanfl.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Siili Solutions Oyj",
+      "tickers": [
+        "SIILI"
+      ],
+      "aliases": [
+        "siili solutions oyj",
+        "siili solutions",
+        "siili",
+        "siili.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Sitowise Group Oyj",
+      "tickers": [
+        "SITOWS"
+      ],
+      "aliases": [
+        "sitowise group oyj",
+        "sitowise group",
+        "sitows",
+        "sitows.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Solar Foods Oyj",
+      "tickers": [
+        "SFOODS"
+      ],
+      "aliases": [
+        "solar foods oyj",
+        "solar foods",
+        "sfoods",
+        "sfoods.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Solteq Oyj",
+      "tickers": [
+        "SOLTEQ"
+      ],
+      "aliases": [
+        "solteq oyj",
+        "solteq",
+        "solteq.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Solwers Oyj",
+      "tickers": [
+        "SOLWERS"
+      ],
+      "aliases": [
+        "solwers oyj",
+        "solwers",
+        "solwers.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Sotkamo Silver AB",
+      "tickers": [
+        "SOSI1"
+      ],
+      "aliases": [
+        "sotkamo silver ab",
+        "sotkamo silver",
+        "sosi1",
+        "sosi1.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Spinnova Oyj",
+      "tickers": [
+        "SPINN"
+      ],
+      "aliases": [
+        "spinnova oyj",
+        "spinnova",
+        "spinn",
+        "spinn.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Springvest Oyj",
+      "tickers": [
+        "SPRING"
+      ],
+      "aliases": [
+        "springvest oyj",
+        "springvest",
+        "spring",
+        "spring.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "SRV Yhtiöt Oyj",
+      "tickers": [
+        "SRV1V"
+      ],
+      "aliases": [
+        "srv yhtiöt oyj",
+        "srv yhtiöt",
+        "srv1v",
+        "srv1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "SSAB AB",
+      "tickers": [
+        "SSABAH",
+        "SSABBH"
+      ],
+      "aliases": [
+        "ssab ab",
+        "ssab",
+        "ssabah",
+        "ssabah.he",
+        "ssabbh",
+        "ssabbh.he",
+        "ssab a",
+        "ssab b",
+        "ssab ab (publ)",
+        "se0000171100",
+        "se0000120669"
+      ],
+      "catalogId": "ssab",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "SSH Communications Security Oyj",
+      "tickers": [
+        "SSH1V"
+      ],
+      "aliases": [
+        "ssh communications security oyj",
+        "ssh communications security",
+        "ssh1v",
+        "ssh1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Stora Enso Oyj",
+      "tickers": [
+        "STEAV",
+        "STERV"
+      ],
+      "aliases": [
+        "stora enso oyj",
+        "stora enso",
+        "steav",
+        "steav.he",
+        "sterv",
+        "sterv.he",
+        "stora enso a",
+        "stora enso r",
+        "stora enso oyj a",
+        "stora enso oyj r"
+      ],
+      "catalogId": "stora enso",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Summa Defence Oyj",
+      "tickers": [
+        "SUMMA"
+      ],
+      "aliases": [
+        "summa defence oyj",
+        "summa defence",
+        "summa",
+        "summa.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Sunborn International Oyj",
+      "tickers": [
+        "SBI"
+      ],
+      "aliases": [
+        "sunborn international oyj",
+        "sunborn international",
+        "sbi",
+        "sbi.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Suominen Oyj",
+      "tickers": [
+        "SUY1V"
+      ],
+      "aliases": [
+        "suominen oyj",
+        "suominen",
+        "suy1v",
+        "suy1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "T-Drill Oyj",
+      "tickers": [
+        "TDRILL"
+      ],
+      "aliases": [
+        "t-drill oyj",
+        "t-drill",
+        "tdrill",
+        "tdrill.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Taaleri Oyj",
+      "tickers": [
+        "TAALA"
+      ],
+      "aliases": [
+        "taaleri oyj",
+        "taaleri",
+        "taala",
+        "taala.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Talenom Oyj",
+      "tickers": [
+        "TNOM"
+      ],
+      "aliases": [
+        "talenom oyj",
+        "talenom",
+        "tnom",
+        "tnom.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Tamtron Group Oyj",
+      "tickers": [
+        "TAMTRON"
+      ],
+      "aliases": [
+        "tamtron group oyj",
+        "tamtron group",
+        "tamtron",
+        "tamtron.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Tecnotree Oyj",
+      "tickers": [
+        "TEM1V"
+      ],
+      "aliases": [
+        "tecnotree oyj",
+        "tecnotree",
+        "tem1v",
+        "tem1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Tekova Oyj",
+      "tickers": [
+        "TEKOVA"
+      ],
+      "aliases": [
+        "tekova oyj",
+        "tekova",
+        "tekova.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Telefonaktiebolaget LM Ericsson (publ)",
+      "tickers": [
+        "ERIBR"
+      ],
+      "aliases": [
+        "telefonaktiebolaget lm ericsson (publ)",
+        "eribr",
+        "eribr.he",
+        "ericsson",
+        "ericsson b"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Teleste Oyj",
+      "tickers": [
+        "TLT1V"
+      ],
+      "aliases": [
+        "teleste oyj",
+        "teleste",
+        "tlt1v",
+        "tlt1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Telia Company AB",
+      "tickers": [
+        "TELIA1"
+      ],
+      "aliases": [
+        "telia company ab",
+        "telia company",
+        "telia1",
+        "telia1.he",
+        "telia",
+        "telia company ab (publ)",
+        "se0000667925"
+      ],
+      "catalogId": "telia",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Terveystalo Oyj",
+      "tickers": [
+        "TTALO"
+      ],
+      "aliases": [
+        "terveystalo oyj",
+        "terveystalo",
+        "ttalo",
+        "ttalo.he"
+      ],
+      "catalogId": "terveystalo",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Tieto Oyj",
+      "tickers": [
+        "TIETO"
+      ],
+      "aliases": [
+        "tieto oyj",
+        "tieto",
+        "tieto.he",
+        "tietoevry",
+        "tietoevry oyj"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Titanium Oyj",
+      "tickers": [
+        "TITAN"
+      ],
+      "aliases": [
+        "titanium oyj",
+        "titanium",
+        "titan",
+        "titan.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Toivo Group Oyj",
+      "tickers": [
+        "TOIVO"
+      ],
+      "aliases": [
+        "toivo group oyj",
+        "toivo group",
+        "toivo",
+        "toivo.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Tokmanni Group Oyj",
+      "tickers": [
+        "TOKMAN"
+      ],
+      "aliases": [
+        "tokmanni group oyj",
+        "tokmanni group",
+        "tokman",
+        "tokman.he",
+        "tokmanni",
+        "tokmanni oyj",
+        "tokmanni.he"
+      ],
+      "catalogId": "tokmanni",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Trainers' House Oyj",
+      "tickers": [
+        "TRH1V"
+      ],
+      "aliases": [
+        "trainers' house oyj",
+        "trainers' house",
+        "trh1v",
+        "trh1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Tulikivi Oyj",
+      "tickers": [
+        "TULAV"
+      ],
+      "aliases": [
+        "tulikivi oyj",
+        "tulikivi",
+        "tulav",
+        "tulav.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "United Bankers Oyj",
+      "tickers": [
+        "UNITED"
+      ],
+      "aliases": [
+        "united bankers oyj",
+        "united bankers",
+        "united",
+        "united.he"
+      ],
+      "catalogId": "united bankers",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "UPM-Kymmene Oyj",
+      "tickers": [
+        "UPM"
+      ],
+      "aliases": [
+        "upm-kymmene oyj",
+        "upm-kymmene",
+        "upm",
+        "upm.he",
+        "fi0009005987"
+      ],
+      "catalogId": "upm",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Vaisala Oyj",
+      "tickers": [
+        "VAIAS"
+      ],
+      "aliases": [
+        "vaisala oyj",
+        "vaisala",
+        "vaias",
+        "vaias.he",
+        "vaisala a",
+        "vaisala oyj a",
+        "vaisala.he"
+      ],
+      "catalogId": "vaisala",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Valmet Oyj",
+      "tickers": [
+        "VALMT"
+      ],
+      "aliases": [
+        "valmet oyj",
+        "valmet",
+        "valmt",
+        "valmt.he",
+        "valmet.he"
+      ],
+      "catalogId": "valmet",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Varjo Technologies Oyj",
+      "tickers": [
+        "VARJO"
+      ],
+      "aliases": [
+        "varjo technologies oyj",
+        "varjo technologies",
+        "varjo",
+        "varjo.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Verkkokauppa.com Oyj",
+      "tickers": [
+        "VERK"
+      ],
+      "aliases": [
+        "verkkokauppa.com oyj",
+        "verkkokauppa.com",
+        "verk",
+        "verk.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Viafin Service Oyj",
+      "tickers": [
+        "VIAFIN"
+      ],
+      "aliases": [
+        "viafin service oyj",
+        "viafin service",
+        "viafin",
+        "viafin.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Viking Line Abp",
+      "tickers": [
+        "VIK1V"
+      ],
+      "aliases": [
+        "viking line abp",
+        "viking line",
+        "vik1v",
+        "vik1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Vincit Oyj",
+      "tickers": [
+        "VINCIT"
+      ],
+      "aliases": [
+        "vincit oyj",
+        "vincit",
+        "vincit.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Wetteri Oyj",
+      "tickers": [
+        "WETTERI"
+      ],
+      "aliases": [
+        "wetteri oyj",
+        "wetteri",
+        "wetteri.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Witted Megacorp Oyj",
+      "tickers": [
+        "WITTED"
+      ],
+      "aliases": [
+        "witted megacorp oyj",
+        "witted megacorp",
+        "witted",
+        "witted.he"
+      ],
+      "catalogId": null,
+      "market": "First North (suuntaa antava)"
+    },
+    {
+      "name": "Wulff-Yhtiöt Oyj",
+      "tickers": [
+        "WUF1V"
+      ],
+      "aliases": [
+        "wulff-yhtiöt oyj",
+        "wulff-yhtiöt",
+        "wuf1v",
+        "wuf1v.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Wärtsilä Oyj Abp",
+      "tickers": [
+        "WRT1V"
+      ],
+      "aliases": [
+        "wärtsilä oyj abp",
+        "wärtsilä",
+        "wrt1v",
+        "wrt1v.he",
+        "wartsila",
+        "wärtsilä oyj",
+        "wartsila oyj",
+        "wartsila.he",
+        "fi0009003727"
+      ],
+      "catalogId": "wärtsilä",
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "YIT Oyj",
+      "tickers": [
+        "YIT"
+      ],
+      "aliases": [
+        "yit oyj",
+        "yit",
+        "yit.he"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "Ålandsbanken Abp",
+      "tickers": [
+        "ALBAV",
+        "ALBBV"
+      ],
+      "aliases": [
+        "ålandsbanken abp",
+        "ålandsbanken",
+        "albav",
+        "albav.he",
+        "albbv",
+        "albbv.he",
+        "ålandsbanken a",
+        "ålandsbanken b"
+      ],
+      "catalogId": null,
+      "market": "Helsinki (segmentti tarkistamatta)"
+    }
+  ],
+  "directoryInfo": {
+    "checked": "2026-12-13",
+    "sources": [
+      "https://stockanalysis.com/list/nasdaq-helsinki/",
+      "https://kukaomistaa.fi/yhtiot",
+      "https://view.news.eu.nasdaq.com/view?id=bb08b634076f42946810ace2e34ca1f12&lang=en&src=notices",
+      "https://www.nasdaq.com/products/european-markets/helsinki"
+    ],
+    "note": "Nimi- ja kaupankäyntitunnistehakemisto, ei kurssi- tai osinkodatan kopio. Lähteiden listauspäivät vaihtelevat; markkinasegmentit ja listallaolo voivat muuttua. Kukaomistaa.fi:n avoin aineisto CC BY 4.0; tunnisteita yhdistelty ja normalisoitu. Puuttuva perusennuste ei merkitse nollaosinkoa."
+  }
 }
