@@ -823,8 +823,8 @@ def main():
     new_self_test()
     extra_self_test()
     last_self_test()
-    # Validate the actual published catalogue as well as synthetic parser fixtures.
-    data = json.loads((ROOT/'dividends-2027.json').read_text(encoding='utf-8'))
+    file = ROOT/'dividends-2027.json'
+    data = json.loads(file.read_text(encoding='utf-8'))
     assert data.get('schema') == 1 and data.get('year') == 2027
     aliases = set()
     for row in data['catalog']:
@@ -842,14 +842,9 @@ def main():
             dates.add(item[0])
     configured = set(('fortum','kesko','orion')) | set(NEW_KEYS.values()) | set(EXTRA) | set(LAST_SOURCES)
     assert configured == {row['names'][0] for row in data['catalog']}, 'Source coverage mismatch'
-    configured = set(('fortum','kesko','orion')) | set(NEW_KEYS.values()) | set(EXTRA) | set(LAST_SOURCES)
-    assert configured == {row['names'][0] for row in data['catalog']}, 'Source coverage mismatch'
     print('Catalogue validation passed: '+str(len(data['catalog']))+' groups.')
     if args.self_test: return 0
     today = dt.datetime.now(ZoneInfo('Europe/Helsinki')).date().isoformat()
-    file = ROOT/'dividends-2027.json'
-    data = json.loads(file.read_text(encoding='utf-8'))
-    if data.get('schema') != 1 or data.get('year') != 2027: raise ValueError('Väärä tietokantaversio')
     if args.fixture:
         print(parse_fortum(args.fixture.read_text(encoding='utf-8')))
         return 0
@@ -857,259 +852,10 @@ def main():
     results.extend(check_new(data,name,today) for name in NEW_SOURCES)
     results.extend(check_extra(data,today))
     results.extend(check_last(data,today))
-    results.extend(check_last(data,today))
+    assert len(results)==len(data['catalog'])
     changed = any(r['result']=='updated' for r in results)
     errors = any(r['result']=='error' for r in results)
     review = any(r['result']=='review' for r in results)
-    review = any(r['result']=='review' for r in results)
-    report = {
-        'checked':today, 'result':'updated' if changed else ('error' if errors else ('review' if review else 'unchanged')),
-        'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
-        'source':AGM,
-        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. Kaikille lähdeseuranta; 29 ryhmällä maksujen tulkintamoduuli (osa eristä), 3 ryhmällä päätösten seuranta ja käsitarkistus. Nasdaq ei käytössä.',
-        'sources':results, 'version':'1.5.1'
-    }
-    print(json.dumps(report, ensure_ascii=False))
-    if not args.dry_run:
-        if changed: file.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-        (ROOT/'update-status.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    return 0
-
-if __name__ == '__main__': sys.exit(main())
-,u.path,re.I): continue
-        if re.search(r'\b(notice|invitation|proposals?|registration|minutes|webcast)\b',words): continue
-        if not re.search(r'\b(annual general meeting|agm)\b',words): continue
-        if annual:
-            if not re.search(r'\b'+str(year)+r'\b',words): continue
-            if re.search(r'\b(resolutions?|decisions?)\b',words): continue
-            if '/investor' not in u.path and '/governance' not in u.path: continue
-        else:
-            if not re.search(r'\b(resolutions?|decisions?|decided)\b',words): continue
-            # The actual decision text must also pass the target-year checks.
-            if re.search(r'\b20\d{2}\b',words) and not re.search(r'\b'+str(year)+r'\b',words): continue
-        candidate=u._replace(fragment='').geturl()
-        if candidate.rstrip('/')!=base.rstrip('/'): found.add(candidate)
-    return sorted(found)
-
-def last_parse(html,issuer,year=2027):
-    text=html_text(html)
-    y,fy=str(year),str(year-1)
-    # Capture amount and actual payment day, never record day.
-    def single(pattern,us=False,slot=0):
-        hit=unique(re.findall(pattern,text,re.I))
-        if not hit:return {}
-        v,a,b=hit
-        return {slot:payment(b if us else a,a if us else b,v,year)}
-    # Nokia board resolutions span two AGM cycles within one calendar year.
-    if issuer=='nokia':
-        p=(r'On '+D+r'20\d{2}, the Board resolved to distribute a dividend of EUR\s+'+N+
-           r' per share\.\s*The dividend record date (?:was|is|will be) '+D+y+
-           r' and the dividend (?:was paid|will be paid) on '+D+y)
-        out={}
-        for bd,bm,v,rd,rm,pd,pm in re.findall(p,text,re.I):
-            item=payment(pd,pm,v,year);slot=(int(item[0][:2])-1)//3
-            if slot in out and out[slot]!=item:return {}
-            out[slot]=item
-        return out
-    if issuer=='vaisala':
-        if not re.search(r'Annual General Meeting was held on '+MD+y,text,re.I):return {}
-        return single(r'Annual General Meeting resolved a dividend of EUR\s+'+N+
-                      r' per share\.\s*The record date for the dividend payment is '+M.replace('(','(?:')+r'\s+\d{1,2},?\s+'+y+
-                      r', and the payment date is '+MD+y,True)
-    if issuer=='alma media':
-        return single(r'AGM resolved to pay a dividend of EUR\s+'+N+r' per share for the financial year '+fy+
-                      r'\.\s*The dividend shall be paid to shareholders[^.]{0,450}\.\s*The dividend payment date is '+D+y)
-    if issuer=='apetit':
-        return single(r'Annual General Meeting decided, in accordance with the Board of Director.s proposal, that a dividend of EUR\s+'+N+
-                      r' per share will be paid for the financial year '+fy+
-                      r'\.\s*The dividend will be paid to a shareholder[^.]{0,450}\.\s*The dividend is to be paid on '+D+y)
-    if issuer=='metso':
-        head=r'AGM resolved to approve[^.]{0,100}?to pay a dividend of EUR\s+'+N+r' per share for the financial year '+fy+r' in two installments\.'
-        pat=r'The first dividend instalment of EUR\s+'+N+r' per share shall be paid on '+MD+y
-        us=True
-    elif issuer=='valmet':
-        head=r'Annual General Meeting decided to pay a dividend of EUR\s+'+N+r' per share for the financial year which ended on December 31, '+fy+r'\.'
-        pat=r'The first instalment of EUR\s+'+N+r' per share will be paid to shareholders[^.]{0,500}\.\s*The dividend will be paid on '+MD+y
-        us=True
-    elif issuer=='fiskars':
-        head=r'Annual General Meeting decided, in accordance with the proposal of the Board of Directors, to pay a dividend of EUR\s+'+N+r' per share for the financial period that ended on December 31, '+fy+r'\.'
-        pat=r'The first instalment of EUR\s+'+N+r' per share shall be paid to a shareholder[^.]{0,500}\.\s*The payment date for this instalment is '+MD+y
-        us=True
-    elif issuer=='tokmanni':
-        # The second instalment is authorised, not necessarily decided.
-        if not re.search(r'Annual General Meeting was held on '+D+y,text,re.I):return {}
-        return single(r'In accordance with the Board.s proposal, the first instalment of the dividend, EUR\s+'+N+
-                      r' per share, will be paid to shareholders[^.]{0,500}\.\s*The first dividend payment date will be '+D+y)
-    elif issuer=='posti':
-        head=r'Annual General Meeting resolved[^.]{0,120}?that a dividend of EUR\s+'+N+r' per share be paid based on the balance sheet adopted for the financial year '+fy+r'\.'
-        pat=r'The (first|second) dividend instalment of EUR\s+'+N+r' per share will be paid to shareholders[^.]{0,500}\.\s*The payment date for the (?:first|second) dividend instalment is '+MD+y
-        us=True
-    elif issuer=='sanoma':
-        if not re.search(r'Annual General Meeting \(AGM\) was held on '+D+y,text,re.I):return {}
-        head=r'AGM resolved that a dividend (?:on|of) EUR\s+'+N+r' per share shall be paid\.'
-        pat=r'The (first|second|third) instalment of EUR\s+'+N+r' per share shall be paid[^.]{0,500}\.\s*(?:The (?:first|second|third) instalment shall be paid[^.]{0,500}\.\s*)?The payment date for this instalment is '+D+y
-        us=False
-    elif issuer=='stora enso':
-        # The issuer's AGM decision can say "on or about", which is not an exact date.
-        # Require the explicit payment-date rows as well.
-        head=r'AGM resolved[^.]{0,150}?distribute a dividend of EUR\s+'+N+r' per share for the year '+fy+r' in two instalments'
-        h=list(re.finditer(head,text,re.I))
-        if len(h)!=1:return {}
-        tail=text[h[0].end():h[0].end()+2600]
-        rows=re.findall(r'The (first|second) dividend instalment, EUR\s+'+N+r' per share, shall be paid[^.]{0,600}\.\s*The (?:first|second) dividend instalment shall be paid on(?: or about)? '+D+y,tail,re.I)
-        if len(rows)!=2 or {r[0].lower() for r in rows}!={'first','second'} or sum(amount(r[1]) for r in rows)!=amount(h[0].group(1)):return {}
-        out={}
-        for name,v,d,m in rows:
-            if re.search(r'\bDividend payment:\s*'+re.escape(d)+r'\s+'+re.escape(m)+r'\s+'+y,tail,re.I):
-                out[0 if name.lower()=='first' else 1]=payment(d,m,v,year)
-        return out
-    else:
-        # Wärtsilä, Raisio, Olvi: discover decisions and report for review.
-        # No blind parsing of mixed special/ordinary dividends or external feeds.
-        return {}
-    heads=list(re.finditer(head,text,re.I))
-    if len(heads)!=1:return {}
-    h=heads[0]
-    tail=text[h.end():h.end()+2800]
-    if issuer in ('metso','valmet','fiskars'):
-        hit=unique(re.findall(pat,tail,re.I))
-        if not hit:return {}
-        v,a,b=hit
-        if amount(v)>amount(h.group(1)):return {}
-        return {0:payment(b,a,v,year)}
-    rows=re.findall(pat,tail,re.I)
-    count=LAST_SOURCES[issuer][1]
-    order={'first':0,'second':1,'third':2}
-    if len(rows)!=count or len({row[0].lower() for row in rows})!=count:return {}
-    if sum(amount(row[1]) for row in rows)!=amount(h.group(1)):return {}
-    out={order[n.lower()]:payment(b if us else a,a if us else b,v,year) for n,v,a,b in rows}
-    return out if [out[i][0] for i in range(count)]==sorted({p[0] for p in out.values()}) else {}
-
-def last_fetch(issuer):
-    source,count=LAST_SOURCES[issuer]
-    try:
-        html=download(source)
-        updates=last_parse(html,issuer)
-        if updates:return updates,source,'unchanged',''
-        # At most one linked annual page and one decision release; never crawl.
-        annual=decision_links(html,source,annual=True)
-        if len(annual)==1:
-            source=annual[0];html=download(source)
-            updates=last_parse(html,issuer)
-            if updates:return updates,source,'unchanged',''
-        decisions=decision_links(html,source)
-        if len(decisions)==1:
-            source=decisions[0];html=download(source)
-            updates=last_parse(html,issuer)
-            if updates:return updates,source,'unchanged',''
-            return {},source,'review','Päätöstiedote löytyi, mutta maksueriä ei voitu vahvistaa koneellisesti.'
-        if len(decisions)>1:return {},source,'review','Useita päätöslinkkejä; tarkista lähde.'
-        return {},source,'unchanged','Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.'
-    except Exception as e:
-        return {},source,'error',type(e).__name__+': lähdehaku epäonnistui; aiempi tieto säilytetty.'
-
-def last_apply(data,issuer,updates,source,today):
-    row,=[r for r in data['catalog'] if issuer in r['names']]
-    old=sorted(row['items'])
-    if row['currency']!='EUR' or len(old)!=LAST_SOURCES[issuer][1]:
-        return 'review','Maksurytmi tai valuutta muuttunut; tarkista käsin.'
-    new=list(old)
-    for i,item in updates.items():
-        if not 0<=i<len(old):return 'review','Tuntematon maksuerä.'
-        if len(old[i])==3 and old[i][2] is True and old[i]!=item:
-            return 'review','Ristiriita aiemman vahvistetun erän kanssa.'
-        new[i]=item
-    if new!=sorted(new) or len({p[0] for p in new})!=len(new):return 'review','Maksupäivien ristiriita.'
-    if new==old:return 'unchanged','Tunnistetut maksut ovat jo tietokannassa.'
-    row.update(items=new,source=source,note='Tunnistetut vahvistetut erät tarkistettu '+today+'. Muut erät ennusteita.')
-    data['published']=today
-    return 'updated','Vahvistettuja eräpäivityksiä: '+str(sum(a!=b for a,b in zip(old,new)))
-
-def check_last(data,today):
-    from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        futures={name:pool.submit(last_fetch,name) for name in LAST_SOURCES}
-        results=[]
-        for name,f in futures.items():
-            updates,source,status,message=f.result()
-            if updates:
-                try:status,message=last_apply(data,name,updates,source,today)
-                except Exception as e:status,message='error',type(e).__name__+': aiempi tieto säilytetty.'
-            results.append({'issuer':name,'result':status,'message':message,'source':source,
-                            'mode':'monitor' if name in ('wärtsilä','raisio','olvi') else 'parser'})
-        return results
-
-def last_self_test():
-    # Synthetic decision-shaped inputs. They contain no actual 2027 dividends.
-    samples={
-      'alma media':('AGM resolved to pay a dividend of EUR 0.50 per share for the financial year 2026. The dividend shall be paid to shareholders on the record date. The dividend payment date is 20 April 2027.',{0:['04-20',.5,True]}),
-      'vaisala':('Annual General Meeting was held on March 24, 2027. The Annual General Meeting resolved a dividend of EUR 0.80 per share. The record date for the dividend payment is March 26, 2027, and the payment date is April 2, 2027.',{0:['04-02',.8,True]}),
-      'apetit':('Annual General Meeting decided, in accordance with the Board of Director’s proposal, that a dividend of EUR 0.60 per share will be paid for the financial year 2026. The dividend will be paid to a shareholder on the record date. The dividend is to be paid on 24 April 2027.',{0:['04-24',.6,True]}),
-      'metso':('AGM resolved to approve the proposal to pay a dividend of EUR 0.40 per share for the financial year 2026 in two installments. The first dividend instalment of EUR 0.20 per share shall be paid on May 4, 2027. The second payment date would be October 30, 2027.',{0:['05-04',.2,True]}),
-      'valmet':('Annual General Meeting decided to pay a dividend of EUR 1.40 per share for the financial year which ended on December 31, 2026. The first instalment of EUR 0.70 per share will be paid to shareholders on the record date. The dividend will be paid on April 9, 2027.',{0:['04-09',.7,True]}),
-      'fiskars':('Annual General Meeting decided, in accordance with the proposal of the Board of Directors, to pay a dividend of EUR 0.80 per share for the financial period that ended on December 31, 2026. The first instalment of EUR 0.20 per share shall be paid to a shareholder on the record date. The payment date for this instalment is March 20, 2027.',{0:['03-20',.2,True]}),
-      'tokmanni':('Annual General Meeting was held on 28 April 2027. In accordance with the Board’s proposal, the first instalment of the dividend, EUR 0.20 per share, will be paid to shareholders on the record date. The first dividend payment date will be 13 May 2027.',{0:['05-13',.2,True]}),
-      'nokia':('On 23 January 2027, the Board resolved to distribute a dividend of EUR 0.04 per share. The dividend record date is 28 January 2027 and the dividend will be paid on 6 February 2027.',{0:['02-06',.04,True]}),
-      'posti':('Annual General Meeting resolved that a dividend of EUR 0.80 per share be paid based on the balance sheet adopted for the financial year 2026. The first dividend instalment of EUR 0.40 per share will be paid to shareholders on the record date. The payment date for the first dividend instalment is April 24, 2027. The second dividend instalment of EUR 0.40 per share will be paid to shareholders on the record date. The payment date for the second dividend instalment is October 26, 2027.',{0:['04-24',.4,True],1:['10-26',.4,True]}),
-      'sanoma':('Annual General Meeting (AGM) was held on 7 May 2027. AGM resolved that a dividend on EUR 0.42 per share shall be paid. The first instalment of EUR 0.14 per share shall be paid to shareholders. The payment date for this instalment is 19 May 2027. The second instalment of EUR 0.14 per share shall be paid to shareholders. The payment date for this instalment is 22 September 2027. The third instalment of EUR 0.14 per share shall be paid to shareholders. The payment date for this instalment is 10 November 2027.',{0:['05-19',.14,True],1:['09-22',.14,True],2:['11-10',.14,True]}),
-      'stora enso':('AGM resolved that the Company shall distribute a dividend of EUR 0.25 per share for the year 2026 in two instalments. The first dividend instalment, EUR 0.13 per share, shall be paid to shareholders. The first dividend instalment shall be paid on or about 8 April 2027. The second dividend instalment, EUR 0.12 per share, shall be paid to shareholders. The second dividend instalment shall be paid on or about 2 October 2027. Dividend payment: 8 April 2027 Dividend payment: 2 October 2027',{0:['04-08',.13,True],1:['10-02',.12,True]})
-    }
-    for name,(fixture,expected) in samples.items():
-        assert last_parse(fixture,name)==expected,name
-        assert not last_parse(fixture.replace('2027','2025'),name),name
-    assert not last_parse(samples['nokia'][0].replace('resolved','proposed'),'nokia')
-    assert not last_parse(samples['posti'][0].replace('0.80','0.90'),'posti')
-    assert not last_parse(samples['stora enso'][0].split('Dividend payment:')[0],'stora enso')
-    base=LAST_SOURCES['alma media'][0]
-    html='<a href="/en/investors/governance/general-meeting/2027/">Annual General Meeting 2027</a><a href="https://evil.example/agm/2027">AGM 2027</a><a href="/notice-agm-2027">Notice AGM 2027</a>'
-    assert decision_links(html,base,annual=True)==[base+'2027/']
-    d={'catalog':[{'names':['metso'],'currency':'EUR','items':[['05-04',.2],['10-30',.2]]}]}
-    assert last_apply(d,'metso',{0:['05-05',.3,True]},base,'2027-04-25')[0]=='updated'
-    assert last_apply(d,'metso',{0:['05-06',.3,True]},base,'2027-04-26')[0]=='review'
-    assert d['catalog'][0]['items'][1]==['10-30',.2]
-    print('1.5.1: remaining issuer parser, source and preservation tests passed.')
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--fixture', type=Path)
-    ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--self-test', action='store_true')
-    args = ap.parse_args()
-    self_test()
-    new_self_test()
-    extra_self_test()
-    # Validate the actual published catalogue as well as synthetic parser fixtures.
-    data = json.loads((ROOT/'dividends-2027.json').read_text(encoding='utf-8'))
-    assert data.get('schema') == 1 and data.get('year') == 2027
-    aliases = set()
-    for row in data['catalog']:
-        assert row['currency'] in ('EUR','SEK') and row['source'].startswith('https://')
-        assert row['names'] and row['items']
-        for name in row['names']:
-            key = ' '.join(name.lower().split())
-            assert key not in aliases, 'Duplicate alias: '+key
-            aliases.add(key)
-        dates = set()
-        for item in row['items']:
-            assert len(item) in (2,3) and (len(item)==2 or type(item[2]) is bool)
-            assert dt.date.fromisoformat('2027-'+item[0]) and item[0] not in dates
-            assert type(item[1]) in (int,float) and 0 < item[1] < 100
-            dates.add(item[0])
-    print('Catalogue validation passed: '+str(len(data['catalog']))+' groups.')
-    if args.self_test: return 0
-    today = dt.datetime.now(ZoneInfo('Europe/Helsinki')).date().isoformat()
-    file = ROOT/'dividends-2027.json'
-    data = json.loads(file.read_text(encoding='utf-8'))
-    if data.get('schema') != 1 or data.get('year') != 2027: raise ValueError('Väärä tietokantaversio')
-    if args.fixture:
-        print(parse_fortum(args.fixture.read_text(encoding='utf-8')))
-        return 0
-    results = [check_issuer(data, name, today) for name in ('fortum','kesko','orion')]
-    results.extend(check_new(data,name,today) for name in NEW_SOURCES)
-    results.extend(check_extra(data,today))
-    changed = any(r['result']=='updated' for r in results)
-    errors = any(r['result']=='error' for r in results)
     report = {
         'checked':today, 'result':'updated' if changed else ('error' if errors else ('review' if review else 'unchanged')),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
