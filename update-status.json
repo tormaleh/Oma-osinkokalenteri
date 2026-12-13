@@ -1,9 +1,9 @@
 {
   "checked": "2026-12-13",
   "result": "unchanged",
-  "message": "Fortum: Ei tunnistettua vahvistettua maksuerää. | Kesko: Ei tunnistettua uutta täydellistä osinkopäätöstä. | Orion: Ei yksiselitteistä linkkiä vuoden 2027 päätöstiedotteeseen.",
+  "message": "Fortum: Ei tunnistettua vahvistettua maksuerää. | Kesko: Ei tunnistettua uutta täydellistä osinkopäätöstä. | Orion: Ei yksiselitteistä linkkiä vuoden 2027 päätöstiedotteeseen. | Nordea: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Sampo: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Elisa: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Xact: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty.",
   "source": "https://www.fortum.com/investors/annual-general-meeting",
-  "coverage": "Fortum, Kesko, Orion (3/7); Nasdaq, Nordea, Sampo, Elisa ja XACT eivät vielä automaattisessa haussa.",
+  "coverage": "Fortum, Kesko, Orion, Nordea, Sampo, Elisa ja XACT (7/7 hakukohdetta); Nasdaq ei käytössä.",
   "sources": [
     {
       "issuer": "fortum",
@@ -22,7 +22,31 @@
       "result": "unchanged",
       "message": "Ei yksiselitteistä linkkiä vuoden 2027 päätöstiedotteeseen.",
       "source": "https://www.orionpharma.com/investors/corporate-governance/agm/agm-2027/"
+    },
+    {
+      "issuer": "nordea",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty.",
+      "source": "https://www.nordea.com/en/investors/dividend"
+    },
+    {
+      "issuer": "sampo",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty.",
+      "source": "https://www.sampo.com/governance/annual-general-meeting/"
+    },
+    {
+      "issuer": "elisa",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty.",
+      "source": "https://elisa.com/corporate/governance/annual-general-meeting/"
+    },
+    {
+      "issuer": "xact",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty.",
+      "source": "https://www.xact.se/sv/news"
     }
   ],
-  "version": "1.4.2"
+  "version": "1.4.3"
 }
