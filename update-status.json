@@ -1,9 +1,9 @@
 {
   "checked": "2026-12-14",
   "result": "error",
-  "message": "Fortum: Ei tunnistettua vahvistettua maksuerää. | Kesko: Ei tunnistettua uutta täydellistä osinkopäätöstä. | Orion: Ei yksiselitteistä linkkiä vuoden 2027 päätöstiedotteeseen. | Nordea: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Sampo: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Elisa: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Xact: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Kone: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Aktia: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Mandatum: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Marimekko: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Noho: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Harvia: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Kemira: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Huhtamäki: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Neste: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Konecranes: Vuoden 2027 päätöstiedotteen linkkiä ei tunnistettu. | Upm: Vuoden 2027 päätöstiedotteen linkkiä ei tunnistettu. | Wärtsilä: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Metso: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Valmet: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Stora Enso: HTTPError: lähdehaku epäonnistui; aiempi tieto säilytetty. | Nokia: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Fiskars: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Vaisala: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Alma Media: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Raisio: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Sanoma: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Posti: Päätöstiedote löytyi, mutta maksueriä ei voitu vahvistaa koneellisesti. | Tokmanni: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Olvi: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Apetit: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
+  "message": "Fortum: Ei tunnistettua vahvistettua maksuerää. | Kesko: Ei tunnistettua uutta täydellistä osinkopäätöstä. | Orion: Ei yksiselitteistä linkkiä vuoden 2027 päätöstiedotteeseen. | Nordea: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Sampo: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Elisa: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Xact: Ei tunnistettua vahvistettua vuoden 2027 maksuerää; aiempi tieto säilytetty. | Kone: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Aktia: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Mandatum: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Marimekko: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Noho: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Harvia: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Kemira: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Huhtamäki: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Neste: Ei tunnistettua vahvistettua maksua; aiempi tieto säilytetty. | Konecranes: Vuoden 2027 päätöstiedotteen linkkiä ei tunnistettu. | Upm: Vuoden 2027 päätöstiedotteen linkkiä ei tunnistettu. | Wärtsilä: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Metso: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Valmet: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Stora Enso: HTTPError HTTP 403: lähdehaku epäonnistui; aiempi tieto säilytetty. | Nokia: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Fiskars: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Vaisala: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Alma Media: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Raisio: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Sanoma: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Posti: Päätöstiedote löytyi, mutta maksueriä ei voitu vahvistaa koneellisesti. | Tokmanni: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Olvi: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Apetit: Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty. | Atria: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Outokumpu: HTTPError HTTP 403: lähdehaku epäonnistui; aiempi tieto säilytetty. | Enento: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Hiab: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Gofore: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Orthex: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Scanfil: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Lumo: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Kalmar: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Ponsse: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Evli: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Inderes: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Relais: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Capman: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Terveystalo: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | United Bankers: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Lapwall: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Nokian Renkaat: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Puuilo: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Ssab: HTTPError HTTP 307: lähdehaku epäonnistui; aiempi tieto säilytetty. | Fodelia: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Nokian Panimo: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Telia: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Digia: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Etteplan: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Anora: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Aspo: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Taaleri: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | F-Secure: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Consti: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Kreate: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty. | Investors House: Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
   "source": "https://www.fortum.com/investors/annual-general-meeting",
-  "coverage": "Viikkohaku: 32/45 tietokannan arvopaperiryhmää. 30 ryhmällä maksujen tulkintamoduuli (osa eristä), 2 ryhmällä lähdeseuranta ja käsitarkistus. Muut perusennusteet eivät päivity viikoittain. Nasdaq ei käytössä.",
+  "coverage": "Viikkohaku: 64/64 tietokannan arvopaperiryhmää. 45 ryhmällä maksujen tulkintamoduuli (osa eristä), 19 ryhmällä lähdeseuranta ja käsitarkistus. Nasdaq ei käytössä.",
   "sources": [
     {
       "issuer": "fortum",
@@ -117,7 +117,7 @@
       "issuer": "wärtsilä",
       "result": "unchanged",
       "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
-      "source": "https://www.wartsila.com/investors/governance/general-meeting",
+      "source": "https://www.wartsila.com/investors/governance/general-meeting/annual-general-meeting",
       "mode": "parser"
     },
     {
@@ -137,8 +137,8 @@
     {
       "issuer": "stora enso",
       "result": "error",
-      "message": "HTTPError: lähdehaku epäonnistui; aiempi tieto säilytetty.",
-      "source": "https://www.storaenso.com/en/investors/shares-and-shareholders",
+      "message": "HTTPError HTTP 403: lähdehaku epäonnistui; aiempi tieto säilytetty.",
+      "source": "https://www.storaenso.com/en/investors/governance/annual-general-meeting",
       "mode": "parser"
     },
     {
@@ -210,7 +210,282 @@
       "message": "Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.",
       "source": "https://apetit.fi/en/for-investors/governance/annual-general-meeting/",
       "mode": "parser"
+    },
+    {
+      "issuer": "atria",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.atria.com/en/investors/general-meetings/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "outokumpu",
+      "result": "error",
+      "message": "HTTPError HTTP 403: lähdehaku epäonnistui; aiempi tieto säilytetty.",
+      "source": "https://www.outokumpu.com/en/investors/governance/agm-information",
+      "mode": "parser"
+    },
+    {
+      "issuer": "enento",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://enento.com/general-meetings/",
+      "mode": "partial"
+    },
+    {
+      "issuer": "hiab",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.hiabgroup.com/agm27/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "gofore",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://gofore.com/en/invest/governance/annual-general-meeting-2027/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "orthex",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://investors.orthexgroup.com/governance/general-meeting/agm2027/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "scanfil",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.scanfil.com/investors-old/corporate-governance/annual-general-meetings",
+      "mode": "parser"
+    },
+    {
+      "issuer": "lumo",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://yritys.lumo.fi/sijoittajat/hallinnointi/yhtiokokoukset/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "kalmar",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.kalmarglobal.com/investors/governance/general-meeting/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "ponsse",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.ponsse.com/en/company/investors/annual-general-meeting",
+      "mode": "parser"
+    },
+    {
+      "issuer": "evli",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.evli.com/en/investor-relations/corporate-governance/general-meeting-of-shareholders",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "inderes",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://group.inderes.fi/fi/hallinnointi/hallinnoinnin_periaatteet/yhtiokokous",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "relais",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://relais.fi/en/governance/annual-general-meetings/",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "capman",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://capman.com/shareholders/governance/general-meetings/",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "terveystalo",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.terveystalo.com/en/company/investors/corporate-governance/annual-general-meeting",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "united bankers",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://unitedbankers.fi/en/united-bankers-plc/share/dividend-policy/",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "lapwall",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.sijoittajat.lapwall.fi/fi/sijoittajat/hallinnointi/yhtiokokous",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "nokian renkaat",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://yritys.nokianrenkaat.fi/sijoittajat/hallinnointi/yhtiokokous/yhtiokokous-2027/",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "puuilo",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.investors.puuilo.fi/fi/hallinnointi/yhtiokokous",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "ssab",
+      "result": "error",
+      "message": "HTTPError HTTP 307: lähdehaku epäonnistui; aiempi tieto säilytetty.",
+      "source": "https://www.ssab.com/en/company/investors/corporate-governance/general-meetings",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "fodelia",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.fodelia.fi/fodelia-sijoittajille/hallinto/",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "nokian panimo",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://sijoittajat.nokianpanimo.fi/fi/osake_ja_osakkeenomistajat/osinko_ja_osinkopolitiikka",
+      "mode": "parser"
+    },
+    {
+      "issuer": "telia",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.teliacompany.com/en/annual-general-meeting",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "digia",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://digia.com/en/investors/governance/annual-general-meeting/agm-2027",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "etteplan",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.etteplan.com/investors/corporate-governance/annual-general-meeting/",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "anora",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://anora.com/en/investors/governance/general-meeting-of-shareholders",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "aspo",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.aspo.com/investors/shareholders/dividend",
+      "mode": "parser"
+    },
+    {
+      "issuer": "taaleri",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://taaleri.com/governance/general-meetings/",
+      "mode": "parser"
+    },
+    {
+      "issuer": "f-secure",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://investors.f-secure.com/en/corporate_governance/governing_model/annual_general_meeting",
+      "mode": "parser"
+    },
+    {
+      "issuer": "consti",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://investor.consti.fi/en/corporate-governance/general-meeting",
+      "mode": "partial"
+    },
+    {
+      "issuer": "kreate",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://kreategroup.fi/en/governance/general-meeting/",
+      "mode": "monitor"
+    },
+    {
+      "issuer": "investors house",
+      "result": "unchanged",
+      "message": "Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.",
+      "source": "https://www.investorshouse.fi/fi/sijoittajat/hallinnointi/yhtiokokous",
+      "mode": "monitor"
     }
   ],
-  "version": "1.5.2"
+  "proposal_sources": [
+    {
+      "issuer": "fortum",
+      "result": "unchanged",
+      "message": "Tilikausi 2026 ei ole vielä päättynyt.",
+      "source": "https://www.fortum.com/investors/calendar-and-events/results-news-conferences"
+    },
+    {
+      "issuer": "kesko",
+      "result": "unchanged",
+      "message": "Tilikausi 2026 ei ole vielä päättynyt.",
+      "source": "https://www.kesko.fi/en/investor/reports-and-presentations/"
+    },
+    {
+      "issuer": "orion",
+      "result": "unchanged",
+      "message": "Tilikausi 2026 ei ole vielä päättynyt.",
+      "source": "https://www.orionpharma.com/investors/reports-and-presentations/financial-reports/"
+    },
+    {
+      "issuer": "huhtamäki",
+      "result": "unchanged",
+      "message": "Tilikausi 2026 ei ole vielä päättynyt.",
+      "source": "https://www.huhtamaki.com/en/investors/reports-and-releases/releases/"
+    },
+    {
+      "issuer": "kone",
+      "result": "unchanged",
+      "message": "Tilikausi 2026 ei ole vielä päättynyt.",
+      "source": "https://www.kone.com/global/en/investors/investor-events/general-meetings.html"
+    },
+    {
+      "issuer": "taaleri",
+      "result": "unchanged",
+      "message": "Tilikausi 2026 ei ole vielä päättynyt.",
+      "source": "https://taaleri.com/share/dividend-and-dividend-policy/"
+    },
+    {
+      "issuer": "aspo",
+      "result": "unchanged",
+      "message": "Tilikausi 2026 ei ole vielä päättynyt.",
+      "source": "https://www.aspo.com/stock-releases/all"
+    },
+    {
+      "issuer": "kreate",
+      "result": "unchanged",
+      "message": "Tilikausi 2026 ei ole vielä päättynyt.",
+      "source": "https://kreategroup.fi/en/stock-releases/"
+    }
+  ],
+  "proposal_coverage": "8 yhtiötä",
+  "version": "1.5.5"
 }
