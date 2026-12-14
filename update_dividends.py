@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1.5.4: bounded weekly checks of public issuer decisions; no paid services."""
+"""1.5.5: bounded weekly checks of public issuer decisions; no paid services."""
 import argparse
 import datetime as dt
 import json
@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 AGM = 'https://www.fortum.com/investors/annual-general-meeting'
 TERMS = 'https://www.fortum.com/legal/legal-notice'
-AGENT = 'Osinkokalenteri/1.5.4 (weekly public dividend decision check)'
+AGENT = 'Osinkokalenteri/1.5.5 (weekly public dividend decision check)'
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 class Text(HTMLParser):
@@ -42,7 +42,8 @@ ALLOWED = {'www.fortum.com', 'www.kesko.fi', 'www.orionpharma.com',
            'www.kone.com', 'www.aktia.com', 'www.mandatum.fi', 'company.marimekko.com', 'www.noho.fi', 'harviagroup.com', 'www.kemira.com', 'www.huhtamaki.com', 'www.neste.com', 'investors.konecranes.com', 'www.upm.com',
            'www.wartsila.com', 'www.metso.com', 'www.valmet.com', 'www.storaenso.com', 'www.nokia.com', 'fiskarsgroup.com', 'www.vaisala.com', 'www.almamedia.fi', 'www.raisio.com', 'www.sanoma.com', 'www.posti.com', 'tokmannigroup.com', 'www.olvigroup.fi', 'apetit.fi',
            'www.atria.com', 'www.outokumpu.com', 'enento.com', 'www.hiabgroup.com', 'gofore.com', 'investors.orthexgroup.com', 'www.scanfil.com', 'yritys.lumo.fi', 'www.kalmarglobal.com', 'www.ponsse.com', 'www.evli.com', 'group.inderes.fi', 'relais.fi', 'capman.com', 'www.terveystalo.com', 'unitedbankers.fi', 'www.sijoittajat.lapwall.fi', 'yritys.nokianrenkaat.fi', 'www.investors.puuilo.fi', 'www.ssab.com',
-           'www.fodelia.fi', 'sijoittajat.nokianpanimo.fi', 'www.teliacompany.com', 'digia.com', 'www.etteplan.com', 'anora.com'}
+           'www.fodelia.fi', 'sijoittajat.nokianpanimo.fi', 'www.teliacompany.com', 'digia.com', 'www.etteplan.com', 'anora.com',
+           'www.aspo.com', 'taaleri.com', 'investors.f-secure.com', 'investor.consti.fi', 'kreategroup.fi', 'www.investorshouse.fi'}
 KESKO = 'https://www.kesko.fi/en/investor/share-information/dividend-policy-and-dividend/'
 ORION = 'https://www.orionpharma.com/investors/corporate-governance/agm/agm-2027/'
 
@@ -195,7 +196,7 @@ def self_test():
     assert apply_installments(data,'kesko',parse_installments(k,'kesko'),KESKO,'2027-03-25')[0]
     assert data['catalog'][0]['items'][0] == ['01-21',.22,True]
     assert not apply_installments(data,'kesko',[['04-08',.50,True]],KESKO,'2027-03-26')[0]
-    print('1.5.4: parser and preservation self-tests passed.')
+    print('1.5.5: parser and preservation self-tests passed.')
 
 def parse_fortum(html, year=2027):
     text = html_text(html)
@@ -397,7 +398,7 @@ def new_self_test():
     assert apply_slots(data,'nordea',{0:['04-03',1.,True]},NORDEA,'2027-03-25')[0]
     assert data['catalog'][0]['items'][1]==['08-13',.34]
     assert not apply_slots(data,'nordea',{0:['04-04',1.,True]},NORDEA,'2027-03-26')[0]
-    print('1.5.4: additional parser and preservation self-tests passed.')
+    print('1.5.5: additional parser and preservation self-tests passed.')
 
 
 
@@ -601,11 +602,11 @@ def extra_self_test():
     assert apply_extra(data,'harvia',{0:['04-25',.4,True]},EXTRA['harvia'][0],'2027-04-15')[0]
     assert data['catalog'][0]['items'][1]==['10-26',.4]
     assert not apply_extra(data,'harvia',{0:['04-26',.4,True]},EXTRA['harvia'][0],'2027-04-16')[0]
-    print('1.5.4: extra issuer checks passed.')
+    print('1.5.5: extra issuer checks passed.')
 
 
 
-# 1.5.4: all remaining catalogue entries have an official source monitor.
+# 1.5.5: all remaining catalogue entries have an official source monitor.
 # Never infer payment dates from invitations, authorisations, or generic dates.
 LAST_SOURCES = {
     'wärtsilä': ('https://www.wartsila.com/investors/governance/general-meeting', 2),
@@ -785,7 +786,7 @@ def last_fetch(issuer):
                     return {},source,'review','Vuoden 2027 päätösasiakirjan viite löytyi; tarkista yhtiön lähdesivu käsin.'
         return {},source,'unchanged','Ei tunnistettua vahvistettua maksua. Aiempi tieto säilytetty.'
     except Exception as e:
-        return {},source,'error',type(e).__name__+': lähdehaku epäonnistui; aiempi tieto säilytetty.'
+        return {},source,'error',(type(e).__name__+(' HTTP '+str(e.code) if isinstance(e,urllib.error.HTTPError) else ''))+': lähdehaku epäonnistui; aiempi tieto säilytetty.'
 
 def last_apply(data,issuer,updates,source,today):
     row,=[r for r in data['catalog'] if issuer in r['names']]
@@ -851,10 +852,10 @@ def last_self_test():
     assert last_apply(d,'metso',{0:['05-05',.3,True]},base,'2027-04-25')[0]=='updated'
     assert last_apply(d,'metso',{0:['05-06',.3,True]},base,'2027-04-26')[0]=='review'
     assert d['catalog'][0]['items'][1]==['10-30',.2]
-    print('1.5.4: remaining issuer parser, source and preservation tests passed.')
+    print('1.5.5: remaining issuer parser, source and preservation tests passed.')
 
 
-# 1.5.4: source coverage is separate from historical forecast coverage.
+# 1.5.5: source coverage is separate from historical forecast coverage.
 MORE_SOURCES = {
     'atria': ('https://www.atria.com/en/investors/general-meetings/', 1, 'parser'),
     'outokumpu': ('https://www.outokumpu.com/en/investors/governance/agm-information', 2, 'parser'),
@@ -882,6 +883,12 @@ MORE_SOURCES = {
     'digia': ('https://digia.com/sijoittajat/hallinnointi/yhtiokokoukset/yhtiokokous-2027', 1, 'monitor'),
     'etteplan': ('https://www.etteplan.com/investors/corporate-governance/annual-general-meeting/', 1, 'monitor'),
     'anora': ('https://anora.com/en/investors/governance/general-meeting-of-shareholders', 1, 'monitor'),
+    'aspo': ('https://www.aspo.com/investors/shareholders/dividend', 1, 'parser'),
+    'taaleri': ('https://taaleri.com/governance/general-meetings/', 2, 'parser'),
+    'f-secure': ('https://investors.f-secure.com/en/corporate_governance/governing_model/annual_general_meeting', 2, 'parser'),
+    'consti': ('https://investor.consti.fi/en/corporate-governance/general-meeting', 2, 'partial'),
+    'kreate': ('https://kreategroup.fi/en/governance/general-meeting/', 2, 'monitor'),
+    'investors house': ('https://www.investorshouse.fi/fi/sijoittajat/hallinnointi/yhtiokokous', 2, 'monitor'),
 }
 # Date expressions and monetary values are captured only in explicit decisions.
 FI_DATE = r'(\d{1,2})\.(\d{1,2})\.'
@@ -892,6 +899,28 @@ def parse_more(html,issuer,year=2027):
         if not hit:return {}
         v,a,b=hit
         return {slot:payment(b if us else a,a if us else b,v,year)}
+    # Explicit decisions only; do not promote a board proposal or authorisation.
+    if issuer=='aspo':
+        return single(r'Annual General Meeting approved the payment of a dividend totaling EUR\s+'+N+r' per share for the '+fy+r' financial year, to be paid in one instalment\.\s*The dividend record date (?:was|is) [A-Za-z]+\s+\d{1,2},?\s+'+y+r', and the payment date (?:was|is) '+MD+y,True)
+    if issuer=='consti':
+        h=list(re.finditer(r'General Meeting resolved that a dividend of EUR\s+'+N+r' per share for the financial year '+fy+r' shall be paid\. The dividend shall be paid in two instalments\.',text,re.I))
+        if len(h)!=1:return {}
+        hit=unique(re.findall(r'The first instalment, EUR\s+'+N+r' per share, will be paid to shareholders[^.]{0,600}\. It was resolved that this instalment of the dividend will be paid on '+D+y,text[h[0].end():h[0].end()+1300],re.I))
+        if not hit or amount(hit[0])>amount(h[0].group(1)):return {}
+        return {0:payment(hit[1],hit[2],hit[0],year)}
+    if issuer in ('taaleri','f-secure'):
+        if issuer=='taaleri':
+            head=r'General Meeting decided according to the proposal of the Board of Directors that a dividend of EUR\s+'+N+r' per share be paid based on the balance sheet adopted for the financial year ended 31 December '+fy+r'\.'
+            pattern=r'The (first|second) instalment of the dividend, amounting to EUR\s+'+N+r' per share, be paid to shareholders[^.]{0,600}\. The \1 instalment of the dividend be paid on '+D+y
+        else:
+            head=r'Annual General Meeting resolved that based on the balance sheet for the financial year that ended on 31 December '+fy+r', a dividend of EUR\s+'+N+r' per share be paid\. The dividend will be paid in two instalments as follows:'
+            pattern=r'The (first|second) dividend instalment of EUR\s+'+N+r' per share will be paid to shareholders[^.]{0,600}\. The \1 dividend instalment will be paid on '+D+y
+        h=list(re.finditer(head,text,re.I))
+        if len(h)!=1:return {}
+        rows=re.findall(pattern,text[h[0].end():h[0].end()+2200],re.I)
+        if len(rows)!=2 or {n.lower() for n,*_ in rows}!={'first','second'} or sum(amount(v) for n,v,d,m in rows)!=amount(h[0].group(1)):return {}
+        out={0 if n.lower()=='first' else 1:payment(d,m,v,year) for n,v,d,m in rows}
+        return out if out[0][0]<out[1][0] else {}
     # Exact decision language, financial year and payment date.
     if issuer=='atria':
         return single(r'General Meeting resolved, in accordance with the proposal of the Board of Directors, that a dividend of EUR\s+'+N+r' per share be distributed for the financial period which ended on 31 December '+fy+r'\.[\s\S]{0,800}?the date of payment is '+D+y)
@@ -982,7 +1011,7 @@ def more_fetch(issuer):
         if len(decisions)>1:return {},source,'review','Useita päätöslinkkejä; käsitarkistus.'
         return {},source,'unchanged','Ei tunnistettua vahvistettua maksua tai päätöslinkkiä; aiempi tieto säilytetty.'
     except Exception as e:
-        return {},source,'error',type(e).__name__+': lähdehaku epäonnistui; aiempi tieto säilytetty.'
+        return {},source,'error',(type(e).__name__+(' HTTP '+str(e.code) if isinstance(e,urllib.error.HTTPError) else ''))+': lähdehaku epäonnistui; aiempi tieto säilytetty.'
 
 def more_apply(data,issuer,updates,source,today):
     row,=[r for r in data['catalog'] if r['names'][0]==issuer]
@@ -1038,7 +1067,20 @@ def more_self_test():
     assert more_apply(d,'enento',{0:['04-16',.4,True]},MORE_SOURCES['enento'][0],'2027-03-26')[0]=='updated'
     assert d['catalog'][0]['items'][1]==['11-09',.5]
     assert more_apply(d,'enento',{0:['04-17',.4,True]},MORE_SOURCES['enento'][0],'2027-03-27')[0]=='review'
-    print('1.5.4: additional decision parsing and preservation tests passed.')
+    aspo='The Annual General Meeting approved the payment of a dividend totaling EUR 0.25 per share for the 2026 financial year, to be paid in one instalment. The dividend record date was April 21, 2027, and the payment date was April 28, 2027.'
+    assert parse_more(aspo,'aspo')=={0:['04-28',.25,True]}
+    assert not parse_more(aspo.replace('approved','proposed'),'aspo')
+    consti='The General Meeting resolved that a dividend of EUR 0.72 per share for the financial year 2026 shall be paid. The dividend shall be paid in two instalments. The first instalment, EUR 0.36 per share, will be paid to shareholders on the record date. It was resolved that this instalment of the dividend will be paid on 20 April 2027.'
+    assert parse_more(consti,'consti')=={0:['04-20',.36,True]}
+    ta='The General Meeting decided according to the proposal of the Board of Directors that a dividend of EUR 0.30 per share be paid based on the balance sheet adopted for the financial year ended 31 December 2026.'
+    fs='The Annual General Meeting resolved that based on the balance sheet for the financial year that ended on 31 December 2026, a dividend of EUR 0.04 per share be paid. The dividend will be paid in two instalments as follows:'
+    for n,d,fd in [('first','17 April','8 April'),('second','16 October','7 October')]:
+        ta+=' The '+n+' instalment of the dividend, amounting to EUR 0.15 per share, be paid to shareholders on the record date. The '+n+' instalment of the dividend be paid on '+d+' 2027.'
+        fs+=' The '+n+' dividend instalment of EUR 0.02 per share will be paid to shareholders on the record date. The '+n+' dividend instalment will be paid on '+fd+' 2027.'
+    assert parse_more(ta,'taaleri')=={0:['04-17',.15,True],1:['10-16',.15,True]}
+    assert parse_more(fs,'f-secure')=={0:['04-08',.02,True],1:['10-07',.02,True]}
+    assert not parse_more(fs.replace('0.04','0.06'),'f-secure')
+    print('1.5.5: additional decision parsing and preservation tests passed.')
 
 
 
@@ -1049,6 +1091,10 @@ PROPOSAL_SOURCES = {
     'kesko': 'https://www.kesko.fi/en/investor/reports-and-presentations/',
     'orion': 'https://www.orionpharma.com/investors/reports-and-presentations/financial-reports/',
     'huhtamäki': 'https://www.huhtamaki.com/en/investors/reports-and-releases/releases/',
+    'kone': 'https://www.kone.com/global/en/investors/investor-events/general-meetings.html',
+    'taaleri': 'https://taaleri.com/share/dividend-and-dividend-policy/',
+    'aspo': 'https://www.aspo.com/stock-releases/all',
+    'kreate': 'https://kreategroup.fi/en/stock-releases/',
 }
 
 def proposal_links(html,base,year=2027):
@@ -1064,8 +1110,43 @@ def proposal_links(html,base,year=2027):
         found.add(u._replace(fragment='').geturl())
     return sorted(found)
 
+def parse_extended_proposal(text,issuer,year):
+    y,fy=str(year),str(year-1)
+    if issuer=='kone':
+        # Repeated identical notice text is acceptable; contradictory values are not.
+        h=unique(re.findall(r'The Board of Directors proposes that a dividend of EUR\s+\d+(?:[.,]\d+)? be paid for each class A share and a dividend of EUR\s+'+N+r' be paid for each class B share for the financial year '+fy+r'\.',text,re.I))
+        if h is None:return None
+        total=amount(h)
+        # Payment date must directly follow the same proposal, not the record date.
+        hits=unique(re.findall(r'for each class B share for the financial year '+fy+r'\.\s*The date of record for dividend distribution is [^.]{0,100}?, and the dividend is paid on '+D+y,text,re.I))
+        items=[[y+'-'+payment(hits[0],hits[1],str(total),year)[0],float(total)]] if hits and total>0 else []
+    elif issuer=='taaleri':
+        h=unique(re.findall(r'The Board proposes to the Annual General Meeting that a dividend of EUR\s+'+N+r' per share be paid for '+fy+r'\b',text,re.I))
+        if h is None:return None
+        total=amount(h)
+        rows=set(re.findall(r'The Board proposes that the (first|second) instalment of EUR\s+'+N+r' per share be paid to shareholders[^.]{0,600}\. The Board proposes that the \1 instalment of the dividend be paid on '+D+y,text,re.I))
+        items=[]
+        if len(rows)==2 and {n.lower() for n,*_ in rows}=={'first','second'} and sum(amount(v) for n,v,d,m in rows)==total:
+            out={n.lower():[y+'-'+payment(d,m,v,year)[0],float(amount(v))] for n,v,d,m in rows}
+            if out['first'][0]<out['second'][0]:items=[out['first'],out['second']]
+    elif issuer=='aspo':
+        h=unique(re.findall(r'The Board of Directors proposes to the Annual General Meeting of Aspo Plc to be held on [A-Za-z]+\s+\d{1,2},?\s+'+y+r', that EUR\s+'+N+r' per share be distributed in dividends for the '+fy+r' financial year',text,re.I))
+        if h is None:return None
+        total=amount(h)
+        hits=unique(re.findall(r'The Board proposes that the payment date for the dividend will be '+MD+y,text,re.I))
+        items=[[y+'-'+payment(hits[1],hits[0],str(total),year)[0],float(total)]] if hits and total>0 else []
+    elif issuer=='kreate':
+        h=unique(re.findall(r'The Board of Directors proposes to the Annual General Meeting to be held on \d{1,2}\s+[A-Za-z]+\s+'+y+r' that a dividend of EUR\s+'+N+r' per share be paid for the financial year '+fy+r'\b',text,re.I))
+        if h is None:return None
+        total=amount(h);items=[] # exact second payment day not yet decided
+    else:return None
+    if not 0<=total<100:return None
+    return {'financialYear':year-1,'total':float(total),'currency':'EUR','items':items}
+
 def parse_proposal(html,issuer,year=2027):
     text=html_text(html);y,fy=str(year),str(year-1)
+    if issuer in ('kone','taaleri','aspo','kreate'):
+        return parse_extended_proposal(text,issuer,year)
     if issuer=='fortum':
         head=r'The Board of Directors proposes that a dividend of EUR\s+'+N+r' per share be paid for the financial year '+fy
         pattern=r'The Board of Directors proposes that the dividend be paid on '+DATE
@@ -1117,6 +1198,9 @@ def proposal_fetch(issuer,today):
             return None,base,'unchanged','Tilikausi 2026 ei ole vielä päättynyt.'
         html=download(base)
         links=proposal_links(html,base)
+        if issuer=='kone':
+            # Link to a specific year's AGM page, not an earlier year's notice.
+            links=decision_links(html,base,annual=True)
         if len(links)>1:
             return None,base,'review','Useita tilinpäätöstiedotteita; käsitarkistus.'
         if links:
@@ -1179,7 +1263,19 @@ def proposal_self_test():
     p=parse_proposal(f,'fortum');p.update(source=base,checked='2027-02-02')
     assert proposal_apply(row,p) and row['items']==[['04-14',.74,True]]
     assert not proposal_apply(row,{**p,'checked':'2027-02-03'})
-    print('1.5.4: proposal parsing, year separation and decision protection tests passed.')
+    k2='The Board of Directors proposes that a dividend of EUR 1.7975 be paid for each class A share and a dividend of EUR 1.80 be paid for each class B share for the financial year 2026. The date of record for dividend distribution is 9 March 2027, and the dividend is paid on 16 March 2027.'
+    assert parse_proposal(k2+' '+k2,'kone')['items']==[['2027-03-16',1.8]]
+    assert parse_proposal(k2.replace('2026','2025'),'kone') is None
+    ta='The Board proposes to the Annual General Meeting that a dividend of EUR 0.30 per share be paid for 2026.'
+    for n,d in [('first','17 April'),('second','16 October')]:
+        ta+=' The Board proposes that the '+n+' instalment of EUR 0.15 per share be paid to shareholders on the record date. The Board proposes that the '+n+' instalment of the dividend be paid on '+d+' 2027.'
+    assert parse_proposal(ta,'taaleri')['items']==[['2027-04-17',.15],['2027-10-16',.15]]
+    assert parse_proposal(ta.replace('0.30','0.40'),'taaleri')['items']==[]
+    asp='The Board of Directors proposes to the Annual General Meeting of Aspo Plc to be held on April 17, 2027, that EUR 0.25 per share be distributed in dividends for the 2026 financial year. The Board proposes that the payment date for the dividend will be April 28, 2027.'
+    assert parse_proposal(asp,'aspo')['items']==[['2027-04-28',.25]]
+    kr='The Board of Directors proposes to the Annual General Meeting to be held on 26 March 2027 that a dividend of EUR 0.60 per share be paid for the financial year 2026.'
+    assert parse_proposal(kr,'kreate')['total']==.6 and parse_proposal(kr,'kreate')['items']==[]
+    print('1.5.5: proposal parsing, year separation and decision protection tests passed.')
 
 
 def main():
@@ -1212,7 +1308,7 @@ def main():
             assert type(item[1]) in (int,float) and 0 < item[1] < 100
             dates.add(item[0])
     configured = set(('fortum','kesko','orion')) | set(NEW_KEYS.values()) | set(EXTRA) | set(LAST_SOURCES) | set(MORE_SOURCES)
-    assert configured <= {row['names'][0] for row in data['catalog']}, 'Source coverage mismatch'
+    assert configured == {row['names'][0] for row in data['catalog']}, 'Source coverage mismatch'
     directory = data.get('directory', [])
     directory_aliases = set()
     for entry in directory:
@@ -1243,8 +1339,8 @@ def main():
         'checked':today, 'result':'updated' if changed else ('error' if errors else ('review' if review else 'unchanged')),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
         'source':AGM,
-        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. 41 ryhmällä maksujen tulkintamoduuli (osa eristä), 17 ryhmällä lähdeseuranta ja käsitarkistus. Nasdaq ei käytössä.',
-        'sources':results, 'proposal_sources':proposal_results, 'proposal_coverage':str(len(proposal_results))+' pilottiyhtiötä', 'version':'1.5.4'
+        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. 45 ryhmällä maksujen tulkintamoduuli (osa eristä), 19 ryhmällä lähdeseuranta ja käsitarkistus. Nasdaq ei käytössä.',
+        'sources':results, 'proposal_sources':proposal_results, 'proposal_coverage':str(len(proposal_results))+' yhtiötä', 'version':'1.5.5'
     }
     print(json.dumps(report, ensure_ascii=False))
     if not args.dry_run:
