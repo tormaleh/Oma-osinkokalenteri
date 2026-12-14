@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1.5.3: bounded weekly checks of public issuer decisions; no paid services."""
+"""1.5.4: bounded weekly checks of public issuer decisions; no paid services."""
 import argparse
 import datetime as dt
 import json
@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 AGM = 'https://www.fortum.com/investors/annual-general-meeting'
 TERMS = 'https://www.fortum.com/legal/legal-notice'
-AGENT = 'Osinkokalenteri/1.5.3 (weekly public dividend decision check)'
+AGENT = 'Osinkokalenteri/1.5.4 (weekly public dividend decision check)'
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 class Text(HTMLParser):
@@ -195,7 +195,7 @@ def self_test():
     assert apply_installments(data,'kesko',parse_installments(k,'kesko'),KESKO,'2027-03-25')[0]
     assert data['catalog'][0]['items'][0] == ['01-21',.22,True]
     assert not apply_installments(data,'kesko',[['04-08',.50,True]],KESKO,'2027-03-26')[0]
-    print('1.5.3: parser and preservation self-tests passed.')
+    print('1.5.4: parser and preservation self-tests passed.')
 
 def parse_fortum(html, year=2027):
     text = html_text(html)
@@ -397,7 +397,7 @@ def new_self_test():
     assert apply_slots(data,'nordea',{0:['04-03',1.,True]},NORDEA,'2027-03-25')[0]
     assert data['catalog'][0]['items'][1]==['08-13',.34]
     assert not apply_slots(data,'nordea',{0:['04-04',1.,True]},NORDEA,'2027-03-26')[0]
-    print('1.5.3: additional parser and preservation self-tests passed.')
+    print('1.5.4: additional parser and preservation self-tests passed.')
 
 
 
@@ -601,11 +601,11 @@ def extra_self_test():
     assert apply_extra(data,'harvia',{0:['04-25',.4,True]},EXTRA['harvia'][0],'2027-04-15')[0]
     assert data['catalog'][0]['items'][1]==['10-26',.4]
     assert not apply_extra(data,'harvia',{0:['04-26',.4,True]},EXTRA['harvia'][0],'2027-04-16')[0]
-    print('1.5.3: extra issuer checks passed.')
+    print('1.5.4: extra issuer checks passed.')
 
 
 
-# 1.5.3: all remaining catalogue entries have an official source monitor.
+# 1.5.4: all remaining catalogue entries have an official source monitor.
 # Never infer payment dates from invitations, authorisations, or generic dates.
 LAST_SOURCES = {
     'wärtsilä': ('https://www.wartsila.com/investors/governance/general-meeting', 2),
@@ -851,10 +851,10 @@ def last_self_test():
     assert last_apply(d,'metso',{0:['05-05',.3,True]},base,'2027-04-25')[0]=='updated'
     assert last_apply(d,'metso',{0:['05-06',.3,True]},base,'2027-04-26')[0]=='review'
     assert d['catalog'][0]['items'][1]==['10-30',.2]
-    print('1.5.3: remaining issuer parser, source and preservation tests passed.')
+    print('1.5.4: remaining issuer parser, source and preservation tests passed.')
 
 
-# 1.5.3: source coverage is separate from historical forecast coverage.
+# 1.5.4: source coverage is separate from historical forecast coverage.
 MORE_SOURCES = {
     'atria': ('https://www.atria.com/en/investors/general-meetings/', 1, 'parser'),
     'outokumpu': ('https://www.outokumpu.com/en/investors/governance/agm-information', 2, 'parser'),
@@ -1038,7 +1038,147 @@ def more_self_test():
     assert more_apply(d,'enento',{0:['04-16',.4,True]},MORE_SOURCES['enento'][0],'2027-03-26')[0]=='updated'
     assert d['catalog'][0]['items'][1]==['11-09',.5]
     assert more_apply(d,'enento',{0:['04-17',.4,True]},MORE_SOURCES['enento'][0],'2027-03-27')[0]=='review'
-    print('1.5.3: additional decision parsing and preservation tests passed.')
+    print('1.5.4: additional decision parsing and preservation tests passed.')
+
+
+
+# Board proposals are kept separately from resolutions and historical estimates.
+# These four pilot issuers have explicit wording in their previous releases.
+PROPOSAL_SOURCES = {
+    'fortum': 'https://www.fortum.com/investors/calendar-and-events/results-news-conferences',
+    'kesko': 'https://www.kesko.fi/en/investor/reports-and-presentations/',
+    'orion': 'https://www.orionpharma.com/investors/reports-and-presentations/financial-reports/',
+    'huhtamäki': 'https://www.huhtamaki.com/en/investors/reports-and-releases/releases/',
+}
+
+def proposal_links(html,base,year=2027):
+    p=LabelledLinks();p.feed(html);found=set()
+    for href,label in p.links:
+        u=urlparse(urljoin(base,href))
+        if u.scheme!='https' or u.hostname!=urlparse(base).hostname or u.username or u.password or u.port not in (None,443):continue
+        if re.search(r'\.(pdf|docx?|xlsx?|zip|pptx?)$',u.path,re.I):continue
+        words=re.sub(r'[-_/]+',' ',u.path+' '+label).lower()
+        if re.search(r'\b(publishes|webcast|presentation|transcript|calendar|resolutions?|decisions?|remuneration|nomination)\b',words):continue
+        if not re.search(r'\b'+str(year-1)+r'\b',words) or not re.search(r'financial statements? (?:release|bulletin)|results january|full year results',words):continue
+        found.add(u._replace(fragment='').geturl())
+    return sorted(found)
+
+def parse_proposal(html,issuer,year=2027):
+    text=html_text(html);y,fy=str(year),str(year-1)
+    if issuer=='fortum':
+        head=r'The Board of Directors proposes that a dividend of EUR\s+'+N+r' per share be paid for the financial year '+fy
+        pattern=r'The Board of Directors proposes that the dividend be paid on '+DATE
+        count=1
+    elif issuer=='kesko':
+        head=r'The Board of Directors of Kesko Corporation proposes to the Annual General Meeting to be held on \d{1,2}\s+[A-Za-z]+\s+'+y+r' that a dividend of €\s*'+N+r' per share be paid for the year '+fy
+        pattern=r'The (first|second|third|fourth) instalment of €\s*'+N+r' per share[^.]{0,800}\.\s*The Board proposes that the dividend instalment pay date be '+DATE
+        count=4
+    elif issuer=='orion':
+        head=r'The Board of Directors proposes to the Annual General Meeting of Orion Corporation to be held on \d{1,2}\s+[A-Za-z]+\s+'+y+r' that a dividend of EUR\s+'+N+r' per share be paid on the basis of the Balance Sheet confirmed for the financial year that ended on 31 December '+fy
+        pattern=r'The (first|second) instalment of EUR\s*'+N+r' per share[^.]{0,800}\.\s*The Board of Directors proposes that the \1 instalment would be paid on '+DATE
+        count=2
+    elif issuer=='huhtamäki':
+        head=r'The Board of Directors proposes to the AGM that an aggregate dividend of EUR\s+'+N+r' per share be paid based on the balance sheet adopted for the financial period ended on December 31, '+fy
+        pattern=r'The (first|second) dividend instalment,\s*EUR\s*'+N+r' per share, is proposed to be paid[^.]{0,800}\.\s*The Board of Directors proposes that the payment date for the \1 dividend instalment would be '+MD+r'(20\d{2})'
+        count=2
+    else:return None
+    h=list(re.finditer(head,text,re.I))
+    if len(h)!=1:return None
+    total=amount(h[0].group(1))
+    if not 0<=total<100:return None
+    tail=text[h[0].end():h[0].end()+3500]
+    rows=re.findall(pattern,tail,re.I)
+    items=[]
+    if issuer=='fortum':
+        if len(rows)==1 and total>0:
+            day,month,yr=rows[0]
+            items=[[str(yr)+'-'+payment(day,month,str(total),int(yr))[0],float(total)]]
+    elif len(rows)==count and len({r[0].lower() for r in rows})==count and sum(amount(r[1]) for r in rows)==total:
+        for ordinal,v,a,b,yr in rows:
+            day,month=(b,a) if issuer=='huhtamäki' else (a,b)
+            items.append([str(yr)+'-'+payment(day,month,v,int(yr))[0],float(amount(v))])
+    # Partial proposals are informative but cannot replace calendar estimates.
+    items.sort()
+    if (len(items)!=count or len({p[0] for p in items})!=len(items)
+        or any(int(p[0][:4]) not in (year,year+1) for p in items)):
+        items=[]
+    if issuer=='kesko' and items and not (all(p[0].startswith(y+'-') for p in items[:3]) and items[3][0].startswith(str(year+1)+'-01-')):
+        items=[]
+    elif issuer!='kesko' and any(not p[0].startswith(y+'-') for p in items):
+        items=[]
+    return {'financialYear':year-1,'total':float(total),'currency':'EUR','items':items}
+
+def proposal_fetch(issuer,today):
+    base=PROPOSAL_SOURCES[issuer];source=base
+    try:
+        # Do not treat reporting schedules published during 2026 as FY 2026 proposals.
+        if dt.date.fromisoformat(today).year<2027:
+            return None,base,'unchanged','Tilikausi 2026 ei ole vielä päättynyt.'
+        html=download(base)
+        links=proposal_links(html,base)
+        if len(links)>1:
+            return None,base,'review','Useita tilinpäätöstiedotteita; käsitarkistus.'
+        if links:
+            source=links[0];html=download(source)
+        proposal=parse_proposal(html,issuer)
+        if proposal is None:
+            return None,source,'unchanged','Ei tunnistettua tilikauden 2026 osinkoehdotusta.'
+        proposal.update(source=source,checked=today)
+        return proposal,source,'updated','Hallituksen ehdotus tunnistettu; ei vahvistettu päätös.'
+    except Exception as e:
+        return None,source,'error',type(e).__name__+': ehdotushaku epäonnistui; aiempi tieto säilytetty.'
+
+def proposal_apply(row,proposal):
+    old=row.get('proposal')
+    if row['currency']!=proposal['currency']:return False
+    if old and old['checked']>proposal['checked']:return False
+    # Keep original recognition date when unchanged.
+    if old and all(old.get(k)==proposal[k] for k in ('financialYear','total','currency','items','source')):return False
+    row['proposal']=proposal
+    return True
+
+def check_proposals(data,today):
+    from concurrent.futures import ThreadPoolExecutor
+    changed=False;results=[]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures={n:pool.submit(proposal_fetch,n,today) for n in PROPOSAL_SOURCES}
+        for n,f in futures.items():
+            proposal,source,status,message=f.result()
+            if proposal:
+                row,=[r for r in data['catalog'] if r['names'][0]==n]
+                if proposal_apply(row,proposal):changed=True
+                else:status='unchanged';message='Ehdotus on jo tallennettu tai ristiriitainen.'
+            results.append({'issuer':n,'result':status,'message':message,'source':source})
+    if changed:data['published']=today
+    return changed,results
+
+def proposal_self_test():
+    f='The Board of Directors proposes that a dividend of EUR 0.80 per share be paid for the financial year 2026, which corresponds to a payout ratio. The Board of Directors proposes that the dividend be paid on 14 April 2027.'
+    assert parse_proposal(f,'fortum')['items']==[['2027-04-14',.8]]
+    assert parse_proposal(f.split(' The Board')[0],'fortum')['items']==[]
+    assert parse_proposal(f.replace('2026','2025'),'fortum') is None
+    assert parse_proposal(f.replace('proposes','decided'),'fortum') is None
+    k='The Board of Directors of Kesko Corporation proposes to the Annual General Meeting to be held on 26 March 2027 that a dividend of €0.92 per share be paid for the year 2026.'
+    for n,d in zip(('first','second','third','fourth'),('8 April 2027','23 July 2027','22 October 2027','21 January 2028')):
+        k+=' The '+n+' instalment of €0.23 per share is to be paid to shareholders registered on the record date. The Board proposes that the dividend instalment pay date be '+d+'.'
+    assert parse_proposal(k,'kesko')['items']==[['2027-04-08',.23],['2027-07-23',.23],['2027-10-22',.23],['2028-01-21',.23]]
+    assert parse_proposal(k.replace('0.92','0.93'),'kesko')['items']==[]
+    o='The Board of Directors proposes to the Annual General Meeting of Orion Corporation to be held on 24 March 2027 that a dividend of EUR 2.00 per share be paid on the basis of the Balance Sheet confirmed for the financial year that ended on 31 December 2026.'
+    h='The Board of Directors proposes to the AGM that an aggregate dividend of EUR 2.00 per share be paid based on the balance sheet adopted for the financial period ended on December 31, 2026.'
+    for n,d,us in [('first','2 April 2027','April 2, 2027'),('second','27 October 2027','October 27, 2027')]:
+        o+=' The '+n+' instalment of EUR 1.00 per share would be paid to a shareholder on the record date. The Board of Directors proposes that the '+n+' instalment would be paid on '+d+'.'
+        h+=' The '+n+' dividend instalment, EUR 1.00 per share, is proposed to be paid to shareholders on the record date. The Board of Directors proposes that the payment date for the '+n+' dividend instalment would be '+us+'.'
+    for issuer,fixture in [('orion',o),('huhtamäki',h)]:
+        assert parse_proposal(fixture,issuer)['items']==[['2027-04-02',1.],['2027-10-27',1.]]
+        assert parse_proposal(fixture.replace('2.00','3.00'),issuer)['items']==[]
+    base=PROPOSAL_SOURCES['fortum']
+    html='<a href="/media/2027/02/financial-statements-bulletin-2026">Financial Statements Bulletin 2026</a><a href="/media/2026/financial-statements-bulletin-2025">Financial Statements Bulletin 2025</a><a href="https://evil.example/financial-statements-bulletin-2026">Financial Statements Bulletin 2026</a>'
+    assert proposal_links(html,base)==['https://www.fortum.com/media/2027/02/financial-statements-bulletin-2026']
+    row={'currency':'EUR','items':[['04-14',.74,True]]}
+    p=parse_proposal(f,'fortum');p.update(source=base,checked='2027-02-02')
+    assert proposal_apply(row,p) and row['items']==[['04-14',.74,True]]
+    assert not proposal_apply(row,{**p,'checked':'2027-02-03'})
+    print('1.5.4: proposal parsing, year separation and decision protection tests passed.')
 
 
 def main():
@@ -1052,6 +1192,7 @@ def main():
     extra_self_test()
     last_self_test()
     more_self_test()
+    proposal_self_test()
     file = ROOT/'dividends-2027.json'
     data = json.loads(file.read_text(encoding='utf-8'))
     assert data.get('schema') == 1 and data.get('year') == 2027
@@ -1093,15 +1234,16 @@ def main():
     results.extend(check_last(data,today))
     results.extend(check_more(data,today))
     assert len(results)==len(configured)
-    changed = any(r['result']=='updated' for r in results)
-    errors = any(r['result']=='error' for r in results)
-    review = any(r['result']=='review' for r in results)
+    proposal_changed,proposal_results=check_proposals(data,today)
+    changed = proposal_changed or any(r['result']=='updated' for r in results)
+    errors = any(r['result']=='error' for r in results+proposal_results)
+    review = any(r['result']=='review' for r in results+proposal_results)
     report = {
         'checked':today, 'result':'updated' if changed else ('error' if errors else ('review' if review else 'unchanged')),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
         'source':AGM,
         'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. 41 ryhmällä maksujen tulkintamoduuli (osa eristä), 17 ryhmällä lähdeseuranta ja käsitarkistus. Nasdaq ei käytössä.',
-        'sources':results, 'version':'1.5.3'
+        'sources':results, 'proposal_sources':proposal_results, 'proposal_coverage':str(len(proposal_results))+' pilottiyhtiötä', 'version':'1.5.4'
     }
     print(json.dumps(report, ensure_ascii=False))
     if not args.dry_run:
