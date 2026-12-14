@@ -672,9 +672,9 @@
           0.68
         ]
       ],
-      "source": "https://view.news.eu.nasdaq.com/view?id=bdbe36bbcd7b30b69850a305d5eefe4c4&lang=en&src=micro",
+      "source": "https://www.olvigroup.fi/app/uploads/sites/2/2026/04/Olvi-Oyj-AGM-minutes-EN-unofficial-translation-1.4.2026.pdf",
       "currency": "EUR",
-      "note": "2027 perusennuste: vuoden 2026 osinkotaso ja maksurytmi, ei vahvistettu päätös. Maksupäivät arvioita. Yhtiön julkinen päätöstiedote, ei Nasdaqin automaattista hakua."
+      "note": "Vuoden 2026 päätökseen perustuva vuoden 2027 perusennuste; 0,67 + 0,68 euroa/osake. Päivät arvioita; vuoden 2027 ehdotukset ja päätökset haetaan Olvin omista asiakirjoista."
     },
     {
       "names": [
@@ -1354,6 +1354,39 @@
       "currency": "EUR",
       "source": "https://oam.fi/view/474497?lang=fi",
       "note": "Vuoden 2026 osingonjaon perusteella laadittu vuoden 2027 perusennuste; maksupäivä arvio. Ensimmäisen erän maksupäivä: https://www.investorshouse.fi/fi/sijoittajat/hallinnointi/yhtiokokous_2026"
+    },
+    {
+      "names": [
+        "loihde",
+        "loihde oyj",
+        "loihde.he"
+      ],
+      "items": [
+        [
+          "05-08",
+          1
+        ]
+      ],
+      "currency": "EUR",
+      "source": "https://www.loihde.com/ajankohtaista/yhtiotiedotteet/loihde-oyjn-varsinaisen-yhtiokokouksen-ja-hallituksen-jarjestaytymiskokouksen-paatokset-4",
+      "note": "Vuoden 2026 osingonjaon perusteella laadittu vuoden 2027 perusennuste; maksupäivä arvio."
+    },
+    {
+      "names": [
+        "viafin service",
+        "viafin service oyj",
+        "viafin",
+        "viafin.he"
+      ],
+      "items": [
+        [
+          "05-11",
+          0.75
+        ]
+      ],
+      "currency": "EUR",
+      "source": "https://sijoittajat.viafinservice.fi/fi/sijoittajat/hallinnointi/yhtiokokous_2026",
+      "note": "Vuoden 2026 osingonjaon perusteella laadittu vuoden 2027 perusennuste; maksupäivä arvio."
     }
   ],
   "directory": [
@@ -2637,7 +2670,7 @@
         "loihde",
         "loihde.he"
       ],
-      "catalogId": null,
+      "catalogId": "loihde",
       "market": "First North (suuntaa antava)"
     },
     {
@@ -4007,7 +4040,7 @@
         "viafin",
         "viafin.he"
       ],
-      "catalogId": null,
+      "catalogId": "viafin service",
       "market": "First North (suuntaa antava)"
     },
     {
