@@ -1057,7 +1057,8 @@ def proposal_links(html,base,year=2027):
         u=urlparse(urljoin(base,href))
         if u.scheme!='https' or u.hostname!=urlparse(base).hostname or u.username or u.password or u.port not in (None,443):continue
         if re.search(r'\.(pdf|docx?|xlsx?|zip|pptx?)$',u.path,re.I):continue
-        words=re.sub(r'[-_/]+',' ',u.path+' '+label).lower()
+        # Exclude publication-year folders: FY 2025 was released in 2026.
+        words=re.sub(r'[-_/]+',' ',u.path.rstrip('/').rsplit('/',1)[-1]+' '+label).lower()
         if re.search(r'\b(publishes|webcast|presentation|transcript|calendar|resolutions?|decisions?|remuneration|nomination)\b',words):continue
         if not re.search(r'\b'+str(year-1)+r'\b',words) or not re.search(r'financial statements? (?:release|bulletin)|results january|full year results',words):continue
         found.add(u._replace(fragment='').geturl())
