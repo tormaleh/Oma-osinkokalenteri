@@ -31,9 +31,17 @@ jobs:
       pages: read
     steps:
       - uses: actions/checkout@v4
+      - name: Asenna PDF-tekstinlukija tarvittaessa
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          pdftotext -v
       - name: Testaa osinkotietojen tulkinta
         run: |
-          pdftotext -v
           python3 update_dividends.py --self-test
           python3 update_exchange_rates.py --self-test
       - name: Tarkista osinkotiedot (torstai tai manuaalinen ajo)
