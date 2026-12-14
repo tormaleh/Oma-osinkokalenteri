@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1.5.5: bounded weekly checks of public issuer decisions; no paid services."""
+"""1.5.6: bounded weekly checks of public issuer decisions; no paid services."""
 import argparse
 import datetime as dt
 import json
@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 AGM = 'https://www.fortum.com/investors/annual-general-meeting'
 TERMS = 'https://www.fortum.com/legal/legal-notice'
-AGENT = 'Osinkokalenteri/1.5.5 (weekly public dividend decision check)'
+AGENT = 'Osinkokalenteri/1.5.6 (weekly public dividend decision check)'
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 class Text(HTMLParser):
@@ -51,19 +51,19 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
 
-def download(url):
+def download(url, pdf=False):
     # No credentials or bypasses. Check robots for each origin and redirect.
     opener = urllib.request.build_opener(NoRedirect())
     def valid(address):
         p = urlparse(address)
         return p.scheme == 'https' and p.hostname in ALLOWED and not p.username and not p.password and p.port in (None, 443)
-    def get(address):
+    def get(address, binary=False):
         if not valid(address): raise ValueError('Lähde ei ole sallittu')
         req = urllib.request.Request(address, headers={'User-Agent': AGENT})
         with opener.open(req, timeout=10) as res:
             b = res.read(3_000_001)
             if len(b) > 3_000_000: raise ValueError('Liian suuri vastaus')
-            return b.decode(res.headers.get_content_charset() or 'utf-8', errors='strict')
+            return b if binary else b.decode(res.headers.get_content_charset() or 'utf-8', errors='strict')
     for _ in range(4):
         if not valid(url): raise ValueError('Lähde ei ole sallittu')
         p = urlparse(url)
@@ -75,7 +75,11 @@ def download(url):
             rp.parse([])
         if not rp.can_fetch(AGENT, url): raise ValueError('robots.txt estää haun')
         try:
-            return get(url)
+            if pdf:
+                p = urlparse(url)
+                if p.hostname != 'www.olvigroup.fi' or not p.path.startswith('/app/uploads/') or not p.path.lower().endswith('.pdf') or p.query:
+                    raise ValueError('Olvin PDF-lähde ei ole sallittu')
+            return get(url, binary=pdf)
         except urllib.error.HTTPError as e:
             if e.code not in (301, 302, 303, 307, 308) or not e.headers.get('Location'): raise
             url = urljoin(url, e.headers['Location'])
@@ -196,7 +200,7 @@ def self_test():
     assert apply_installments(data,'kesko',parse_installments(k,'kesko'),KESKO,'2027-03-25')[0]
     assert data['catalog'][0]['items'][0] == ['01-21',.22,True]
     assert not apply_installments(data,'kesko',[['04-08',.50,True]],KESKO,'2027-03-26')[0]
-    print('1.5.5: parser and preservation self-tests passed.')
+    print('1.5.6: parser and preservation self-tests passed.')
 
 def parse_fortum(html, year=2027):
     text = html_text(html)
@@ -398,7 +402,7 @@ def new_self_test():
     assert apply_slots(data,'nordea',{0:['04-03',1.,True]},NORDEA,'2027-03-25')[0]
     assert data['catalog'][0]['items'][1]==['08-13',.34]
     assert not apply_slots(data,'nordea',{0:['04-04',1.,True]},NORDEA,'2027-03-26')[0]
-    print('1.5.5: additional parser and preservation self-tests passed.')
+    print('1.5.6: additional parser and preservation self-tests passed.')
 
 
 
@@ -602,11 +606,11 @@ def extra_self_test():
     assert apply_extra(data,'harvia',{0:['04-25',.4,True]},EXTRA['harvia'][0],'2027-04-15')[0]
     assert data['catalog'][0]['items'][1]==['10-26',.4]
     assert not apply_extra(data,'harvia',{0:['04-26',.4,True]},EXTRA['harvia'][0],'2027-04-16')[0]
-    print('1.5.5: extra issuer checks passed.')
+    print('1.5.6: extra issuer checks passed.')
 
 
 
-# 1.5.5: all remaining catalogue entries have an official source monitor.
+# 1.5.6: all remaining catalogue entries have an official source monitor.
 # Never infer payment dates from invitations, authorisations, or generic dates.
 LAST_SOURCES = {
     'wärtsilä': ('https://www.wartsila.com/investors/governance/general-meeting', 2),
@@ -762,6 +766,7 @@ def last_parse(html,issuer,year=2027):
     return out if [out[i][0] for i in range(count)]==sorted({p[0] for p in out.values()}) else {}
 
 def last_fetch(issuer):
+    if issuer=='olvi':return olvi_fetch_decision()
     source,count=LAST_SOURCES[issuer]
     try:
         html=download(source);updates=last_parse(html,issuer)
@@ -816,7 +821,7 @@ def check_last(data,today):
                 try:status,message=last_apply(data,name,updates,source,today)
                 except Exception as e:status,message='error',type(e).__name__+': aiempi tieto säilytetty.'
             results.append({'issuer':name,'result':status,'message':message,'source':source,
-                            'mode':'monitor' if name in ('raisio','olvi') else 'parser'})
+                            'mode':'monitor' if name=='raisio' else 'parser'})
         return results
 
 def last_self_test():
@@ -852,10 +857,10 @@ def last_self_test():
     assert last_apply(d,'metso',{0:['05-05',.3,True]},base,'2027-04-25')[0]=='updated'
     assert last_apply(d,'metso',{0:['05-06',.3,True]},base,'2027-04-26')[0]=='review'
     assert d['catalog'][0]['items'][1]==['10-30',.2]
-    print('1.5.5: remaining issuer parser, source and preservation tests passed.')
+    print('1.5.6: remaining issuer parser, source and preservation tests passed.')
 
 
-# 1.5.5: source coverage is separate from historical forecast coverage.
+# 1.5.6: source coverage is separate from historical forecast coverage.
 MORE_SOURCES = {
     'atria': ('https://www.atria.com/en/investors/general-meetings/', 1, 'parser'),
     'outokumpu': ('https://www.outokumpu.com/en/investors/governance/agm-information', 2, 'parser'),
@@ -1080,7 +1085,7 @@ def more_self_test():
     assert parse_more(ta,'taaleri')=={0:['04-17',.15,True],1:['10-16',.15,True]}
     assert parse_more(fs,'f-secure')=={0:['04-08',.02,True],1:['10-07',.02,True]}
     assert not parse_more(fs.replace('0.04','0.06'),'f-secure')
-    print('1.5.5: additional decision parsing and preservation tests passed.')
+    print('1.5.6: additional decision parsing and preservation tests passed.')
 
 
 
@@ -1095,6 +1100,7 @@ PROPOSAL_SOURCES = {
     'taaleri': 'https://taaleri.com/share/dividend-and-dividend-policy/',
     'aspo': 'https://www.aspo.com/stock-releases/all',
     'kreate': 'https://kreategroup.fi/en/stock-releases/',
+    'olvi': 'https://www.olvigroup.fi/en/releases-and-publications/financial-releases/',
 }
 
 def proposal_links(html,base,year=2027):
@@ -1191,6 +1197,7 @@ def parse_proposal(html,issuer,year=2027):
     return {'financialYear':year-1,'total':float(total),'currency':'EUR','items':items}
 
 def proposal_fetch(issuer,today):
+    if issuer=='olvi':return olvi_fetch_proposal(today)
     base=PROPOSAL_SOURCES[issuer];source=base
     try:
         # Do not treat reporting schedules published during 2026 as FY 2026 proposals.
@@ -1275,7 +1282,121 @@ def proposal_self_test():
     assert parse_proposal(asp,'aspo')['items']==[['2027-04-28',.25]]
     kr='The Board of Directors proposes to the Annual General Meeting to be held on 26 March 2027 that a dividend of EUR 0.60 per share be paid for the financial year 2026.'
     assert parse_proposal(kr,'kreate')['total']==.6 and parse_proposal(kr,'kreate')['items']==[]
-    print('1.5.5: proposal parsing, year separation and decision protection tests passed.')
+    print('1.5.6: proposal parsing, year separation and decision protection tests passed.')
+
+
+
+# Olvi publishes the signed AGM record and proposals as issuer-hosted PDFs.
+OLVI_AGM = 'https://www.olvigroup.fi/en/investors/corporate-governance/annual-general-meeting-shareholders/the-annual-general-meeting-of-shareholders-2027/'
+OLVI_REPORTS = 'https://www.olvigroup.fi/en/releases-and-publications/financial-releases/'
+
+def olvi_pdf_links(html,base,kind,year=2027):
+    p=LabelledLinks();p.feed(html);found=set()
+    for href,label in p.links:
+        u=urlparse(urljoin(base,href))
+        if u.scheme!='https' or u.hostname!='www.olvigroup.fi' or u.username or u.password or u.port not in (None,443) or u.query:continue
+        if not u.path.startswith('/app/uploads/') or not u.path.lower().endswith('.pdf'):continue
+        words=re.sub(r'[-_/]+',' ',label).lower()
+        # Require explicit English label and document-specific year.
+        if kind=='minutes':
+            ok=bool(re.search(r'\bminutes\b',words) and re.search(r'\b'+str(year)+r'\b',words) and re.search(r'agm|annual general meeting',words))
+        elif kind=='notice':
+            ok=bool(re.search(r'\bnotice\b',words) and re.search(r'\b'+str(year)+r'\b',words) and re.search(r'agm|annual general meeting',words))
+        else:
+            ok=bool(re.search(r'financial statements?(?: bulletin)?\s+'+str(year-1)+r'\b',words) and 'olvi' in words)
+        if ok:found.add(u._replace(fragment='').geturl())
+    return sorted(found)
+
+def olvi_pdf_text(url):
+    import subprocess
+    raw=download(url,pdf=True)
+    if not raw.startswith(b'%PDF-'):raise ValueError('Lähde ei ole PDF')
+    # No shell, no OCR or external service; limit document pages and runtime.
+    out=subprocess.run(['pdftotext','-f','1','-l','25','-enc','UTF-8','-','-'],
+                       input=raw,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15,check=True)
+    if len(out.stdout)>2_000_000:raise ValueError('PDF-teksti liian suuri')
+    return re.sub(r'\s+',' ',out.stdout.decode('utf-8')).strip()
+
+def olvi_decision(text,year=2027):
+    text=re.sub(r'\s+',' ',text)
+    fy,y=str(year-1),str(year)
+    # The year of the meeting and the adopted accounts must both match.
+    if not re.search(r'Olvi\s+plc.s Annual General Meeting.{0,180}?'+D+y,text,re.I):return {}
+    if not re.search(r'financial statements and consolidated financial statements for '+fy+r'\s+were adopted',text,re.I):return {}
+    # Only the resolution on profit distribution; never a proposal in an appendix.
+    h=list(re.finditer(r'8\s*§\s*Use of the profit shown on the balance sheet and resolution on the payment of dividend',text,re.I))
+    if len(h)!=1:return {}
+    section=re.split(r'9\s*§',text[h[0].end():h[0].end()+3500],maxsplit=1)[0]
+    total=unique(re.findall(r'it was decided to distribute a dividend of EUR\s+'+N+r' to both Series A and Series K shares',section,re.I))
+    if total is None:return {}
+    rows=re.findall(r'(first|second|other) instalment of '+N+r' euros(?: per)? share will be paid on '+D+y,section,re.I)
+    if len(rows)!=2 or {0 if n.lower()=='first' else 1 for n,*_ in rows}!={0,1} or sum(amount(v) for n,v,d,m in rows)!=amount(total):return {}
+    out={0 if n.lower()=='first' else 1:payment(d,m,v,year) for n,v,d,m in rows}
+    return out if out[0][0]<out[1][0] else {}
+
+def olvi_proposal(text,year=2027):
+    text=re.sub(r'\s+',' ',text)
+    fy,y=str(year-1),str(year)
+    # The proposal can appear in the AGM notice or financial statements bulletin.
+    head=r'(?:The Board of Directors proposes that a dividend of EUR|A dividend of EUR)\s+'+N+r'(?:\s*\([\d.,]+\))?\s+shall be paid for '+fy+r' on each Series K and Series A share'
+    h=list(re.finditer(head,text,re.I))
+    if len(h)!=1:return None
+    # In a financial bulletin the preceding board-proposal heading is essential.
+    if not re.search(r'Board of Directors.{0,300}proposes',text[max(0,h[0].start()-700):h[0].end()],re.I):return None
+    total=amount(h[0].group(1))
+    if not 0<=total<100:return None
+    tail=text[h[0].end():h[0].end()+2000]
+    rows=re.findall(r'The (first|second) instalment\s*\(EUR\s+'+N+r' per share\)\s+shall be paid on '+D+y,tail,re.I)
+    items=[]
+    if len(rows)==2 and {n.lower() for n,*_ in rows}=={'first','second'} and sum(amount(v) for n,v,d,m in rows)==total:
+        out={n.lower():[y+'-'+payment(d,m,v,year)[0],float(amount(v))] for n,v,d,m in rows}
+        if out['first'][0]<out['second'][0]:items=[out['first'],out['second']]
+    return {'financialYear':year-1,'total':float(total),'currency':'EUR','items':items}
+
+def olvi_fetch_decision():
+    source=OLVI_AGM
+    try:
+        links=olvi_pdf_links(download(source),source,'minutes')
+        if not links:return {},source,'unchanged','Vuoden 2027 pöytäkirjaa ei vielä tunnistettu.'
+        if len(links)!=1:return {},source,'review','Useita Olvin pöytäkirjoja; käsitarkistus.'
+        source=links[0];updates=olvi_decision(olvi_pdf_text(source))
+        return (updates,source,'unchanged','') if updates else ({},source,'review','Pöytäkirja löytyi; maksueriä ei tunnistettu varmasti.')
+    except Exception as e:
+        return {},source,'error',type(e).__name__+(' HTTP '+str(e.code) if isinstance(e,urllib.error.HTTPError) else '')+': Olvin lähdehaku epäonnistui; aiempi tieto säilytetty.'
+
+def olvi_fetch_proposal(today):
+    source=OLVI_REPORTS
+    try:
+        if dt.date.fromisoformat(today).year<2027:return None,source,'unchanged','Tilikausi 2026 ei ole vielä päättynyt.'
+        for base,kind in ((OLVI_REPORTS,'report'),(OLVI_AGM,'notice')):
+            source=base;links=olvi_pdf_links(download(base),base,kind)
+            if len(links)>1:return None,source,'review','Useita ehdotusasiakirjoja; käsitarkistus.'
+            if links:
+                source=links[0];p=olvi_proposal(olvi_pdf_text(source))
+                if p is not None:
+                    p.update(source=source,checked=today)
+                    return p,source,'updated','Olvin hallituksen ehdotus tunnistettu; ei päätös.'
+        return None,source,'unchanged','Ei tunnistettua Olvin osinkoehdotusta.'
+    except Exception as e:
+        return None,source,'error',type(e).__name__+': Olvin ehdotushaku epäonnistui; aiempi tieto säilytetty.'
+
+def olvi_self_test():
+    # Historical-format synthetic fixture, not a 2027 decision.
+    minutes="Olvi plc’s Annual General Meeting Aika: 1 April 2027 at 11:00. The financial statements and consolidated financial statements for 2026 were adopted. 8 § Use of the profit shown on the balance sheet and resolution on the payment of dividend In accordance with the proposal of the Board of Directors, it was decided to distribute a dividend of EUR 1.40 to both Series A and Series K shares. The dividend will be paid in two instalments so that the first instalment of 0.70 euros per share will be paid on 30 April 2027 to shareholders on the record date, 7 April 2027. The other instalment of 0.70 euros share will be paid on 30 September 2027 to shareholders. 9 § Resolution"
+    assert olvi_decision(minutes)=={0:['04-30',.7,True],1:['09-30',.7,True]}
+    assert not olvi_decision(minutes.replace('was decided','was proposed'))
+    assert not olvi_decision(minutes.replace('1.40','1.50'))
+    assert not olvi_decision(minutes.replace('2026','2025'))
+    proposal='The Board of Directors proposes that a dividend of EUR 1.40 (1.35) shall be paid for 2026 on each Series K and Series A share. The first instalment (EUR 0.70 per share) shall be paid on 30 April 2027 to shareholders. The second instalment (EUR 0.70 per share) shall be paid on 30 September 2027.'
+    assert olvi_proposal(proposal)['items']==[['2027-04-30',.7],['2027-09-30',.7]]
+    assert olvi_proposal(proposal.replace('1.40','1.50'))['items']==[]
+    assert olvi_proposal(proposal.replace('proposes','decided')) is None
+    html='<a href="/app/uploads/2027/minutes.pdf">Olvi Plc Annual General Meeting 2027 Minutes</a><a href="/app/uploads/2026/minutes.pdf">Olvi Plc Annual General Meeting 2026 Minutes</a><a href="https://example.org/app/uploads/2027/minutes.pdf">AGM 2027 Minutes</a>'
+    assert olvi_pdf_links(html,OLVI_AGM,'minutes')==['https://www.olvigroup.fi/app/uploads/2027/minutes.pdf']
+    d={'catalog':[{'names':['olvi'],'currency':'EUR','items':[['04-30',.67],['09-30',.68]]}]}
+    assert last_apply(d,'olvi',olvi_decision(minutes),OLVI_AGM,'2027-04-01')[0]=='updated'
+    assert last_apply(d,'olvi',{0:['04-30',.8,True]},OLVI_AGM,'2027-04-02')[0]=='review'
+    print('1.5.6: Olvi document recognition, proposal and decision protection tests passed.')
 
 
 def main():
@@ -1290,6 +1411,7 @@ def main():
     last_self_test()
     more_self_test()
     proposal_self_test()
+    olvi_self_test()
     file = ROOT/'dividends-2027.json'
     data = json.loads(file.read_text(encoding='utf-8'))
     assert data.get('schema') == 1 and data.get('year') == 2027
@@ -1339,8 +1461,8 @@ def main():
         'checked':today, 'result':'updated' if changed else ('error' if errors else ('review' if review else 'unchanged')),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
         'source':AGM,
-        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. 45 ryhmällä maksujen tulkintamoduuli (osa eristä), 19 ryhmällä lähdeseuranta ja käsitarkistus. Nasdaq ei käytössä.',
-        'sources':results, 'proposal_sources':proposal_results, 'proposal_coverage':str(len(proposal_results))+' yhtiötä', 'version':'1.5.5'
+        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. 46 ryhmällä maksujen tulkintamoduuli (osa eristä), 18 ryhmällä lähdeseuranta ja käsitarkistus. Nasdaq ei käytössä.',
+        'sources':results, 'proposal_sources':proposal_results, 'proposal_coverage':str(len(proposal_results))+' yhtiötä', 'version':'1.5.6'
     }
     print(json.dumps(report, ensure_ascii=False))
     if not args.dry_run:
