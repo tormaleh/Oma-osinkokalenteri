@@ -1230,6 +1230,130 @@
       "currency": "EUR",
       "source": "https://oam.fi/view/476725?lang=en",
       "note": "Vuoden 2026 osinkopäätökseen perustuva vuoden 2027 perusennuste; maksupäivä arvio. Ensimmäinen erä: https://relais.fi/en/governance/annual-general-meetings/annual-general-meeting-2026/"
+    },
+    {
+      "names": [
+        "aspo",
+        "aspo oyj",
+        "aspo.he",
+        "fi0009008072"
+      ],
+      "items": [
+        [
+          "04-28",
+          0.25
+        ]
+      ],
+      "currency": "EUR",
+      "source": "https://www.aspo.com/investors/shareholders/dividend",
+      "note": "Vuoden 2026 osingonjaon perusteella laadittu vuoden 2027 perusennuste; maksupäivä arvio. "
+    },
+    {
+      "names": [
+        "taaleri",
+        "taaleri oyj",
+        "taala",
+        "taala.he"
+      ],
+      "items": [
+        [
+          "04-17",
+          0.15
+        ],
+        [
+          "10-16",
+          0.15
+        ]
+      ],
+      "currency": "EUR",
+      "source": "https://taaleri.com/stock-exchange-release/decisions-of-taaleri-plcs-annual-general-meeting-2026/",
+      "note": "Vuoden 2026 osingonjaon perusteella laadittu vuoden 2027 perusennuste; maksupäivä arvio. "
+    },
+    {
+      "names": [
+        "f-secure",
+        "f-secure oyj",
+        "fsecure",
+        "fsecure.he",
+        "fi4000519236"
+      ],
+      "items": [
+        [
+          "04-08",
+          0.02
+        ],
+        [
+          "10-07",
+          0.02
+        ]
+      ],
+      "currency": "EUR",
+      "source": "https://www.mfn.se/ind/a/fsecure/resolutions-of-the-annual-general-meeting-of-f-secure-corporation-and-organisational-meeting-of-the-board-of-directors-db08771d",
+      "note": "Vuoden 2026 osingonjaon perusteella laadittu vuoden 2027 perusennuste; maksupäivä arvio. "
+    },
+    {
+      "names": [
+        "consti",
+        "consti oyj",
+        "consti.he",
+        "fi4000178256"
+      ],
+      "items": [
+        [
+          "04-20",
+          0.36
+        ],
+        [
+          "11-02",
+          0.36
+        ]
+      ],
+      "currency": "EUR",
+      "source": "https://investor.consti.fi/en/corporate-governance/general-meeting/agm-2026",
+      "note": "Vuoden 2026 osingonjaon perusteella laadittu vuoden 2027 perusennuste; maksupäivä arvio. Toisen erän päivä vahvistettiin lokakuussa 2026: https://www.mfn.se/nir/a/consti/record-and-payment-dates-for-consti-plcs-second-dividend-instalment-for-the-financial-year-2025-5196ed05"
+    },
+    {
+      "names": [
+        "kreate",
+        "kreate group oyj",
+        "kreate group",
+        "kreate.he",
+        "fi4000476866"
+      ],
+      "items": [
+        [
+          "04-08",
+          0.3
+        ],
+        [
+          "10-01",
+          0.3
+        ]
+      ],
+      "currency": "EUR",
+      "source": "https://kreategroup.fi/en/share/dividend/",
+      "note": "Vuoden 2026 osingonjaon perusteella laadittu vuoden 2027 perusennuste; maksupäivä arvio. "
+    },
+    {
+      "names": [
+        "investors house",
+        "investors house oyj",
+        "invest",
+        "invest.he"
+      ],
+      "items": [
+        [
+          "04-23",
+          0.25
+        ],
+        [
+          "08-26",
+          0.12
+        ]
+      ],
+      "currency": "EUR",
+      "source": "https://oam.fi/view/474497?lang=fi",
+      "note": "Vuoden 2026 osingonjaon perusteella laadittu vuoden 2027 perusennuste; maksupäivä arvio. Ensimmäisen erän maksupäivä: https://www.investorshouse.fi/fi/sijoittajat/hallinnointi/yhtiokokous_2026"
     }
   ],
   "directory": [
@@ -1420,7 +1544,7 @@
         "aspo.he",
         "fi0009008072"
       ],
-      "catalogId": null,
+      "catalogId": "aspo",
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
@@ -1630,7 +1754,7 @@
         "consti.he",
         "fi4000178256"
       ],
-      "catalogId": null,
+      "catalogId": "consti",
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
@@ -1910,7 +2034,7 @@
         "fsecure.he",
         "fi4000519236"
       ],
-      "catalogId": null,
+      "catalogId": "f-secure",
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
@@ -2206,7 +2330,7 @@
         "invest",
         "invest.he"
       ],
-      "catalogId": null,
+      "catalogId": "investors house",
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
@@ -2416,7 +2540,7 @@
         "kreate.he",
         "fi4000476866"
       ],
-      "catalogId": null,
+      "catalogId": "kreate",
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
@@ -3570,7 +3694,7 @@
         "taala",
         "taala.he"
       ],
-      "catalogId": null,
+      "catalogId": "taaleri",
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
