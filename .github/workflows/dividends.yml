@@ -33,6 +33,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Testaa osinkotietojen tulkinta
         run: |
+          pdftotext -v
           python3 update_dividends.py --self-test
           python3 update_exchange_rates.py --self-test
       - name: Tarkista osinkotiedot (torstai tai manuaalinen ajo)
