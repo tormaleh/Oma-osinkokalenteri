@@ -41,7 +41,8 @@ ALLOWED = {'www.fortum.com', 'www.kesko.fi', 'www.orionpharma.com',
            'www.nordea.com', 'www.sampo.com', 'elisa.com', 'www.xact.se', 'xact.se',
            'www.kone.com', 'www.aktia.com', 'www.mandatum.fi', 'company.marimekko.com', 'www.noho.fi', 'harviagroup.com', 'www.kemira.com', 'www.huhtamaki.com', 'www.neste.com', 'investors.konecranes.com', 'www.upm.com',
            'www.wartsila.com', 'www.metso.com', 'www.valmet.com', 'www.storaenso.com', 'www.nokia.com', 'fiskarsgroup.com', 'www.vaisala.com', 'www.almamedia.fi', 'www.raisio.com', 'www.sanoma.com', 'www.posti.com', 'tokmannigroup.com', 'www.olvigroup.fi', 'apetit.fi',
-           'www.atria.com', 'www.outokumpu.com', 'enento.com', 'www.hiabgroup.com', 'gofore.com', 'investors.orthexgroup.com', 'www.scanfil.com', 'yritys.lumo.fi', 'www.kalmarglobal.com', 'www.ponsse.com', 'www.evli.com', 'group.inderes.fi', 'relais.fi', 'capman.com', 'www.terveystalo.com', 'unitedbankers.fi', 'www.sijoittajat.lapwall.fi', 'yritys.nokianrenkaat.fi', 'www.investors.puuilo.fi', 'www.ssab.com'}
+           'www.atria.com', 'www.outokumpu.com', 'enento.com', 'www.hiabgroup.com', 'gofore.com', 'investors.orthexgroup.com', 'www.scanfil.com', 'yritys.lumo.fi', 'www.kalmarglobal.com', 'www.ponsse.com', 'www.evli.com', 'group.inderes.fi', 'relais.fi', 'capman.com', 'www.terveystalo.com', 'unitedbankers.fi', 'www.sijoittajat.lapwall.fi', 'yritys.nokianrenkaat.fi', 'www.investors.puuilo.fi', 'www.ssab.com',
+           'www.fodelia.fi', 'sijoittajat.nokianpanimo.fi', 'www.teliacompany.com', 'digia.com', 'www.etteplan.com', 'anora.com'}
 KESKO = 'https://www.kesko.fi/en/investor/share-information/dividend-policy-and-dividend/'
 ORION = 'https://www.orionpharma.com/investors/corporate-governance/agm/agm-2027/'
 
@@ -866,8 +867,8 @@ MORE_SOURCES = {
     'kalmar': ('https://www.kalmarglobal.com/investors/governance/general-meeting/', 1, 'parser'),
     'ponsse': ('https://www.ponsse.com/en/company/investors/annual-general-meeting', 1, 'parser'),
     'evli': ('https://www.evli.com/en/investor-relations/corporate-governance/general-meeting-of-shareholders', 1, 'monitor'),
-    'inderes': ('https://group.inderes.fi/fi/hallinnointi/hallinnoinnin_periaatteet/yhtiokokous_2026', 1, 'monitor'),
-    'relais': ('https://relais.fi/en/governance/annual-general-meetings/annual-general-meeting-2026/', 2, 'monitor'),
+    'inderes': ('https://group.inderes.fi/fi/hallinnointi/hallinnoinnin_periaatteet/yhtiokokous', 1, 'monitor'),
+    'relais': ('https://relais.fi/en/governance/annual-general-meetings/', 2, 'monitor'),
     'capman': ('https://capman.com/shareholders/governance/general-meetings/', 2, 'monitor'),
     'terveystalo': ('https://www.terveystalo.com/en/company/investors/corporate-governance/annual-general-meeting', 2, 'monitor'),
     'united bankers': ('https://unitedbankers.fi/en/united-bankers-plc/share/dividend-policy/', 2, 'monitor'),
@@ -875,6 +876,12 @@ MORE_SOURCES = {
     'nokian renkaat': ('https://yritys.nokianrenkaat.fi/sijoittajat/hallinnointi/yhtiokokous/', 1, 'monitor'),
     'puuilo': ('https://www.investors.puuilo.fi/fi/hallinnointi/yhtiokokous', 2, 'monitor'),
     'ssab': ('https://www.ssab.com/en/company/investors/corporate-governance/general-meetings', 1, 'monitor'),
+    'fodelia': ('https://www.fodelia.fi/fodelia-sijoittajille/hallinto/', 1, 'monitor'),
+    'nokian panimo': ('https://sijoittajat.nokianpanimo.fi/fi/osake_ja_osakkeenomistajat/osinko_ja_osinkopolitiikka', 1, 'parser'),
+    'telia': ('https://www.teliacompany.com/en/annual-general-meeting', 4, 'monitor'),
+    'digia': ('https://digia.com/sijoittajat/hallinnointi/yhtiokokoukset/yhtiokokous-2027', 1, 'monitor'),
+    'etteplan': ('https://www.etteplan.com/investors/corporate-governance/annual-general-meeting/', 1, 'monitor'),
+    'anora': ('https://anora.com/en/investors/governance/general-meeting-of-shareholders', 1, 'monitor'),
 }
 # Date expressions and monetary values are captured only in explicit decisions.
 FI_DATE = r'(\d{1,2})\.(\d{1,2})\.'
@@ -903,6 +910,13 @@ def parse_more(html,issuer,year=2027):
     if issuer=='enento':
         if not re.search(r'Annual General Meeting approved the Financial Statements[^.]{0,400}?financial year '+fy,text,re.I):return {}
         return single(r'Annual General Meeting approved the Board of Directors.s? proposal to distribute funds of EUR\s+'+N+r' per share as dividend\.[\s\S]{0,400}?The dividend will be paid on '+D+y)
+    if issuer=='nokian panimo':
+        hits=unique(re.findall(r'varsinaine[nm] yhtiökokous päätti hallituksen ehdotuksen mukaisesti, että tilikaudelta 1\.1\.'+fy+r'\s*[–—-]\s*31\.12\.'+fy+r'[^.]{0,150}?jaetaan osinkoa '+N+r'\s*(?:€|euroa) per osake[\s\S]{0,500}?Osinko maksetaan '+FI_DATE+y,text,re.I))
+        if not hits:return {}
+        value,day,month=hits
+        val=amount(value)
+        if not 0<val<100:return {}
+        return {0:[dt.date(year,int(month),int(day)).strftime('%m-%d'),float(val),True]}
     if issuer=='lumo':
         hits=unique(re.findall(r'Yhtiökokous päätti hallituksen ehdotuksen mukaan, että tilikaudelta '+fy+r' maksetaan osinkoa '+N+r' euroa osakkeelta\.[\s\S]{0,500}?Osinko maksetaan '+FI_DATE+y,text,re.I))
         if not hits:return {}
@@ -1017,6 +1031,9 @@ def more_self_test():
         assert not parse_more(fixture.replace('2027','2025'),name),name
     assert not parse_more(samples['outokumpu'][0].replace('0.20','0.30'),'outokumpu')
     assert not parse_more(samples['lumo'][0].replace('päätti','ehdotti'),'lumo')
+    panimo='Yhtiön varsinainen yhtiökokous päätti hallituksen ehdotuksen mukaisesti, että tilikaudelta 1.1.2026 – 31.12.2026 vahvistetun taseen perusteella jaetaan osinkoa 0,04 € per osake osakkeenomistajille. Osinko maksetaan 3.9.2027.'
+    assert parse_more(panimo,'nokian panimo')=={0:['09-03',.04,True]}
+    assert not parse_more(panimo.replace('päätti','ehdotti'),'nokian panimo')
     d={'catalog':[{'names':['enento'],'currency':'EUR','items':[['04-15',.5],['11-09',.5]]}]}
     assert more_apply(d,'enento',{0:['04-16',.4,True]},MORE_SOURCES['enento'][0],'2027-03-26')[0]=='updated'
     assert d['catalog'][0]['items'][1]==['11-09',.5]
@@ -1083,7 +1100,7 @@ def main():
         'checked':today, 'result':'updated' if changed else ('error' if errors else ('review' if review else 'unchanged')),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
         'source':AGM,
-        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. 40 ryhmällä maksujen tulkintamoduuli (osa eristä), 12 ryhmällä lähdeseuranta ja käsitarkistus. Muut perusennusteet eivät päivity viikoittain. Nasdaq ei käytössä.',
+        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. 41 ryhmällä maksujen tulkintamoduuli (osa eristä), 17 ryhmällä lähdeseuranta ja käsitarkistus. Nasdaq ei käytössä.',
         'sources':results, 'version':'1.5.3'
     }
     print(json.dumps(report, ensure_ascii=False))
