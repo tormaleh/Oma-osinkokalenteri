@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "year": 2027,
-  "published": "2026-12-14",
+  "published": "2026-12-15",
   "catalog": [
     {
       "names": [
@@ -160,7 +160,17 @@
         "xact norden högutdelande",
         "xact nordic high dividend low volatility",
         "xact norden högutdelande etf",
-        "xact högutdelande etf"
+        "xact högutdelande etf",
+        "xact norden högutdelanden",
+        "xact norden högutdelande (ucits etf)",
+        "xact nordic high dividend low volatility (ucits etf)",
+        "xact nordic high dividend low volatility ucits etf",
+        "xacthdiv",
+        "xacthdiv.st",
+        "xact hdiv",
+        "se0009778954",
+        "xact norden hogutdelande",
+        "xact hogutdelande"
       ],
       "items": [
         [
@@ -281,7 +291,9 @@
       "names": [
         "neste",
         "neste oyj",
-        "neste.he"
+        "neste.he",
+        "neste corporation",
+        "fi0009013296"
       ],
       "items": [
         [
@@ -640,7 +652,9 @@
         "marimekko oyj",
         "mekko",
         "marimekko.he",
-        "mekko.he"
+        "mekko.he",
+        "marimekko corporation",
+        "fi0009007660"
       ],
       "items": [
         [
@@ -660,7 +674,14 @@
         "olvi oyj a",
         "olvas",
         "olvi.he",
-        "olvas.he"
+        "olvas.he",
+        "olvi oyj a-osake",
+        "olvi oyj a osake",
+        "olvi oyj s.a",
+        "olvi oyj srj a",
+        "olvi a (olvas)",
+        "olvi plc a",
+        "fi0009900401"
       ],
       "items": [
         [
@@ -995,7 +1016,14 @@
         "atria",
         "atria oyj",
         "atrav",
-        "atrav.he"
+        "atrav.he",
+        "atria oyj a",
+        "atria a",
+        "atria oyj a-osake",
+        "atria oyj s.a",
+        "atria oyj srj a",
+        "atria plc a",
+        "fi0009006548"
       ],
       "items": [
         [
@@ -1147,7 +1175,14 @@
       "names": [
         "kalmar",
         "kalmar oyj",
-        "kalmar.he"
+        "kalmar.he",
+        "kalmar oyj b",
+        "kalmar b",
+        "kalmar oyj b-osake",
+        "kalmar oyj s.b",
+        "kalmar oyj srj b",
+        "kalmar corporation b",
+        "fi4000571054"
       ],
       "items": [
         [
@@ -1387,6 +1422,71 @@
       "currency": "EUR",
       "source": "https://sijoittajat.viafinservice.fi/fi/sijoittajat/hallinnointi/yhtiokokous_2026",
       "note": "Vuoden 2026 osingonjaon perusteella laadittu vuoden 2027 perusennuste; maksupäivä arvio."
+    },
+    {
+      "names": [
+        "tieto",
+        "tieto oyj",
+        "tieto.he",
+        "tietoevry",
+        "tietoevry oyj",
+        "fi0009000277",
+        "tietoevry corporation",
+        "tieto corporation",
+        "tietoevry.he",
+        "tieto abp",
+        "tietoevry abp",
+        "tieto oyj (tietoevry)"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "04-02",
+          0.44
+        ],
+        [
+          "10-02",
+          0.44
+        ]
+      ],
+      "source": "https://www.tieto.com/en/newsroom/stock-exchange-releases/2026/tieto-decisions-of-the-annual-general-meeting-2026/",
+      "note": "Vuoden 2026 päätökseen perustuva 2027 perusennuste, kaksi 0,44 euron erää. Päivät arvioita; Suomen arvo-osuusjärjestelmän maksupäivät."
+    },
+    {
+      "names": [
+        "ishares msci europe health care sector ucits etf eur (acc)",
+        "ie00bmw42181",
+        "ishares msci europe health care sector ucits etf (acc)"
+      ],
+      "currency": "EUR",
+      "items": [],
+      "distribution": "accumulating",
+      "source": "https://www.ishares.com/uk/individual/en/products/315806/ishares-msci-europe-health-care-sector-ucits-etf-esih",
+      "note": "Kasvuosuus: tuotto uudelleensijoitetaan rahastoon, ei käteisosinkoa. Tarkistettu liikkeeseenlaskijan osuuslajikohtaisista tiedoista."
+    },
+    {
+      "names": [
+        "ishares s&p 500 health care sector ucits etf usd (acc)",
+        "ie00b43hr379",
+        "ishares s&p 500 health care sector ucits etf (acc)"
+      ],
+      "currency": "EUR",
+      "items": [],
+      "distribution": "accumulating",
+      "source": "https://www.ishares.com/uk/individual/en/products/280507/ishares-sp-500-health-care-sector-ucits-etf",
+      "note": "Kasvuosuus: tuotto uudelleensijoitetaan rahastoon, ei käteisosinkoa. Tarkistettu liikkeeseenlaskijan osuuslajikohtaisista tiedoista."
+    },
+    {
+      "names": [
+        "ishares healthcare innovation ucits etf usd (acc)",
+        "ie00byzk4776",
+        "ishares healthcare innovation ucits etf (acc)"
+      ],
+      "currency": "EUR",
+      "items": [],
+      "distribution": "accumulating",
+      "source": "https://www.ishares.com/uk/individual/en/products/284216/ishares-healthcare-innovation-ucits-etf",
+      "note": "Kasvuosuus: tuotto uudelleensijoitetaan rahastoon, ei käteisosinkoa. Tarkistettu liikkeeseenlaskijan osuuslajikohtaisista tiedoista."
     }
   ],
   "directory": [
@@ -1618,7 +1718,14 @@
         "atria oyj",
         "atria",
         "atrav",
-        "atrav.he"
+        "atrav.he",
+        "atria oyj a",
+        "atria a",
+        "atria oyj a-osake",
+        "atria oyj s.a",
+        "atria oyj srj a",
+        "atria plc a",
+        "fi0009006548"
       ],
       "catalogId": "atria",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2381,6 +2488,45 @@
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
+      "name": "iShares Healthcare Innovation UCITS ETF USD (Acc)",
+      "tickers": [
+        "HEAL"
+      ],
+      "aliases": [
+        "ishares healthcare innovation ucits etf usd (acc)",
+        "ie00byzk4776",
+        "ishares healthcare innovation ucits etf (acc)"
+      ],
+      "catalogId": "ishares healthcare innovation ucits etf usd (acc)",
+      "market": "UCITS ETF · kasvuosuus"
+    },
+    {
+      "name": "iShares MSCI Europe Health Care Sector UCITS ETF EUR (Acc)",
+      "tickers": [
+        "ESIH"
+      ],
+      "aliases": [
+        "ishares msci europe health care sector ucits etf eur (acc)",
+        "ie00bmw42181",
+        "ishares msci europe health care sector ucits etf (acc)"
+      ],
+      "catalogId": "ishares msci europe health care sector ucits etf eur (acc)",
+      "market": "UCITS ETF · kasvuosuus"
+    },
+    {
+      "name": "iShares S&P 500 Health Care Sector UCITS ETF USD (Acc)",
+      "tickers": [
+        "IUHC"
+      ],
+      "aliases": [
+        "ishares s&p 500 health care sector ucits etf usd (acc)",
+        "ie00b43hr379",
+        "ishares s&p 500 health care sector ucits etf (acc)"
+      ],
+      "catalogId": "ishares s&p 500 health care sector ucits etf usd (acc)",
+      "market": "UCITS ETF · kasvuosuus"
+    },
+    {
       "name": "Kalmar Oyj",
       "tickers": [
         "KALMAR"
@@ -2388,7 +2534,14 @@
       "aliases": [
         "kalmar oyj",
         "kalmar",
-        "kalmar.he"
+        "kalmar.he",
+        "kalmar oyj b",
+        "kalmar b",
+        "kalmar oyj b-osake",
+        "kalmar oyj s.b",
+        "kalmar oyj srj b",
+        "kalmar corporation b",
+        "fi4000571054"
       ],
       "catalogId": "kalmar",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2729,7 +2882,9 @@
         "marimekko",
         "mekko",
         "mekko.he",
-        "marimekko.he"
+        "marimekko.he",
+        "marimekko corporation",
+        "fi0009007660"
       ],
       "catalogId": "marimekko",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -2845,7 +3000,8 @@
         "neste oyj",
         "neste",
         "neste.he",
-        "fi0009013296"
+        "fi0009013296",
+        "neste corporation"
       ],
       "catalogId": "neste",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3014,7 +3170,13 @@
         "olvi a",
         "olvi oyj a",
         "olvi.he",
-        "fi0009900401"
+        "fi0009900401",
+        "olvi oyj a-osake",
+        "olvi oyj a osake",
+        "olvi oyj s.a",
+        "olvi oyj srj a",
+        "olvi a (olvas)",
+        "olvi plc a"
       ],
       "catalogId": "olvi",
       "market": "Helsinki (segmentti tarkistamatta)"
@@ -3857,9 +4019,15 @@
         "tieto.he",
         "tietoevry",
         "tietoevry oyj",
-        "fi0009000277"
+        "fi0009000277",
+        "tietoevry corporation",
+        "tieto corporation",
+        "tietoevry.he",
+        "tieto abp",
+        "tietoevry abp",
+        "tieto oyj (tietoevry)"
       ],
-      "catalogId": null,
+      "catalogId": "tieto",
       "market": "Helsinki (segmentti tarkistamatta)"
     },
     {
@@ -4130,6 +4298,31 @@
       ],
       "catalogId": "wärtsilä",
       "market": "Helsinki (segmentti tarkistamatta)"
+    },
+    {
+      "name": "XACT Norden Högutdelande (UCITS ETF)",
+      "tickers": [
+        "XACTHDIV"
+      ],
+      "aliases": [
+        "xact högutdelande",
+        "xact norden högutdelande",
+        "xact nordic high dividend low volatility",
+        "xact norden högutdelande etf",
+        "xact högutdelande etf",
+        "xact norden högutdelanden",
+        "xact norden högutdelande (ucits etf)",
+        "xact nordic high dividend low volatility (ucits etf)",
+        "xact nordic high dividend low volatility ucits etf",
+        "xacthdiv",
+        "xacthdiv.st",
+        "xact hdiv",
+        "se0009778954",
+        "xact norden hogutdelande",
+        "xact hogutdelande"
+      ],
+      "catalogId": "xact högutdelande",
+      "market": "Nasdaq Stockholm · ETF"
     },
     {
       "name": "YIT Oyj",
