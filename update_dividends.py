@@ -1470,7 +1470,10 @@ def main():
             assert type(item[1]) in (int,float) and 0 < item[1] < 100
             dates.add(item[0])
     configured = set(('fortum','kesko','orion')) | set(NEW_KEYS.values()) | set(EXTRA) | set(LAST_SOURCES) | set(MORE_SOURCES)
-    assert configured == {row['names'][0] for row in data['catalog'] if row['items']}, 'Source coverage mismatch'
+    baseline_only = {row['names'][0] for row in data['catalog'] if row.get('updateMode')=='baseline'}
+    assert baseline_only <= {'ishares stoxx europe 600 health care ucits etf'}
+    assert not (configured & baseline_only)
+    assert configured | baseline_only == {row['names'][0] for row in data['catalog'] if row['items']}, 'Source coverage mismatch'
     directory = data.get('directory', [])
     directory_aliases = set()
     for entry in directory:
@@ -1501,8 +1504,8 @@ def main():
         'checked':today, 'result':'updated' if changed else ('error' if errors else ('review' if review else 'unchanged')),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
         'source':AGM,
-        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(configured))+' maksavia arvopaperiryhmää. 49 ryhmällä maksujen tulkintamoduuli (osa eristä), 18 ryhmällä lähdeseuranta ja käsitarkistus. Lisäksi 3 erikseen tunnistettua kasvuosuutta. Nasdaq ei käytössä.',
-        'sources':results, 'proposal_sources':proposal_results, 'proposal_coverage':str(len(proposal_results))+' yhtiötä', 'version':'1.7.1'
+        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(configured)+len(baseline_only))+' maksavia arvopaperiryhmää. '+str(len(baseline_only))+' perusennustetta ilman automaattista hakua. 49 ryhmällä maksujen tulkintamoduuli (osa eristä), 18 ryhmällä lähdeseuranta ja käsitarkistus. Lisäksi 3 erikseen tunnistettua kasvuosuutta. Nasdaq ei käytössä.',
+        'sources':results, 'proposal_sources':proposal_results, 'proposal_coverage':str(len(proposal_results))+' yhtiötä', 'version':'1.7.3'
     }
     print(json.dumps(report, ensure_ascii=False))
     if not args.dry_run:
