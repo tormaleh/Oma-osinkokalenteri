@@ -170,7 +170,11 @@
         "xact hdiv",
         "se0009778954",
         "xact norden hogutdelande",
-        "xact hogutdelande"
+        "xact hogutdelande",
+        "xact hogutdelande ucits etf",
+        "xact högutdelande ucits etf",
+        "xact hogutdelande (ucits etf)",
+        "xact högutdelande (ucits etf)"
       ],
       "items": [
         [
@@ -191,8 +195,8 @@
         ]
       ],
       "currency": "SEK",
-      "source": "https://www.xact.se/sv/News?articleId=64kNaZUrTWkzmzMC6lFX7T&year=2026",
-      "note": "Vuoden 2026 osinkotaso/maksurytmi tarkistettu 13.12.2026 osittain; vuoden 2027 erät arvioita, paitsi vahvistettu Keskon tammikuun erä."
+      "source": "https://www.xact.se/en/News?articleId=6IhxbXmER7E0GxmzjT0Ley&year=2026",
+      "note": "Vuoden 2026 vahvistettu 7,60 SEK (4 × 1,90 SEK) on vuoden 2027 perusennuste; maksupäivät arvioita, eivät vahvistettuja."
     },
     {
       "names": [
@@ -1487,6 +1491,45 @@
       "distribution": "accumulating",
       "source": "https://www.ishares.com/uk/individual/en/products/284216/ishares-healthcare-innovation-ucits-etf",
       "note": "Kasvuosuus: tuotto uudelleensijoitetaan rahastoon, ei käteisosinkoa. Tarkistettu liikkeeseenlaskijan osuuslajikohtaisista tiedoista."
+    },
+    {
+      "names": [
+        "ishares stoxx europe 600 health care ucits etf",
+        "ishares stoxx europe 600 health care ucits etf (de)",
+        "ishares stoxx europe 600 health care ucits etf (dist)",
+        "ishares stoxx europe 600 health care ucits etf (de) eur dis",
+        "ishares stoxx europe 600 health care ucits etf eur dist",
+        "ishares stoxx europe 600 health care ucits etf (de) - eur dis",
+        "ishares stoxx europe 600 health care etf",
+        "exv4",
+        "exv4.de",
+        "exv4.s",
+        "sxdpex",
+        "sxdpex.de",
+        "de000a0q4r36"
+      ],
+      "currency": "EUR",
+      "items": [
+        [
+          "01-15",
+          0.06858
+        ],
+        [
+          "04-15",
+          0.30496
+        ],
+        [
+          "07-15",
+          1.18374
+        ],
+        [
+          "10-15",
+          0.28917
+        ]
+      ],
+      "updateMode": "baseline",
+      "source": "https://www.ishares.com/uk/individual/en/products/251946/ishares-stoxx-europe-600-health-care-ucits-etf-de-fund",
+      "note": "Jakava ETF (DE000A0Q4R36). Vuoden 2027 perusennuste vuoden 2026 neljästä maksusta; summat 0,06858 + 0,30496 + 1,18374 + 0,28917 EUR, päivät arvioita. Osinkohistoria: https://stockanalysis.com/quote/etr/EXV4/dividend/ ; ei vielä automaattista verkkotulkintaa."
     }
   ],
   "directory": [
@@ -2525,6 +2568,29 @@
       ],
       "catalogId": "ishares s&p 500 health care sector ucits etf usd (acc)",
       "market": "UCITS ETF · kasvuosuus"
+    },
+    {
+      "name": "iShares STOXX Europe 600 Health Care UCITS ETF (DE)",
+      "tickers": [
+        "EXV4"
+      ],
+      "aliases": [
+        "ishares stoxx europe 600 health care ucits etf",
+        "ishares stoxx europe 600 health care ucits etf (de)",
+        "ishares stoxx europe 600 health care ucits etf (dist)",
+        "ishares stoxx europe 600 health care ucits etf (de) eur dis",
+        "ishares stoxx europe 600 health care ucits etf eur dist",
+        "ishares stoxx europe 600 health care ucits etf (de) - eur dis",
+        "ishares stoxx europe 600 health care etf",
+        "exv4",
+        "exv4.de",
+        "exv4.s",
+        "sxdpex",
+        "sxdpex.de",
+        "de000a0q4r36"
+      ],
+      "catalogId": "ishares stoxx europe 600 health care ucits etf",
+      "market": "Xetra · UCITS ETF · jakava"
     },
     {
       "name": "Kalmar Oyj",
@@ -4319,7 +4385,11 @@
         "xact hdiv",
         "se0009778954",
         "xact norden hogutdelande",
-        "xact hogutdelande"
+        "xact hogutdelande",
+        "xact hogutdelande ucits etf",
+        "xact högutdelande ucits etf",
+        "xact hogutdelande (ucits etf)",
+        "xact högutdelande (ucits etf)"
       ],
       "catalogId": "xact högutdelande",
       "market": "Nasdaq Stockholm · ETF"
