@@ -43,7 +43,7 @@ ALLOWED = {'www.fortum.com', 'www.kesko.fi', 'www.orionpharma.com',
            'www.wartsila.com', 'www.metso.com', 'www.valmet.com', 'www.storaenso.com', 'www.nokia.com', 'fiskarsgroup.com', 'www.vaisala.com', 'www.almamedia.fi', 'www.raisio.com', 'www.sanoma.com', 'www.posti.com', 'tokmannigroup.com', 'www.olvigroup.fi', 'apetit.fi',
            'www.atria.com', 'www.outokumpu.com', 'enento.com', 'www.hiabgroup.com', 'gofore.com', 'investors.orthexgroup.com', 'www.scanfil.com', 'yritys.lumo.fi', 'www.kalmarglobal.com', 'www.ponsse.com', 'www.evli.com', 'group.inderes.fi', 'relais.fi', 'capman.com', 'www.terveystalo.com', 'unitedbankers.fi', 'www.sijoittajat.lapwall.fi', 'yritys.nokianrenkaat.fi', 'www.investors.puuilo.fi', 'www.ssab.com',
            'www.fodelia.fi', 'sijoittajat.nokianpanimo.fi', 'www.teliacompany.com', 'digia.com', 'www.etteplan.com', 'anora.com',
-           'www.aspo.com', 'taaleri.com', 'investors.f-secure.com', 'investor.consti.fi', 'kreategroup.fi', 'www.investorshouse.fi', 'www.loihde.com', 'sijoittajat.viafinservice.fi'}
+           'www.aspo.com', 'taaleri.com', 'investors.f-secure.com', 'investor.consti.fi', 'kreategroup.fi', 'www.investorshouse.fi', 'www.loihde.com', 'sijoittajat.viafinservice.fi', 'www.tieto.com'}
 KESKO = 'https://www.kesko.fi/en/investor/share-information/dividend-policy-and-dividend/'
 ORION = 'https://www.orionpharma.com/investors/corporate-governance/agm/agm-2027/'
 
@@ -896,6 +896,7 @@ MORE_SOURCES = {
     'investors house': ('https://www.investorshouse.fi/fi/sijoittajat/hallinnointi/yhtiokokous', 2, 'monitor'),
     'loihde': ('https://www.loihde.com/sijoittajille/hallinnointi/yhtikokous', 1, 'parser'),
     'viafin service': ('https://sijoittajat.viafinservice.fi/fi/sijoittajat/hallinnointi/yhtiokokous', 1, 'parser'),
+    'tieto': ('https://www.tieto.com/en/investors/governance/shareholders-meetings/', 2, 'parser'),
 }
 # Date expressions and monetary values are captured only in explicit decisions.
 FI_DATE = r'(\d{1,2})\.(\d{1,2})\.'
@@ -907,6 +908,17 @@ def parse_more(html,issuer,year=2027):
         v,a,b=hit
         return {slot:payment(b if us else a,a if us else b,v,year)}
     # Explicit decisions only; do not promote a board proposal or authorisation.
+    if issuer=='tieto':
+        if not re.search(r'Annual General Meeting was held on '+D+y,text,re.I) or not re.search(r'adopted the annual accounts for the financial year '+fy,text,re.I):return {}
+        head=r'Annual General Meeting decided, in accordance with the proposal of the Board of Directors, to pay a dividend in the total amount of EUR\s+'+N+r' per share from the distributable funds of the company\. The dividend will be paid in two instalments as follows:'
+        h=list(re.finditer(head,text,re.I))
+        if len(h)!=1:return {}
+        tail=text[h[0].end():h[0].end()+3500]
+        pat=r'The (first|second) dividend instalment of EUR\s+'+N+r' per share in aggregate shall be paid to shareholders[^.]{0,800}\.\s*For shareholders whose shares are registered with Euroclear Finland Oy, the payment date is on '+D+y
+        rows=re.findall(pat,tail,re.I)
+        if len(rows)!=2 or {n.lower() for n,*_ in rows}!={'first','second'} or sum(amount(v) for n,v,d,m in rows)!=amount(h[0].group(1)):return {}
+        out={0 if n.lower()=='first' else 1:payment(d,m,v,year) for n,v,d,m in rows}
+        return out if out[0][0]<out[1][0] else {}
     if issuer in ('loihde','viafin service'):
         if issuer=='loihde':
             head=r'Yhtiökokous päätti maksaa 31\.12\.'+fy+r' päättyneeltä tilikaudelta osinkoa '+N+r' euroa osakkeelta\.'
@@ -1089,6 +1101,10 @@ def more_self_test():
     assert more_apply(d,'enento',{0:['04-16',.4,True]},MORE_SOURCES['enento'][0],'2027-03-26')[0]=='updated'
     assert d['catalog'][0]['items'][1]==['11-09',.5]
     assert more_apply(d,'enento',{0:['04-17',.4,True]},MORE_SOURCES['enento'][0],'2027-03-27')[0]=='review'
+    tieto="The Annual General Meeting was held on 16 March 2027 at the company's premises. The Annual General Meeting adopted the annual accounts for the financial year 2026. The Annual General Meeting decided, in accordance with the proposal of the Board of Directors, to pay a dividend in the total amount of EUR 0.88 per share from the distributable funds of the company. The dividend will be paid in two instalments as follows: The first dividend instalment of EUR 0.44 per share in aggregate shall be paid to shareholders on the record date. For shareholders whose shares are registered with Euroclear Finland Oy, the payment date is on 2 April 2027. Outside of Finland, the first instalment may occur at a later date. The second dividend instalment of EUR 0.44 per share in aggregate shall be paid to shareholders on the record date. For shareholders whose shares are registered with Euroclear Finland Oy, the payment date is on 2 October 2027."
+    assert parse_more(tieto,'tieto')=={0:['04-02',.44,True],1:['10-02',.44,True]}
+    assert not parse_more(tieto.replace('0.88','0.90'),'tieto')
+    assert not parse_more(tieto.replace('decided','proposed'),'tieto')
     lo='Yhtiökokous päätti maksaa 31.12.2026 päättyneeltä tilikaudelta osinkoa 1,00 euroa osakkeelta. Osinko maksetaan osakkeenomistajille, jotka on merkitty osakasluetteloon täsmäytyspäivänä 30.4.2027. Osinko maksetaan 8.5.2027.'
     vi='Yhtiökokous päätti hallituksen esityksen mukaisesti, että 31.12.2026 päättyvältä tilikaudelta maksetaan osinkoa 0,75 euroa osakkeelta. Osinko maksetaan osakkeenomistajalle, joka on merkitty osakasluetteloon. Osinko maksetaan 11.5.2027.'
     assert parse_more(lo,'loihde')=={0:['05-08',1.,True]}
@@ -1440,7 +1456,9 @@ def main():
     aliases = set()
     for row in data['catalog']:
         assert row['currency'] in ('EUR','SEK') and row['source'].startswith('https://')
-        assert row['names'] and row['items']
+        assert row['names'] and (bool(row['items']) != (row.get('distribution')=='accumulating'))
+        if row.get('distribution')=='accumulating':
+            assert urlparse(row['source']).hostname=='www.ishares.com' and any(re.fullmatch(r'ie[a-z0-9]{10}',n) for n in row['names'])
         for name in row['names']:
             key = ' '.join(name.lower().split())
             assert key not in aliases, 'Duplicate alias: '+key
@@ -1452,7 +1470,7 @@ def main():
             assert type(item[1]) in (int,float) and 0 < item[1] < 100
             dates.add(item[0])
     configured = set(('fortum','kesko','orion')) | set(NEW_KEYS.values()) | set(EXTRA) | set(LAST_SOURCES) | set(MORE_SOURCES)
-    assert configured == {row['names'][0] for row in data['catalog']}, 'Source coverage mismatch'
+    assert configured == {row['names'][0] for row in data['catalog'] if row['items']}, 'Source coverage mismatch'
     directory = data.get('directory', [])
     directory_aliases = set()
     for entry in directory:
@@ -1483,8 +1501,8 @@ def main():
         'checked':today, 'result':'updated' if changed else ('error' if errors else ('review' if review else 'unchanged')),
         'message':' | '.join(r['issuer'].title()+': '+r['message'] for r in results),
         'source':AGM,
-        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(data['catalog']))+' tietokannan arvopaperiryhmää. 48 ryhmällä maksujen tulkintamoduuli (osa eristä), 18 ryhmällä lähdeseuranta ja käsitarkistus. Nasdaq ei käytössä.',
-        'sources':results, 'proposal_sources':proposal_results, 'proposal_coverage':str(len(proposal_results))+' yhtiötä', 'version':'1.5.6'
+        'coverage':'Viikkohaku: '+str(len(results))+'/'+str(len(configured))+' maksavia arvopaperiryhmää. 49 ryhmällä maksujen tulkintamoduuli (osa eristä), 18 ryhmällä lähdeseuranta ja käsitarkistus. Lisäksi 3 erikseen tunnistettua kasvuosuutta. Nasdaq ei käytössä.',
+        'sources':results, 'proposal_sources':proposal_results, 'proposal_coverage':str(len(proposal_results))+' yhtiötä', 'version':'1.7.1'
     }
     print(json.dumps(report, ensure_ascii=False))
     if not args.dry_run:
