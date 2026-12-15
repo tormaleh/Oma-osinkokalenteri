@@ -538,7 +538,7 @@ function showActual(){
  receiptForm();
 }
 function actualCSV(){
- const q=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
+ const q=v=>'"'+(typeof v==='number'?String(v).replace('.',','):String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""'))+'"';
  const rows=[['Arvopaperi','Toteutunut maksupäivä','Brutto EUR','Tilille netto EUR','Brutto-netto EUR','Vertailupäivä','Vertailutila','Vertailumäärä kpl','Vertailu EUR/kpl','Vertailubrutto EUR','Bruttoero EUR']];
  for(const a of (state.actuals||[]).slice().sort((x,y)=>x.date.localeCompare(y.date))){
   rows.push([a.name,a.date,a.gross,a.net,a.net===null?'':a.gross-a.net,a.plan?.date,a.plan?.status,a.plan?.qty,a.plan?.amount,a.plan?.gross,a.plan?a.gross-a.plan.gross:'']);
