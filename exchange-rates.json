@@ -2,9 +2,9 @@
   "schema": 1,
   "base": "EUR",
   "currency": "SEK",
-  "date": "2026-12-15",
-  "rate": 11.3465,
-  "checked": "2026-12-15",
+  "date": "2026-12-16",
+  "rate": 11.3685,
+  "checked": "2026-12-17",
   "result": "updated",
   "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
 }
